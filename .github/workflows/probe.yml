@@ -8,7 +8,16 @@ jobs:
     steps:
       - run: |
           UA="poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
-          curl -sI -m 20 -A "$UA" https://api.poe2scout.com/swagger | grep -i location
-          echo "=== swagger page"; curl -sL -m 20 -A "$UA" https://api.poe2scout.com/swagger | head -c 3000; echo
-          for u in https://api.poe2scout.com/swagger/doc.json https://api.poe2scout.com/swagger/openapi.json https://api.poe2scout.com/swagger/swagger.json https://api.poe2scout.com/openapi https://api.poe2scout.com/swagger/v1/openapi.json; do
-            echo "=== $u"; curl -sL -m 20 -A "$UA" -w "\nHTTP %{http_code}\n" "$u" | head -c 300; echo; done
+          echo "=== index.js"; curl -sL -m 20 -A "$UA" https://api.poe2scout.com/swagger/index.js | head -c 1500; echo
+          SPEC=$(curl -sL -m 20 -A "$UA" https://api.poe2scout.com/swagger/index.js | grep -oE 'url: *"[^"]+"' | head -1 | sed 's/url: *"//;s/"$//')
+          echo "SPEC=$SPEC"
+          case "$SPEC" in http*) U="$SPEC";; /*) U="https://api.poe2scout.com$SPEC";; *) U="https://api.poe2scout.com/swagger/$SPEC";; esac
+          curl -sL -m 30 -A "$UA" "$U" -o spec.json; wc -c spec.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open("spec.json"))
+          for p,ops in d.get("paths",{}).items():
+              for m,o in ops.items():
+                  params=[x.get("name") for x in o.get("parameters",[]) if isinstance(x,dict)]
+                  print(m.upper(), p, params, "|", (o.get("summary") or "")[:60])
+          PY
