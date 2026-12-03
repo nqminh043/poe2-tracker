@@ -44,6 +44,8 @@ h2{font-size:17px;margin:20px 0 8px}
 .card p{margin:0}
 .k-sell h3{color:var(--up)} .k-buy h3{color:var(--down)}
 .k-phase{background:var(--surface2)}
+.alist{margin:4px 0 6px;padding-left:18px}
+.alist li{margin:3px 0}
 .rate{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .rate .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -214,7 +216,7 @@ function renderAdvice(adv, hist) {
   $("#rateCard").innerHTML = rate;
   const all = (adv && adv.items || []).filter(a => a.kind !== "rate" || !ex);
   $("#adviceList").innerHTML = all.length ? all.map(a => `<div class="card k-${esc(a.kind)}"><h3>${esc(a.title)}</h3>${
-    a.list ? `<ul style="margin:4px 0 0;padding-left:18px">${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(a.text)}</p>`}</div>`).join("")
+    a.list ? `<ul class="alist">${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${a.text ? `<p class="${a.list ? "meta" : ""}">${esc(a.text)}</p>` : ""}</div>`).join("")
     : `<p class="empty">Chưa có lời khuyên. Dữ liệu sẽ có sau lần cập nhật đầu tiên.</p>`;
   $("#prompt").value = (adv && adv.prompt) || "";
 }

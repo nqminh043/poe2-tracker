@@ -131,6 +131,15 @@ def pct_24h(data) -> float | None:
     return round((b / a - 1) * 100, 1)
 
 
+SMALL_WORDS = {"of", "the", "and", "to", "a", "in"}
+
+
+def pretty_name(item_id) -> str:
+    """Đổi mã như "omen-of-light" thành "Omen of Light" khi poe.ninja không gửi tên."""
+    words = str(item_id or "?").replace("-", " ").split()
+    return " ".join(w if i and w in SMALL_WORDS else w.capitalize() for i, w in enumerate(words))
+
+
 def fmt_pct(x: float | None) -> str:
     return "?" if x is None else f"{x:+.0f}%"
 
@@ -185,7 +194,7 @@ def fetch_market(src: Source, league: str, status: dict) -> dict:
             val = (ln.get("primaryValue") or 0) * to_div
             items.append({
                 "id": ln.get("id"),
-                "name": meta.get("name") or str(ln.get("id")).replace("-", " ").title(),
+                "name": meta.get("name") or pretty_name(ln.get("id")),
                 "icon": ("https://web.poecdn.com" + meta["image"]) if str(meta.get("image", "")).startswith("/") else meta.get("image"),
                 "divine": round(val, 5),
                 "volume": round((ln.get("volumePrimaryValue") or 0) * to_div, 2),
@@ -325,12 +334,16 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
                 fallers.append((min(c24 or 0, (c7 or 0) / 2), it, g))
     risers.sort(key=lambda x: -x[0])
     fallers.sort(key=lambda x: x[0])
+    def line(it):
+        return f"{it['name']}: {fmt_price(it['divine'], ex)} ({fmt_pct(it['change_24h'])} 24h, {fmt_pct(it['change_7d'])} 7 ngày)"
     if risers:
-        lst = "; ".join(f"{it['name']} ({fmt_pct(it['change_24h'])} 24h, {fmt_pct(it['change_7d'])} 7 ngày, {fmt_price(it['divine'], ex)})" for _, it, _ in risers[:5])
-        adv.append({"kind": "sell", "title": "Đang tăng mạnh: bán nếu đang có", "text": lst + ". Nếu bạn đang giữ, bán dần khi giá còn cao. Tránh mua đuổi lúc đang tăng."})
+        lst = [line(it) for _, it, _ in risers[:5]]
+        adv.append({"kind": "sell", "title": "Đang tăng mạnh: bán nếu đang có", "list": lst,
+                    "text": "Nếu bạn đang giữ, bán dần khi giá còn cao. Tránh mua đuổi lúc đang tăng."})
     if fallers:
-        lst = "; ".join(f"{it['name']} ({fmt_pct(it['change_24h'])} 24h, {fmt_pct(it['change_7d'])} 7 ngày, {fmt_price(it['divine'], ex)})" for _, it, _ in fallers[:5])
-        adv.append({"kind": "buy", "title": "Đang giảm mạnh: mua nếu cần dùng", "text": lst + ". Nếu cần để craft hay dùng, đây là lúc mua rẻ. Đừng bán tháo nếu không cần tiền gấp."})
+        lst = [line(it) for _, it, _ in fallers[:5]]
+        adv.append({"kind": "buy", "title": "Đang giảm mạnh: mua nếu cần dùng", "list": lst,
+                    "text": "Nếu cần để craft hay dùng, đây là lúc mua rẻ. Đừng bán tháo nếu không cần tiền gấp."})
 
     # 3. Cơ chế đáng farm: giá trị trung bình 5 món đắt nhất có giao dịch
     mech = []
@@ -346,14 +359,16 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
     if mech:
         parts = []
         for avg, g, top in mech[:3]:
-            parts.append(f"{g['mechanic']}: đồ giá trị như {', '.join(i['name'] for i in top[:3])} (trung bình {fmt_price(avg, ex)}). Gợi ý: {g['hint']}.")
-        adv.append({"kind": "farm", "title": "Cơ chế đáng farm lúc này (theo giá đồ rơi)", "text": " ".join(parts), "list": parts})
+            parts.append(f"{g['mechanic']} (trung bình {fmt_price(avg, ex)}): {', '.join(i['name'] for i in top[:3])}. {g['hint']}.")
+        adv.append({"kind": "farm", "title": "Cơ chế đáng farm lúc này (theo giá đồ rơi)", "list": parts,
+                    "text": "Xếp theo giá trung bình 5 món đắt nhất của mỗi cơ chế. Xem tab Video để tìm hướng dẫn farm cơ chế đứng đầu."})
 
     # 4. Tablet
     tabs = next((g for g in market["groups"] if g["type"] == "PrecursorTablets"), None)
     if tabs and tabs["items"]:
         top = tabs["items"][:3]
-        adv.append({"kind": "tablet", "title": "Tablet đắt nhất", "text": "; ".join(f"{i['name']} ({fmt_price(i['divine'], ex)})" for i in top) + ". Tablet đắt = nhiều người dùng để farm: xem video về cơ chế đó. Nếu bạn nhặt được, bán sẽ có lời."})
+        adv.append({"kind": "tablet", "title": "Tablet đắt nhất", "list": [f"{i['name']}: {fmt_price(i['divine'], ex)}" for i in top],
+                    "text": "Tablet đắt nghĩa là nhiều người dùng nó để farm: xem video về cơ chế đó. Nhặt được thì bán sẽ có lời."})
 
     # 5. Craft: currency craft biến động
     cur = next((g for g in market["groups"] if g["type"] == "Currency"), None)
@@ -365,10 +380,10 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
         if cheap or dear:
             t = []
             if cheap:
-                t.append("Rẻ đi trong 7 ngày: " + ", ".join(f"{i['name']} ({fmt_pct(i['change_7d'])})" for i in cheap) + " → thời điểm tốt mua để craft.")
+                t.append("Rẻ đi (nên mua để craft): " + ", ".join(f"{i['name']} {fmt_pct(i['change_7d'])}" for i in cheap))
             if dear:
-                t.append("Đắt lên: " + ", ".join(f"{i['name']} ({fmt_pct(i['change_7d'])})" for i in dear) + " → craft dùng loại này đang tốn hơn, cân nhắc mua đồ sẵn.")
-            adv.append({"kind": "craft", "title": "Chi phí craft", "text": " ".join(t)})
+                t.append("Đắt lên (craft tốn hơn, cân nhắc mua đồ sẵn): " + ", ".join(f"{i['name']} {fmt_pct(i['change_7d'])}" for i in dear))
+            adv.append({"kind": "craft", "title": "Chi phí craft (7 ngày qua)", "list": t, "text": ""})
     return adv
 
 
@@ -429,6 +444,8 @@ def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             status[f"YouTube {handle}"] = f"lỗi: {e}"
     save_json(cache_path, cache)
+    seen = set()
+    videos = [v for v in videos if not (v["id"] in seen or seen.add(v["id"]))]
     videos.sort(key=lambda v: v["published"], reverse=True)
     return videos
 
@@ -448,8 +465,6 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                     le = e.find("a:link", ATOM)
                     link = le.get("href") if le is not None else ""
                 date = e.findtext("pubDate") or e.findtext("a:updated", namespaces=ATOM) or e.findtext("a:published", namespaces=ATOM) or ""
-                if "pathofexile.com/news" in url and not POE2_RE.search(title) and "poe2" not in link.lower():
-                    continue
                 items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip()})
                 n += 1
             status[f"Tin: {name}"] = f"ok ({n} tin)"
@@ -483,7 +498,7 @@ def build_prompt(market: dict, advice: list, videos: list) -> str:
             lines.append(f"- {i['name']}: {fmt_price(i['divine'], ex)}, {fmt_pct(i['change_24h'])} / {fmt_pct(i['change_7d'])}")
     lines.append("\nNhận xét tự động của trang:")
     for a in advice:
-        lines.append(f"- {a['title']}: {a['text']}")
+        lines.append(f"- {a['title']}: {'; '.join(a.get('list') or [])} {a.get('text', '')}".rstrip())
     if videos:
         lines.append("\nVideo mới gần đây:")
         for v in videos[:10]:
