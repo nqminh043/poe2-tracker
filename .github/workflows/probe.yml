@@ -8,11 +8,7 @@ jobs:
     steps:
       - run: |
           UA="poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
-          echo "=== index.js"; curl -sL -m 20 -A "$UA" https://api.poe2scout.com/swagger/index.js | head -c 1500; echo
-          SPEC=$(curl -sL -m 20 -A "$UA" https://api.poe2scout.com/swagger/index.js | grep -oE 'url: *"[^"]+"' | head -1 | sed 's/url: *"//;s/"$//')
-          echo "SPEC=$SPEC"
-          case "$SPEC" in http*) U="$SPEC";; /*) U="https://api.poe2scout.com$SPEC";; *) U="https://api.poe2scout.com/swagger/$SPEC";; esac
-          curl -sL -m 30 -A "$UA" "$U" -o spec.json; wc -c spec.json
+          curl -sL -m 30 -A "$UA" https://api.poe2scout.com/openapi/v1.json -o spec.json; wc -c spec.json
           python3 - <<'PY'
           import json
           d=json.load(open("spec.json"))
@@ -20,4 +16,10 @@ jobs:
               for m,o in ops.items():
                   params=[x.get("name") for x in o.get("parameters",[]) if isinstance(x,dict)]
                   print(m.upper(), p, params, "|", (o.get("summary") or "")[:60])
+          import re
+          sc=d.get("components",{}).get("schemas",{})
+          for name in sc:
+              if re.search(r"League|Currency|Item|Price|History|Category", name):
+                  print("SCHEMA", name, list((sc[name].get("properties") or {}).keys())[:20])
           PY
+          echo "=== leagues"; curl -sL -m 20 -A "$UA" https://api.poe2scout.com/leagues | head -c 1200; echo
