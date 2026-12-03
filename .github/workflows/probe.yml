@@ -7,11 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          UA="poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
-          B=https://api.poe2scout.com
-          echo "=== realms"; curl -sL -m 20 -A "$UA" $B/Realms | head -c 600; echo
-          echo "=== leagues"; curl -sL -m 20 -A "$UA" $B/poe2/Leagues | head -c 1500; echo
-          L=$(curl -sL -m 20 -A "$UA" $B/poe2/Leagues | python3 -c "import json,sys;d=json.load(sys.stdin);print([x['Value'] for x in d if x.get('IsCurrent')][0])")
-          echo "L=$L"; LQ=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$L")
-          echo "=== categories"; curl -sL -m 20 -A "$UA" "$B/poe2/Leagues/$LQ/Items/Categories" | head -c 1500; echo
-          echo "=== currency"; curl -sL -m 20 -A "$UA" "$B/poe2/Leagues/$LQ/Currencies/ByCategory?category=currency&perPage=3&dataPoints=7&frequencyHours=24" | head -c 2500; echo
+          git clone -q --depth 1 https://github.com/NeverSinkDev/NeverSink-PoE2litefilter ns || git clone -q --depth 1 https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2 ns
+          ls ns | head -30
+          F=$(ls ns/*.filter | head -1); echo "FILE=$F"
+          echo "=== classes"; grep -ohE '^\s*Class (==\s*)?"[^#]*' ns/*.filter | sed 's/^\s*Class\s*(==\s*)\?//' | tr '"' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$\|^==' | sort -u
+          echo "=== conditions"; grep -ohE '^\s+[A-Z][A-Za-z]+' ns/*.filter | sort | uniq -c | sort -rn | head -45
+          echo "=== license"; ls ns | grep -i licen; head -5 ns/LICENSE* 2>/dev/null
+          echo "=== readme path"; grep -iE 'my games|documents|folder|options' ns/README* | head -10
+          echo "=== sample"; sed -n '1,60p' "$F"
