@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-03T22:40+07:00",
+ "updated": "2026-12-03T22:43+07:00",
  "sources": {
-  "poe2scout (tên + icon)": "lỗi: https://api.poe2scout.com/poe2/Leagues/Forbidden%20Rites/Currencies/ByCategory?category=currency&perPage=200&dataPoints=1&frequencyHours=24: HTTP Error 400: Bad Request (dùng bản lưu)",
+  "poe2scout (tên + icon)": "ok (638 món)",
   "poe.ninja [Forbidden Rites] Currency": "ok (50 món)",
   "poe.ninja [Forbidden Rites] Omen": "ok (39 món)",
   "poe.ninja [Forbidden Rites] Essence": "ok (54 món)",
@@ -31,7 +31,7 @@
   "YouTube @Fubgun": "ok (10 video PoE 2 mới)",
   "YouTube @Zizaran": "ok (10 video PoE 2 mới)",
   "YouTube @Palsteron": "ok (2 video PoE 2 mới)",
-  "YouTube @ghazzytv": "ok (13 video PoE 2 mới)",
+  "YouTube @ghazzytv": "ok (12 video PoE 2 mới)",
   "YouTube @Pohx": "ok (0 video PoE 2 mới)",
   "YouTube @Goratha": "ok (0 video PoE 2 mới)",
   "YouTube @Lolcohol": "ok (11 video PoE 2 mới)",
