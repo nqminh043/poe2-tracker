@@ -243,6 +243,9 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 </section>
 
 <section id="videos">
+  <input type="search" id="vq" placeholder="Tìm video: tên skill, class, farm, craft…" style="width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);margin:4px 0 6px">
+  <div class="row2" style="margin:2px 0 0;font-size:13px;color:var(--muted)">Từ khoá nổi bật <div class="seg sm" id="trWin"><button data-w="1" aria-pressed="false">Hôm nay</button><button data-w="7" aria-pressed="true">Tuần này</button></div></div>
+  <div class="chips" id="trendChips"></div>
   <div class="chips" id="videoChips"></div>
   <div class="videos" id="videoList"></div>
   <p class="status">Muốn thêm hoặc bớt kênh? Sửa file <code>config/channels.txt</code> trên GitHub (xem README).</p>
@@ -466,9 +469,31 @@ $("#rows").addEventListener("click", e => {
   openRow = tr;
 });
 
+const TR_STOP = new Set(("a an and are as at be by for from i in is it its me my of on or so the this to was with you your we our us vs not no yes how what why when who which all any just more most new best top get got make makes making made use using vs versus can will do does did am im ive dont doesnt cant wont now here there that these those than then out up down over into about after before one two very really still even also only much many some every first last day days week weeks ever never again way ways thing things lot lots time times part ft feat looks look looking full need needs want feature features " +
+  "poe poe2 path exile exile2 2 build builds guide guides gameplay video videos live stream streams streamer patch league leagues season update showcase tier list tierlist game games player players play playing played ggg path_of_exile").split(" "));
+let trWin = 7;
+function trTokens(title) {
+  const w = title.toLowerCase().replace(/path of exile 2|path of exile|poe ?2/g, " ").replace(/[’']/g, "").replace(/[^a-z0-9.'+ ]+/g, " ").split(/\s+/).map(x => x.replace(/^[.'+]+|[.'+]+$/g, "").replace(/'s$/, "")).filter(Boolean);
+  const keep = (x) => x.length > 1 && !TR_STOP.has(x) && !/^\d+$/.test(x) || /^\d+\.\d+[a-z]?$/.test(x);
+  const out = new Set();
+  w.forEach((x, i) => { if (keep(x)) out.add(x); const y = w[i + 1]; if (y && keep(x) && keep(y)) out.add(x + " " + y); });
+  return out;
+}
+function trTop() {
+  const now = Date.now(), cnt = new Map();
+  for (const v of videos) { const t = Date.parse(v.published); if (!(now - t <= trWin * 86400000)) continue;
+    for (const k of trTokens(v.title)) cnt.set(k, (cnt.get(k) || 0) + 1); }
+  let arr = [...cnt].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || b[0].split(" ").length - a[0].split(" ").length);
+  const bis = arr.filter(([k]) => k.includes(" "));
+  arr = arr.filter(([k, n]) => k.includes(" ") || !bis.some(([b, m]) => m >= n && b.split(" ").includes(k)));
+  return arr.slice(0, 12);
+}
 function renderVideos() {
+  const top = trTop(), vq = $("#vq").value.trim().toLowerCase();
+  $("#trWin").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.w === trWin));
+  $("#trendChips").innerHTML = top.length ? top.map(([k, n]) => `<button class="chip" data-tr="${esc(k)}" aria-pressed="${vq === k}">${esc(k)} <span style="opacity:.6">${n}</span></button>`).join("") : `<span class="meta" style="font-size:13px">Chưa có từ nào lặp lại trong ${trWin === 1 ? "hôm nay" : "tuần này"}.</span>`;
   $("#videoChips").innerHTML = Object.entries(TAGS).map(([k, v]) => `<button class="chip" aria-pressed="${k === vtag}" data-v="${k}">${v}</button>`).join("");
-  const list = videos.filter(v => vtag === "all" || (v.tags || []).includes(vtag));
+  const list = videos.filter(v => (vtag === "all" || (v.tags || []).includes(vtag)) && (!vq || (v.title + " " + v.channel).toLowerCase().includes(vq)));
   $("#videoList").innerHTML = list.map(v => `<a class="video" href="${esc(v.url)}" target="_blank" rel="noopener">
     <img src="${esc(v.thumb)}" alt="" loading="lazy"><div><b>${esc(v.title)}</b>
     <span class="meta">${esc(v.channel)} · ${fmtTime(v.published)}</span><br>${(v.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></a>`).join("")
@@ -534,6 +559,9 @@ document.querySelector("nav").addEventListener("click", e => {
   window.scrollTo({top: 0});
 });
 $("#groupChips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { group = +b.dataset.g; $("#q").value = ""; renderMarket(); } });
+$("#vq").addEventListener("input", renderVideos);
+$("#trendChips").addEventListener("click", e => { const b = e.target.closest("[data-tr]"); if (b) { $("#vq").value = $("#vq").value.trim().toLowerCase() === b.dataset.tr ? "" : b.dataset.tr; renderVideos(); } });
+$("#trWin").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) { trWin = +b.dataset.w; renderVideos(); } });
 $("#videoChips").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { vtag = b.dataset.v; renderVideos(); } });
 $("#q").addEventListener("input", renderMarket);
 $("#copyBtn").addEventListener("click", async () => {
