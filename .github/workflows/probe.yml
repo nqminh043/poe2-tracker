@@ -8,18 +8,10 @@ jobs:
     steps:
       - run: |
           UA="poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
-          curl -sL -m 30 -A "$UA" https://api.poe2scout.com/openapi/v1.json -o spec.json; wc -c spec.json
-          python3 - <<'PY'
-          import json
-          d=json.load(open("spec.json"))
-          for p,ops in d.get("paths",{}).items():
-              for m,o in ops.items():
-                  params=[x.get("name") for x in o.get("parameters",[]) if isinstance(x,dict)]
-                  print(m.upper(), p, params, "|", (o.get("summary") or "")[:60])
-          import re
-          sc=d.get("components",{}).get("schemas",{})
-          for name in sc:
-              if re.search(r"League|Currency|Item|Price|History|Category", name):
-                  print("SCHEMA", name, list((sc[name].get("properties") or {}).keys())[:20])
-          PY
-          echo "=== leagues"; curl -sL -m 20 -A "$UA" https://api.poe2scout.com/leagues | head -c 1200; echo
+          B=https://api.poe2scout.com
+          echo "=== realms"; curl -sL -m 20 -A "$UA" $B/Realms | head -c 600; echo
+          echo "=== leagues"; curl -sL -m 20 -A "$UA" $B/poe2/Leagues | head -c 1500; echo
+          L=$(curl -sL -m 20 -A "$UA" $B/poe2/Leagues | python3 -c "import json,sys;d=json.load(sys.stdin);print([x['Value'] for x in d if x.get('IsCurrent')][0])")
+          echo "L=$L"; LQ=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$L")
+          echo "=== categories"; curl -sL -m 20 -A "$UA" "$B/poe2/Leagues/$LQ/Items/Categories" | head -c 1500; echo
+          echo "=== currency"; curl -sL -m 20 -A "$UA" "$B/poe2/Leagues/$LQ/Currencies/ByCategory?category=currency&perPage=3&dataPoints=7&frequencyHours=24" | head -c 2500; echo
