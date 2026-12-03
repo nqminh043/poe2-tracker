@@ -252,6 +252,11 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 </section>
 
 <section id="news">
+  <div class="card" id="fbBox" style="display:none">
+    <h3>Facebook</h3>
+    <p class="meta" style="margin:2px 0 8px">Facebook không cho trang ngoài tự đọc bài viết, nên đây là lối tắt: bấm để mở ngay trong app Facebook. Thêm nhóm bạn hay đọc bằng cách sửa file <code>config/facebook.txt</code> trên GitHub.</p>
+    <div class="chips" id="fbLinks" style="flex-wrap:wrap"></div>
+  </div>
   <div class="news" id="newsList"></div>
 </section>
 
@@ -501,7 +506,9 @@ function renderVideos() {
 }
 
 function renderNews(news) {
-  const items = (news && news.items) || [];
+  const items = (news && news.items) || [], fb = (news && news.links) || [];
+  $("#fbBox").style.display = fb.length ? "" : "none";
+  $("#fbLinks").innerHTML = fb.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(l.name)} ↗</a>`).join("");
   $("#newsList").innerHTML = items.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<br><small>${esc(n.source)}${n.date ? " · " + esc(n.date.slice(0, 16)) : ""}</small></a>`).join("")
     || `<p class="empty">Chưa có tin. Xem tab Công cụ để biết nguồn nào đang lỗi.</p>`;
 }

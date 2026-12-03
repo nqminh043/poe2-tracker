@@ -47,6 +47,10 @@ Sửa file [`config/settings.json`](config/settings.json):
 
 Giữ nguyên dấu ngoặc kép, dấu phẩy. Nếu sửa sai, trang báo lỗi; chỉ cần sửa lại cho đúng.
 
+### Thêm trang, nhóm Facebook
+
+Sửa file [`config/facebook.txt`](config/facebook.txt). Mỗi dòng: `Tên hiển thị | link nhóm hoặc trang`. Các link hiện ở đầu tab **Tin tức**, bấm là mở Facebook. Facebook không cho trang ngoài tự đọc bài viết (cả nhóm lẫn trang), nên trang chỉ làm lối tắt, không tự tóm tắt bài được.
+
 ### Thêm nguồn tin
 
 Sửa file [`config/feeds.txt`](config/feeds.txt). Mỗi dòng: `Tên hiển thị | link RSS`.

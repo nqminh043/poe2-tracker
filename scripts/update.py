@@ -766,7 +766,8 @@ def main() -> int:
     news = fetch_news(src, status) if not args.fixture else []
     if not args.fixture:
         old = load_json(OUT / "news.json", {}).get("items", [])
-        save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old})
+        fb = [{"name": n.strip(), "url": u.strip()} for n, _, u in (x.partition("|") for x in read_lines(CONFIG / "facebook.txt")) if u.strip().startswith("https://")]
+        save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old, "links": fb})
 
     for slug, (market, advice) in results.items():
         save_json(OUT / f"advice-{slug}.json", {"updated": now_vn().isoformat(timespec="minutes"), "league": market.get("league"),
