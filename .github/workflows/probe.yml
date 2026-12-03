@@ -7,11 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          git clone -q --depth 1 https://github.com/NeverSinkDev/NeverSink-PoE2litefilter ns || git clone -q --depth 1 https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2 ns
-          ls ns | head -30
-          F=$(ls ns/*.filter | head -1); echo "FILE=$F"
-          echo "=== classes"; grep -ohE '^\s*Class (==\s*)?"[^#]*' ns/*.filter | sed 's/^\s*Class\s*(==\s*)\?//' | tr '"' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$\|^==' | sort -u
-          echo "=== conditions"; grep -ohE '^\s+[A-Z][A-Za-z]+' ns/*.filter | sort | uniq -c | sort -rn | head -45
-          echo "=== license"; ls ns | grep -i licen; head -5 ns/LICENSE* 2>/dev/null
-          echo "=== readme path"; grep -iE 'my games|documents|folder|options' ns/README* | head -10
-          echo "=== sample"; sed -n '1,60p' "$F"
+          git clone -q --depth 1 https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2 ns
+          echo "=== files"; ls -la ns | head -40; ls ns/*/ 2>/dev/null | head -40
+          F="ns/NeverSink's filter 2 - 3-STRICT.filter"
+          echo "=== gold"; grep -n -B2 -A8 '"Gold"' "$F" | head -40
+          echo "=== waystone"; grep -n -B3 -A8 'Class == "Waystones"' "$F" | head -50
+          echo "=== hide normal"; grep -n -B2 -A6 '^Hide' "$F" | head -50
+          echo "=== currency top"; grep -n -A10 'Divine Orb' "$F" | head -25
