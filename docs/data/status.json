@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:25+07:00",
+ "updated": "2026-12-03T22:32+07:00",
  "sources": {
   "poe.ninja [Forbidden Rites] Currency": "ok (50 món)",
   "poe.ninja [Forbidden Rites] Omen": "ok (39 món)",
@@ -9,20 +9,20 @@
   "poe.ninja [Forbidden Rites] Expedition": "ok (16 món)",
   "poe.ninja [Forbidden Rites] Abyssal Bones (Abyss)": "ok (15 món)",
   "poe.ninja [Forbidden Rites] Soul Core": "ok (47 món)",
-  "poe.ninja [Forbidden Rites] Rune": "ok (111 món)",
+  "poe.ninja [Forbidden Rites] Rune": "ok (114 món)",
   "poe.ninja [Forbidden Rites] Fragment": "ok (23 món)",
   "poe.ninja [Forbidden Rites] Uncut Gem": "ok (42 món)",
   "poe.ninja [Forbidden Rites] Precursor Tablet": "ok (23 món)",
   "poe.ninja [Forbidden Rites] Unique Tablet": "ok (9 món)",
   "poe.ninja [Standard] Currency": "ok (44 món)",
-  "poe.ninja [Standard] Omen": "ok (30 món)",
-  "poe.ninja [Standard] Essence": "ok (12 món)",
+  "poe.ninja [Standard] Omen": "ok (31 món)",
+  "poe.ninja [Standard] Essence": "ok (14 món)",
   "poe.ninja [Standard] Catalyst (Breach)": "ok (27 món)",
   "poe.ninja [Standard] Liquid Emotion (Delirium)": "ok (13 món)",
-  "poe.ninja [Standard] Expedition": "ok (7 món)",
+  "poe.ninja [Standard] Expedition": "ok (8 món)",
   "poe.ninja [Standard] Abyssal Bones (Abyss)": "ok (11 món)",
-  "poe.ninja [Standard] Soul Core": "ok (25 món)",
-  "poe.ninja [Standard] Rune": "ok (53 món)",
+  "poe.ninja [Standard] Soul Core": "ok (27 món)",
+  "poe.ninja [Standard] Rune": "ok (51 món)",
   "poe.ninja [Standard] Fragment": "ok (17 món)",
   "poe.ninja [Standard] Uncut Gem": "ok (26 món)",
   "poe.ninja [Standard] Precursor Tablet": "ok (0 món)",
@@ -38,6 +38,7 @@
   "YouTube @tytykiller": "ok (0 video PoE 2 mới)",
   "YouTube @Ventrua": "ok (2 video PoE 2 mới)",
   "Tin: Reddit r/PathOfExile2 (nổi bật trong tuần)": "lỗi: https://www.reddit.com/r/PathOfExile2/top/.rss?t=week: HTTP Error 429: Too Many Requests",
-  "Tin: Tin chính thức GGG (cả PoE 1 và PoE 2)": "ok (15 tin)"
+  "Tin: Tin chính thức GGG (cả PoE 1 và PoE 2)": "ok (15 tin)",
+  "Thông báo Discord": "chưa cài (xem README, mục Thông báo Discord)"
  }
 }
