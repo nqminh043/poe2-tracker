@@ -16,6 +16,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
 | Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
 | Filter | Tạo loot filter theo giai đoạn chơi (Leveling, Đầu map, Endgame, Farm giàu), nền là filter NeverSink, đồ đắt theo giá hiện tại được làm nổi bật. |
+| Craft | Tập craft: chọn đồ gốc và item level, bấm Transmute, Augment, Alchemy, Regal, Exalted, Chaos, Annul, Essence như trong game. Đếm currency đã tiêu theo giá hiện tại, đánh dấu ★ mod đáng tiền theo meta, nút mở trang trade với sẵn đồ vừa craft. Tỉ lệ ra mod là ước lượng. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.

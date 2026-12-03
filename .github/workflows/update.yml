@@ -30,6 +30,9 @@ jobs:
         run: python scripts/update.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Cập nhật danh sách mod trade
+        if: always()
+        run: python scripts/update_trade_stats.py
       - name: Cập nhật loot filter NeverSink
         if: always()
         run: python scripts/update_filters.py

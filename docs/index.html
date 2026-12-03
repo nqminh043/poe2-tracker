@@ -139,6 +139,27 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 .drop .lbl{font-family:Georgia,"Times New Roman",serif;padding:1px 7px;border:2px solid transparent;white-space:nowrap;line-height:1.35;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
 .drop .mm{position:absolute;top:0;right:-6px;font-size:11px;line-height:1}
 .drop.hidden .lbl{opacity:.35;text-decoration:line-through;font-size:11px!important;background:transparent!important;border-color:transparent!important;color:#aaa!important}
+.crsel{display:grid;grid-template-columns:1fr 1fr 90px;gap:8px}
+.crsel label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);min-width:0}
+.crsel select,.crsel input,.cress select{font:inherit;font-size:14px;color:var(--text);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0;width:100%}
+.critem{background:#0d0c0a;border:1px solid #3a342a;border-radius:10px;overflow:hidden;color:#ddd;margin:10px 0}
+.crname{text-align:center;font-family:Georgia,serif;font-size:17px;padding:8px;border-bottom:2px solid;background:#1c1914}
+.crbody{padding:10px 12px}
+.crbody .meta{color:#9a917f}
+.crimp{color:#8888ff;text-align:center;padding:4px 0;border-bottom:1px solid #2c271f}
+.crmods{list-style:none;padding:0;margin:8px 0;color:#8888ff;font-size:14.5px}
+.crmods li{padding:4px 0;border-bottom:1px dashed #2c271f}
+.crmods li.val{color:#ffd76a}
+.crmods .tg{display:inline-block;font-size:10.5px;color:#9a917f;border:1px solid #3a342a;border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px}
+.crmods .star{color:#ffd76a}
+.crbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.crb{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.crb b{font-size:14px}.crb span{font-size:11.5px;color:var(--muted);line-height:1.25}.crb .pr{color:var(--accent)}
+.crb:disabled{opacity:.45;cursor:not-allowed}
+.crb:not(:disabled):active{transform:scale(.97)}
+.cress{display:flex;gap:6px;margin-top:8px}
+.crtab{width:100%;font-size:13px}.crtab td{padding:5px 4px}
+@media (max-width:600px){.crsel{grid-template-columns:1fr 1fr}.crsel label:last-child{grid-column:span 2}.crbtns{grid-template-columns:1fr 1fr}}
 .seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
 .seg button[aria-checked="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -152,8 +173,8 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   header{padding:14px 0 4px}
   h1{font-size:19px}
-  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
-  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:10px;font-size:10.5px;min-height:48px;white-space:nowrap}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:10px;font-size:10px;min-height:48px;white-space:nowrap}
   nav button .ico{display:block;font-size:19px;line-height:1}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -16px 8px;padding:0 16px}
   .chip{flex:none;padding:8px 14px;font-size:14px}
@@ -189,6 +210,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <button role="tab" data-tab="videos"><span class="ico" aria-hidden="true">▶️</span>Video</button>
   <button role="tab" data-tab="news"><span class="ico" aria-hidden="true">📰</span>Tin tức</button>
   <button role="tab" data-tab="filter"><span class="ico" aria-hidden="true">🧹</span>Filter</button>
+  <button role="tab" data-tab="craft"><span class="ico" aria-hidden="true">⚒️</span>Craft</button>
   <button role="tab" data-tab="tools"><span class="ico" aria-hidden="true">🧰</span>Công cụ</button>
 </nav>
 
@@ -286,6 +308,29 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
       </ol>
     </details>
   </div>
+</section>
+
+<section id="craft">
+  <h2 style="margin-top:4px">Tập craft đồ</h2>
+  <p class="meta">Chọn món đồ gốc, bấm currency để thử như trong game. Không tốn gì thật, trang đếm số currency bạn đã dùng và quy ra giá hiện tại.</p>
+  <div class="card" style="margin-top:10px">
+    <div class="crsel">
+      <label>Loại đồ<select id="crType"></select></label>
+      <label>Đồ gốc<select id="crBase"></select></label>
+      <label>Item level<input id="crIlvl" type="number" min="1" max="100" value="82" inputmode="numeric"></label>
+    </div>
+    <div class="critem" id="crItem"></div>
+    <div class="crbtns" id="crBtns"></div>
+    <div class="cress"><select id="crEss"></select><button class="btn" id="crEssBtn">Dùng</button></div>
+    <p class="meta" id="crEssWhy" style="margin-top:4px;font-size:12.5px"></p>
+    <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="crReset">Làm lại món mới</button><a class="btn ghost" id="crTrade" href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener">Tra giá trên trade ↗</a></p>
+    <p class="meta" id="crTradeNote" style="font-size:12.5px"></p>
+  </div>
+  <div class="card"><h3>Đã tiêu</h3><div id="crCost"></div></div>
+  <div class="card"><h3>Mod đáng craft cho loại đồ này</h3><p class="meta" style="margin-bottom:6px">Mod được nhiều build ưa chuộng (★). Đây là ước lượng theo meta, không phải giá trade thật: muốn biết giá chính xác, bấm "Tra giá trên trade".</p><div id="crHint"></div></div>
+  <div class="card"><h3>Diễn biến</h3><ul class="alist" id="crLog"></ul></div>
+  <details class="card"><summary><b>Mod có thể ra tiếp và tỉ lệ</b></summary><div id="crPool" style="margin-top:8px"></div></details>
+  <p class="meta" style="margin-top:8px">Dữ liệu mod, tier và item level lấy từ <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">Path of Building</a> (trích từ game). <b>Tỉ lệ ra mod là ước lượng</b>: dữ liệu công khai không có trọng số thật, nên trang coi mọi tier đủ điều kiện có cơ hội như nhau. Trong game, tier cao thường hiếm hơn. Bản này chưa có Omen, Desecrate và Greater/Perfect orb.</p>
 </section>
 
 <section id="tools">
@@ -496,6 +541,208 @@ $("#copyBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(t); } catch { const a = $("#prompt"); a.closest("details").open = true; a.select(); document.execCommand("copy"); }
   $("#copyBtn").textContent = "Đã sao chép ✓"; setTimeout(() => $("#copyBtn").textContent = "Sao chép câu hỏi", 2000);
 });
+// ===== Tập craft =====
+const CR_ATTACK = ["LocalPhysicalDamagePercent", "LocalIncreasedPhysicalDamagePercentAndAccuracyRating", "LocalPhysicalDamage", "LocalIncreasedAttackSpeed", "LocalBaseCriticalStrikeChance", "LocalCriticalStrikeMultiplier", "LocalFireDamage", "LocalColdDamage", "LocalLightningDamage"];
+const CR_CASTER = ["GlobalIncreaseSpellSkillGemLevelWeapon", "GlobalIncreaseFireSpellSkillGemLevelWeapon", "GlobalIncreaseColdSpellSkillGemLevelWeapon", "GlobalIncreaseLightningSpellSkillGemLevelWeapon", "GlobalIncreaseChaosSpellSkillGemLevelWeapon", "GlobalIncreasePhysicalSpellSkillGemLevelWeapon", "WeaponSpellDamage", "IncreasedCastSpeed", "SpellCriticalStrikeChance", "SpellCriticalStrikeMultiplier", "DamageGainedAsFire", "DamageGainedAsCold", "DamageGainedAsLightning", "FireDamageWeaponPrefix", "ColdDamageWeaponPrefix", "LightningDamageWeaponPrefix"];
+const CR_RES = ["FireResistance", "ColdResistance", "LightningResistance", "ChaosResistance", "AllResistances"];
+const CR_DEF = ["IncreasedLife", "LocalEnergyShield", "LocalEnergyShieldPercent", "LocalPhysicalDamageReductionRatingPercent", "LocalEvasionRatingIncreasePercent", "LocalArmourAndEnergyShield", "LocalArmourAndEvasion", "LocalEvasionAndEnergyShield", "LocalIncreasedEnergyShieldAndLife", "LocalIncreasedArmourAndLife", "LocalIncreasedEvasionAndLife"];
+const CR_VALUE = {
+  "Bow": [...CR_ATTACK, "GlobalIncreaseProjectileSkillGemLevelWeapon", "AdditionalArrowChanceCanExceed100%"],
+  "Crossbow": [...CR_ATTACK, "GlobalIncreaseProjectileSkillGemLevelWeapon", "AdditionalAmmo"],
+  "Spear": [...CR_ATTACK, "GlobalIncreaseMeleeSkillGemLevelWeapon", "GlobalIncreaseProjectileSkillGemLevelWeapon"],
+  "One Hand Mace": [...CR_ATTACK, "GlobalIncreaseMeleeSkillGemLevelWeapon"],
+  "Two Hand Mace": [...CR_ATTACK, "GlobalIncreaseMeleeSkillGemLevelWeapon"],
+  "Warstaff": [...CR_ATTACK, "GlobalIncreaseMeleeSkillGemLevelWeapon"],
+  "Talisman": [...CR_ATTACK, "GlobalIncreaseMeleeSkillGemLevelWeapon", "GlobalIncreaseMinionSpellSkillGemLevelWeapon"],
+  "Wand": CR_CASTER, "Staff": CR_CASTER, "Focus": [...CR_CASTER, "LocalEnergyShieldPercent", "LocalEnergyShield"],
+  "Sceptre": ["BaseSpirit", "LocalIncreasedSpiritPercent", "AlliesInPresenceAllDamage", "GlobalIncreaseMinionSpellSkillGemLevelWeapon", "AlliesInPresenceIncreasedAttackSpeed", "AlliesInPresenceIncreasedCastSpeed", "AlliesInPresenceCriticalStrikeMultiplier"],
+  "Quiver": ["GlobalIncreaseProjectileSkillGemLevel", "IncreasedAttackSpeed", "AttackCriticalStrikeChance", "AttackCriticalStrikeMultiplier", "DamageWithBowSkills", "AdditionalArrowChanceCanExceed100%", "PhysicalDamage"],
+  "Amulet": ["GlobalIncreaseSpellSkillGemLevel", "GlobalIncreaseMeleeSkillGemLevel", "GlobalIncreaseProjectileSkillGemLevel", "GlobalIncreaseMinionSpellSkillGemLevel", "BaseSpirit", "IncreasedLife", "AllAttributes", "CriticalStrikeMultiplier", "GlobalEnergyShieldPercent", ...CR_RES],
+  "Ring": ["IncreasedLife", "IncreasedAttackSpeed", "IncreasedCastSpeed", "ItemFoundRarityIncrease", "PhysicalDamage", "FireDamage", "ColdDamage", "LightningDamage", ...CR_RES],
+  "Belt": ["IncreasedLife", "Strength", "BeltIncreasedCharmDuration", "BeltReducedCharmChargesUsed", ...CR_RES],
+  "Boots": ["MovementVelocity", ...CR_DEF, ...CR_RES],
+  "Gloves": ["IncreasedAttackSpeed", "PhysicalDamage", "FireDamage", "ColdDamage", "LightningDamage", "AttackCriticalStrikeMultiplier", "CriticalStrikeMultiplier", ...CR_DEF, ...CR_RES],
+  "Helmet": [...CR_DEF, ...CR_RES, "CriticalStrikeChance"],
+  "Body Armour": ["BaseSpirit", "MaximumLifeIncreasePercent", ...CR_DEF, ...CR_RES],
+  "Shield": ["LocalIncreasedBlockPercentage", ...CR_DEF, ...CR_RES],
+  "Buckler": ["LocalIncreasedBlockPercentage", ...CR_DEF, ...CR_RES],
+};
+const CURR = [
+  {id: "trans", n: "Transmute", full: "Orb of Transmutation", vn: "Thường → Magic, thêm 1 mod"},
+  {id: "aug", n: "Augment", full: "Orb of Augmentation", vn: "Magic còn chỗ: thêm 1 mod"},
+  {id: "alch", n: "Alchemy", full: "Orb of Alchemy", vn: "Thường → Rare với 4 mod"},
+  {id: "regal", n: "Regal", full: "Regal Orb", vn: "Magic → Rare, thêm 1 mod"},
+  {id: "exalt", n: "Exalted", full: "Exalted Orb", vn: "Rare còn chỗ: thêm 1 mod"},
+  {id: "chaos", n: "Chaos", full: "Chaos Orb", vn: "Rare: bỏ 1 mod ngẫu nhiên, thêm 1 mod"},
+  {id: "annul", n: "Annul", full: "Orb of Annulment", vn: "Bỏ 1 mod ngẫu nhiên"},
+];
+let CR = null, crIt = null, crSpent = {}, crLog = [];
+const crPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+function crWeight(m, tags) { for (const [k, v] of m.w) if (tags.includes(k)) return v; return 0; }
+function crPool(it, type) {
+  const used = new Set(it.mods.map(x => CR.mods[x.id].g));
+  const nP = it.mods.filter(x => CR.mods[x.id].t === "P").length, nS = it.mods.length - nP;
+  const max = it.rarity === "Magic" ? 1 : 3;
+  const out = [];
+  for (const [id, m] of Object.entries(CR.mods)) {
+    if (m.l > it.ilvl || used.has(m.g)) continue;
+    if ((m.t === "P" && nP >= max) || (m.t === "S" && nS >= max)) continue;
+    if (type && m.t !== type) continue;
+    const w = crWeight(m, it.base.tags); if (w > 0) out.push([id, w]);
+  }
+  return out;
+}
+function crRoll(text) { return text.replace(/\((-?[\d.]+)-(-?[\d.]+)\)/g, (_, a, b) => { const lo = +a, hi = +b, dec = (a + b).includes("."); const v = lo + Math.random() * (hi - lo); return dec ? v.toFixed(1) : Math.round(v); }); }
+function crMake(id) { const m = CR.mods[id]; return {id, x: m.x.map(crRoll)}; }
+function crAdd(it) { const pool = crPool(it); if (!pool.length) return false; const tot = pool.reduce((s, p) => s + p[1], 0); let r = Math.random() * tot; for (const [id, w] of pool) { r -= w; if (r <= 0) { it.mods.push(crMake(id)); return true; } } it.mods.push(crMake(pool[pool.length - 1][0])); return true; }
+function crTier(id, it) {
+  const m = CR.mods[id];
+  const same = Object.entries(CR.mods).filter(([, o]) => o.g === m.g && o.t === m.t && crWeight(o, it.base.tags) > 0).map(([, o]) => o.l).sort((a, b) => b - a);
+  return Math.max(1, same.indexOf(m.l) + 1);
+}
+function crValuable(id, it) { const g = CR.mods[id].g; return (CR_VALUE[it.base.k] || []).includes(g) && crTier(id, it) <= 3; }
+function crCan(cid) {
+  const it = crIt; if (!it) return "Chưa chọn đồ";
+  const r = it.rarity, n = it.mods.length;
+  switch (cid) {
+    case "trans": return r === "Normal" ? "" : "Chỉ dùng cho đồ thường (trắng)";
+    case "alch": return r === "Normal" ? "" : "Chỉ dùng cho đồ thường (trắng)";
+    case "aug": return r !== "Magic" ? "Chỉ dùng cho đồ Magic" : n >= 2 ? "Đồ Magic đã đủ 2 mod" : "";
+    case "regal": return r === "Magic" ? "" : "Chỉ dùng cho đồ Magic";
+    case "exalt": return r !== "Rare" ? "Chỉ dùng cho đồ Rare" : n >= 6 ? "Đồ Rare đã đủ 6 mod" : "";
+    case "chaos": return r === "Rare" && n ? "" : "Chỉ dùng cho đồ Rare có mod";
+    case "annul": return (r === "Magic" || r === "Rare") && n ? "" : "Đồ không có mod để bỏ";
+  }
+  return "";
+}
+function crEssCan(e) {
+  const it = crIt; if (!it) return "Chưa chọn đồ";
+  const mid = e.m[it.base.k]; if (!mid) return "Essence này không dùng được cho loại đồ này";
+  const perfect = /^(Perfect|Essence of (Hysteria|Delirium|Horror|Insanity|the Abyss|the Breach))/.test(e.n);
+  if (perfect ? it.rarity !== "Rare" : it.rarity !== "Magic") return perfect ? "Essence này dùng cho đồ Rare" : "Essence này dùng cho đồ Magic";
+  return "";
+}
+function crUseEss(e) {
+  const it = crIt, mid = e.m[it.base.k], m = CR.mods[mid];
+  const perfect = it.rarity === "Rare";
+  if (perfect) it.mods.splice(Math.floor(Math.random() * it.mods.length), 1);
+  else it.rarity = "Rare";
+  it.mods = it.mods.filter(x => CR.mods[x.id].g !== m.g);
+  const cnt = it.mods.filter(x => CR.mods[x.id].t === m.t).length;
+  if (cnt >= 3) { const same = it.mods.filter(x => CR.mods[x.id].t === m.t); it.mods.splice(it.mods.indexOf(crPick(same)), 1); }
+  it.mods.push(crMake(mid));
+  crSpend(e.n); crLogAdd(`${e.n}: thêm "${CR.mods[mid].x.join(", ")}"`);
+}
+function crUse(cid) {
+  const it = crIt, c = CURR.find(x => x.id === cid), before = it.mods.map(x => x.id);
+  if (cid === "trans") { it.rarity = "Magic"; crAdd(it); }
+  else if (cid === "aug") crAdd(it);
+  else if (cid === "alch") { it.rarity = "Rare"; for (let i = 0; i < 4; i++) crAdd(it); }
+  else if (cid === "regal") { it.rarity = "Rare"; crAdd(it); }
+  else if (cid === "exalt") crAdd(it);
+  else if (cid === "chaos") { it.mods.splice(Math.floor(Math.random() * it.mods.length), 1); crAdd(it); }
+  else if (cid === "annul") { it.mods.splice(Math.floor(Math.random() * it.mods.length), 1); if (it.rarity === "Magic" && !it.mods.length) it.rarity = "Magic"; }
+  const added = it.mods.filter(x => !before.includes(x.id)).map(x => x.x.join(", ")), gone = before.filter(id => !it.mods.some(x => x.id === id)).map(id => CR.mods[id].x.join(", ").replace(/\(([\d.-]+)-([\d.-]+)\)/g, "$1–$2"));
+  crSpend(c.full); crLogAdd(`${c.n}: ${[gone.length ? "bỏ " + gone.map(x => `"${x}"`).join(", ") : "", added.length ? "thêm " + added.map(x => `"${x}"`).join(", ") : ""].filter(Boolean).join("; ") || "không đổi"}`);
+}
+function crSpend(name) { crSpent[name] = (crSpent[name] || 0) + 1; }
+function crLogAdd(t) { crLog.unshift(t); crLog = crLog.slice(0, 30); }
+function crPrice(name) { const mk = cache.season && cache.season[0]; if (!mk) return null; for (const g of mk.groups) { const f = g.items.find(i => i.name === name); if (f) return f.divine; } return null; }
+function crCostHtml() {
+  const names = Object.keys(crSpent); if (!names.length) return `<p class="meta">Chưa dùng currency nào.</p>`;
+  const mk = cache.season && cache.season[0], ex = mk && mk.exalted_per_divine;
+  let tot = 0, miss = false;
+  const rows = names.map(n => { const p = crPrice(n); if (p == null) miss = true; else tot += p * crSpent[n]; return `<li>${crSpent[n]} × ${esc(n)}${p != null ? ` <span class="meta">(${price(p * crSpent[n])})</span>` : ""}</li>`; }).join("");
+  return `<ul class="alist">${rows}</ul><p style="margin-top:6px"><b>Tổng: ${tot >= 1 ? fmtNum(tot) + " Divine" : ex ? fmtNum(tot * ex) + " Exalted" : tot.toFixed(3) + " Divine"}</b> <span class="meta">theo giá league ${mk ? esc(mk.league) : ""} hiện tại${miss ? ", vài món chưa có giá" : ""}</span></p>`;
+}
+const CR_RAREN = ["Doom", "Storm", "Grim", "Dusk", "Rune", "Blood", "Dread", "Vortex", "Soul", "Hate", "Gale", "Ember", "Frost", "Viper", "Raven"];
+const CR_RAREN2 = ["Grip", "Bane", "Shell", "Song", "Coil", "Mark", "Weaver", "Spire", "Ward", "Fang", "Veil", "Cry", "Knot", "Horn", "Edge"];
+function crRender() {
+  if (!CR) return;
+  const it = crIt;
+  const t = $("#crType").value, bases = CR.bases.filter(b => b.k === t).sort((a, b) => a.r - b.r);
+  if ($("#crBase").dataset.t !== t) { $("#crBase").innerHTML = bases.map(b => `<option value="${esc(b.n)}">${esc(b.n)} (cấp ${b.r})</option>`).join(""); $("#crBase").dataset.t = t; $("#crBase").value = bases[bases.length - 1]?.n || ""; }
+  if (!it) return;
+  const col = {Normal: "#c8c8c8", Magic: "#8888ff", Rare: "#ffff77"}[it.rarity];
+  const name = it.rarity === "Rare" ? `${it.rname}<br>${esc(it.base.n)}` : it.rarity === "Magic" ? (() => { const p = it.mods.find(x => CR.mods[x.id].t === "P"), s = it.mods.find(x => CR.mods[x.id].t === "S"); return `${p ? esc(CR.mods[p.id].a) + " " : ""}${esc(it.base.n)}${s ? " " + esc(CR.mods[s.id].a) : ""}`; })() : esc(it.base.n);
+  const line = (x) => { const m = CR.mods[x.id], v = crValuable(x.id, it); return `<li class="${v ? "val" : ""}"><span class="tg">${m.t === "P" ? "Tiền tố" : "Hậu tố"} T${crTier(x.id, it)}</span>${x.x.map(esc).join("<br>")}${v ? ` <span class="star" title="Mod đáng tiền theo meta">★</span>` : ""}</li>`; };
+  const P = it.mods.filter(x => CR.mods[x.id].t === "P"), S = it.mods.filter(x => CR.mods[x.id].t === "S");
+  const nVal = it.mods.filter(x => crValuable(x.id, it)).length;
+  $("#crItem").innerHTML = `<div class="crname" style="color:${col};border-color:${col}">${name}</div>
+    <div class="crbody"><div class="meta">${esc(CR.types[it.base.k] || it.base.k)} · Item level ${it.ilvl}</div>
+    ${it.base.i ? `<div class="crimp">${esc(it.base.i)}</div>` : ""}
+    ${it.mods.length ? `<ul class="crmods">${P.map(line).join("")}${S.map(line).join("")}</ul>` : `<p class="meta" style="margin:8px 0">Chưa có mod. Bấm Transmute hoặc Alchemy để bắt đầu.</p>`}
+    <div class="meta">${P.length}/${it.rarity === "Magic" ? 1 : 3} tiền tố · ${S.length}/${it.rarity === "Magic" ? 1 : 3} hậu tố${nVal ? ` · <b style="color:var(--accent)">${nVal} mod ★ đáng tiền</b>` : ""}</div></div>`;
+  $("#crBtns").innerHTML = CURR.map(c => { const why = crCan(c.id), p = crPrice(c.full); return `<button class="crb" data-c="${c.id}" ${why ? "disabled" : ""} title="${esc(why || c.vn)}"><b>${c.n}</b><span>${why ? esc(why) : esc(c.vn)}</span>${p != null ? `<span class="pr">${price(p)}</span>` : ""}</button>`; }).join("");
+  const eOk = CR.essences.filter(e => e.m[it.base.k]);
+  const sel = $("#crEss").value;
+  $("#crEss").innerHTML = eOk.map(e => `<option value="${esc(e.n)}">${esc(e.n)}: ${esc(CR.mods[e.m[it.base.k]].x.join(", "))}</option>`).join("");
+  if (eOk.some(e => e.n === sel)) $("#crEss").value = sel;
+  const ce = CR.essences.find(e => e.n === $("#crEss").value), ew = ce ? crEssCan(ce) : "Không có essence cho loại đồ này";
+  $("#crEssBtn").disabled = !!ew; $("#crEssWhy").textContent = ew || "Magic → Rare kèm mod của essence (Perfect: dùng trên Rare, thay 1 mod).";
+  $("#crCost").innerHTML = crCostHtml(); crTradeRender();
+  $("#crLog").innerHTML = crLog.map(l => `<li>${esc(l)}</li>`).join("") || `<li class="meta">Chưa có thao tác.</li>`;
+  // gợi ý mod đáng craft
+  const want = CR_VALUE[it.base.k] || [];
+  const best = want.map(g => { const ms = Object.entries(CR.mods).filter(([, m]) => m.g === g && crWeight(m, it.base.tags) > 0); if (!ms.length) return null;
+    const ok = ms.filter(([, m]) => m.l <= it.ilvl).sort((a, b) => b[1].l - a[1].l); const top = ms.sort((a, b) => b[1].l - a[1].l)[0][1];
+    return ok.length ? {g, m: ok[0][1], top, t: ok[0][1].l === top.l} : null; }).filter(Boolean);
+  $("#crHint").innerHTML = best.length ? `<ul class="alist">${best.map(b => `<li>${esc(b.m.x.join(", "))} <span class="meta">(${b.m.t === "P" ? "tiền tố" : "hậu tố"}${b.t ? ", tier cao nhất" : `, tier cao nhất cần item level ${b.top.l}`})</span></li>`).join("")}</ul>` : `<p class="meta">Chưa có gợi ý cho loại đồ này.</p>`;
+  // xác suất
+  const pool = crPool({...it, rarity: "Rare", mods: it.mods.length ? it.mods : []}), tot = pool.reduce((s, p) => s + p[1], 0);
+  const groups = {}; for (const [id, w] of pool) { const m = CR.mods[id]; (groups[m.g] = groups[m.g] || {t: m.t, w: 0, x: m.x[0], top: m}).w += w; if (m.l > groups[m.g].top.l) groups[m.g].top = m; }
+  const gl = Object.entries(groups).sort((a, b) => b[1].w - a[1].w);
+  $("#crPool").innerHTML = tot ? `<p class="meta" style="margin-bottom:6px">${gl.length} nhóm mod còn có thể ra trên món này. % là ước lượng.</p><table class="crtab"><tbody>${gl.map(([g, o]) => `<tr><td style="text-align:left">${(want.includes(g) ? "★ " : "")}${esc(o.top.x.join(", "))}</td><td>${o.t === "P" ? "Tiền tố" : "Hậu tố"}</td><td>${(o.w / tot * 100).toFixed(1)}%</td></tr>`).join("")}</tbody></table>` : `<p class="meta">Món này đã hết chỗ cho mod mới.</p>`;
+}
+let crStats = undefined;
+const crTpl = (t) => t.replace(/\((-?[\d.]+)-(-?[\d.]+)\)/g, "#").replace(/\d+(\.\d+)?/g, "#");
+function crTradeUrl() {
+  const it = crIt, lg = (leagues && leagues.list.find(l => l.slug === "season") || {}).id || "Standard";
+  const filters = []; let miss = 0;
+  if (crStats) for (const x of it.mods) {
+    const m = CR.mods[x.id];
+    m.x.forEach((raw, i) => {
+      const t = crTpl(raw), id = crStats[t] || crStats[t + " (Local)"];
+      if (!id) { miss++; return; }
+      const nums = (x.x[i].match(/-?\d+(\.\d+)?/g) || []).map(Number), f = {id};
+      if (nums.length === 1) f.value = {min: Math.floor(nums[0] * 0.9)};
+      else if (nums.length === 2 && (t.match(/#/g) || []).length === 2) f.value = {min: Math.floor((nums[0] + nums[1]) / 2 * 0.9)};
+      filters.push(f);
+    });
+  }
+  const q = {query: {status: {option: "online"}, type: it.base.n, stats: [{type: "and", filters}], filters: {type_filters: {filters: {rarity: {option: "nonunique"}}}}}, sort: {price: "asc"}};
+  return {url: `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(lg)}?q=${encodeURIComponent(JSON.stringify(q))}`, n: filters.length, miss};
+}
+function crTradeRender() {
+  if (!crIt) return;
+  const r = crTradeUrl(); $("#crTrade").href = r.url;
+  $("#crTradeNote").textContent = !crStats ? "Mở trang trade với sẵn loại đồ gốc (chưa có danh sách mod của trade, sẽ có sau lần cập nhật dữ liệu tới)."
+    : `Mở trang trade league mùa hiện tại với sẵn loại đồ và ${r.n} mod (giá trị tối thiểu thấp hơn món của bạn 10%)${r.miss ? `, ${r.miss} mod không tìm thấy trên trade nên bỏ qua` : ""}. Bạn cần đăng nhập pathofexile.com để xem giá.`;
+}
+function crNew() {
+  const b = CR.bases.find(x => x.n === $("#crBase").value && x.k === $("#crType").value); if (!b) return;
+  crIt = {base: b, ilvl: Math.max(1, Math.min(100, +$("#crIlvl").value || 82)), rarity: "Normal", mods: [], rname: `${crPick(CR_RAREN)} ${crPick(CR_RAREN2)}`};
+  crSpent = {}; crLog = []; crRender();
+}
+async function crInit() {
+  if (CR) return;
+  $("#crItem").innerHTML = `<p class="meta">Đang tải dữ liệu mod…</p>`;
+  [CR, crStats] = await Promise.all([get("craft"), get("trade_stats")]);
+  if (!CR) { $("#crItem").innerHTML = `<p class="meta">Chưa tải được dữ liệu craft.</p>`; return; }
+  if (!cache.season) cache.season = await Promise.all([get("market-season"), get("advice-season"), get("history-season")]);
+  const types = [...new Set(CR.bases.map(b => b.k))];
+  $("#crType").innerHTML = types.map(t => `<option value="${esc(t)}">${esc(CR.types[t] || t)}</option>`).join("");
+  $("#crType").value = types.includes("Wand") ? "Wand" : types[0];
+  crRender(); crNew();
+}
+$("#crType").addEventListener("change", () => { crRender(); crNew(); });
+$("#crBase").addEventListener("change", crNew);
+$("#crIlvl").addEventListener("change", crNew);
+$("#crReset").addEventListener("click", crNew);
+$("#crBtns").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b && !b.disabled) { crUse(b.dataset.c); crRender(); } });
+$("#crEss").addEventListener("change", crRender);
+$("#crEssBtn").addEventListener("click", () => { const e = CR.essences.find(x => x.n === $("#crEss").value); if (e && !crEssCan(e)) { crUseEss(e); crRender(); } });
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b && b.dataset.tab === "craft") crInit(); });
 try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav [data-tab="${t}"]`)?.click(); } catch {}
 
 // ---------------------------------------------------------------- tạo loot filter
