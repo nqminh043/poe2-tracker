@@ -1,0 +1,13 @@
+{
+  "_ghi_chu": "File cài đặt. Sửa ngay trên GitHub: bấm biểu tượng cây bút. Xem README.md để biết từng dòng nghĩa là gì.",
+  "league": "",
+  "hardcore": false,
+  "league_start": {
+    "Forbidden Rites": "2026-09-04",
+    "Conquerors of Wraeclast": "2026-12-11"
+  },
+  "video_days": 14,
+  "min_volume_divine": 2,
+  "alert_change_24h": 15,
+  "alert_change_7d": 25
+}

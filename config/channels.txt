@@ -1,0 +1,17 @@
+# Danh sách kênh YouTube trang sẽ theo dõi.
+# Mỗi dòng một kênh. Viết tên kênh dạng @ten (lấy từ link youtube.com/@ten)
+# hoặc mã kênh bắt đầu bằng UC...
+# Dòng bắt đầu bằng # là ghi chú, trang bỏ qua.
+# Thêm "| tat-ca" sau tên kênh nếu kênh chỉ làm PoE 2 (lấy mọi video, không lọc theo tiêu đề).
+
+@Fubgun
+@Zizaran
+@Palsteron
+@ghazzytv
+@Mathil1
+@Pohx
+@Goratha
+@Lolcohol
+@snoobae
+@tytykiller
+@Ventrua

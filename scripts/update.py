@@ -1,0 +1,547 @@
+"""Lấy dữ liệu PoE 2 và viết lời khuyên tiếng Việt cho trang web.
+
+Chạy tự động bởi GitHub Actions mỗi 3 giờ (xem .github/workflows/update.yml).
+Chỉ dùng thư viện có sẵn của Python, không cần cài thêm gì.
+
+Chạy thử trên máy: python scripts/update.py
+Chạy với dữ liệu mẫu (không cần mạng): python scripts/update.py --fixture tests/fixture
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config"
+OUT = ROOT / "docs" / "data"
+
+NINJA = "https://poe.ninja/poe2/api/economy"
+USER_AGENT = "poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
+VN_TZ = dt.timezone(dt.timedelta(hours=7))
+
+# Nhóm giá lấy từ poe.ninja: (mã type, tên tiếng Việt, cơ chế farm, gợi ý atlas/tablet)
+EXCHANGE_TYPES = [
+    ("Currency", "Currency", None, None),
+    ("Ritual", "Omen", "Ritual", "Tablet Ritual + nhánh Ritual trên cây atlas"),
+    ("Essences", "Essence", "Essence", "Nhánh Essence trên cây atlas; waystone nhiều mod"),
+    ("Breach", "Catalyst (Breach)", "Breach", "Tablet Breach + nhánh Breach trên cây atlas"),
+    ("Delirium", "Liquid Emotion (Delirium)", "Delirium", "Tablet Delirium + nhánh Delirium trên cây atlas"),
+    ("Expedition", "Expedition", "Expedition", "Tablet Expedition + nhánh Expedition trên cây atlas"),
+    ("Abyss", "Abyssal Bones (Abyss)", "Abyss", "Nhánh Abyss trên cây atlas"),
+    ("SoulCores", "Soul Core", None, None),
+    ("Runes", "Rune", None, None),
+    ("Fragments", "Fragment", None, None),
+    ("UncutGems", "Uncut Gem", None, None),
+]
+STASH_TYPES = [
+    ("PrecursorTablets", "Precursor Tablet"),
+    ("UniqueTablets", "Unique Tablet"),
+]
+
+# Từ khoá phân loại video
+VIDEO_TAGS = [
+    ("build", "Build", r"build|starter|league start|guide|tier list|class|ascendan|bossing|mapper"),
+    ("farm", "Farm", r"farm|atlas|strateg|tablet|waystone|currency|profit|div(ine)?s? ?(/|per) ?h|money|juice|mapping"),
+    ("craft", "Craft", r"craft|omen|essence|recomb|fractur|corrupt"),
+    ("news", "Tin tức", r"patch|notes|news|reveal|announce|nerf|buff|hotfix|1\.0|0\.\d"),
+]
+POE2_RE = re.compile(r"poe ?2|path of exile 2|poe2", re.I)
+
+
+# ---------------------------------------------------------------- tiện ích
+
+def now_vn() -> dt.datetime:
+    return dt.datetime.now(VN_TZ)
+
+
+def http_get(url: str, accept: str = "*/*", tries: int = 3) -> bytes:
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001 - mọi lỗi mạng đều thử lại
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"{url}: {last}")
+
+
+class Source:
+    """Đọc từ mạng, hoặc từ thư mục dữ liệu mẫu khi chạy thử."""
+
+    def __init__(self, fixture: Path | None):
+        self.fixture = fixture
+
+    def json(self, url: str):
+        if self.fixture:
+            key = re.sub(r"[^A-Za-z0-9]+", "_", url.split("/economy/")[-1]).strip("_")
+            p = self.fixture / f"{key}.json"
+            if not p.exists():
+                raise RuntimeError(f"thiếu dữ liệu mẫu {p.name}")
+            return json.loads(p.read_text(encoding="utf-8"))
+        return json.loads(http_get(url, "application/json"))
+
+    def text(self, url: str) -> bytes:
+        if self.fixture:
+            raise RuntimeError("không đọc RSS khi chạy với dữ liệu mẫu")
+        return http_get(url)
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def read_lines(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def pct_24h(data) -> float | None:
+    """sparkline.data là % thay đổi cộng dồn so với 7 ngày trước; lấy 2 điểm cuối."""
+    pts = [x for x in (data or []) if isinstance(x, (int, float))]
+    if len(pts) < 2:
+        return None
+    a, b = 1 + pts[-2] / 100, 1 + pts[-1] / 100
+    if a <= 0:
+        return None
+    return round((b / a - 1) * 100, 1)
+
+
+def fmt_pct(x: float | None) -> str:
+    return "?" if x is None else f"{x:+.0f}%"
+
+
+def fmt_price(div: float, ex_per_div: float | None) -> str:
+    if div >= 1:
+        return f"{div:.1f} Divine"
+    if ex_per_div:
+        ex = div * ex_per_div
+        return f"{ex:.0f} Exalted" if ex >= 1 else f"{ex:.2f} Exalted"
+    return f"{div:.3f} Divine"
+
+
+# ---------------------------------------------------------------- thị trường
+
+def pick_league(src: Source, settings: dict) -> str:
+    leagues = src.json(f"{NINJA}/leagues")
+    ids = [l.get("id") for l in leagues if l.get("id")]
+    if settings.get("league") and settings["league"] in ids:
+        return settings["league"]
+    hc = bool(settings.get("hardcore"))
+    for lid in ids:  # poe.ninja đặt league thử thách hiện tại lên đầu
+        is_hc = lid.startswith("HC ") or lid == "Hardcore"
+        if is_hc == hc and lid not in ("Standard", "Hardcore"):
+            return lid
+    return "Hardcore" if hc else "Standard"
+
+
+def fetch_market(src: Source, league: str, status: dict) -> dict:
+    q = urllib.parse.quote(league)
+    rates = {}
+    primary = "divine"
+    groups = []
+    names = {}
+    for type_id, label, mechanic, hint in EXCHANGE_TYPES:
+        try:
+            d = src.json(f"{NINJA}/exchange/current/overview?league={q}&type={type_id}")
+        except Exception as e:  # noqa: BLE001
+            status[f"poe.ninja {label}"] = f"lỗi: {e}"
+            continue
+        core = d.get("core") or {}
+        if type_id == "Currency" or not rates:
+            rates = core.get("rates") or rates
+            primary = core.get("primary") or primary
+        for it in core.get("items") or []:
+            names[it.get("id")] = it
+        to_div = 1.0 if primary == "divine" else (core.get("rates") or {}).get("divine") or 1.0
+        items = []
+        for ln in d.get("lines") or []:
+            meta = names.get(ln.get("id"), {})
+            spark = ln.get("sparkline") or {}
+            val = (ln.get("primaryValue") or 0) * to_div
+            items.append({
+                "id": ln.get("id"),
+                "name": meta.get("name") or str(ln.get("id")).replace("-", " ").title(),
+                "icon": ("https://web.poecdn.com" + meta["image"]) if str(meta.get("image", "")).startswith("/") else meta.get("image"),
+                "divine": round(val, 5),
+                "volume": round((ln.get("volumePrimaryValue") or 0) * to_div, 2),
+                "change_7d": spark.get("totalChange"),
+                "change_24h": pct_24h(spark.get("data")),
+                "spark": spark.get("data") or [],
+            })
+        items.sort(key=lambda x: -x["divine"])
+        groups.append({"type": type_id, "label": label, "mechanic": mechanic, "hint": hint, "items": items})
+        status[f"poe.ninja {label}"] = f"ok ({len(items)} món)"
+    for type_id, label in STASH_TYPES:
+        try:
+            d = src.json(f"{NINJA}/stash/current/item/overview?league={q}&type={type_id}")
+        except Exception as e:  # noqa: BLE001
+            status[f"poe.ninja {label}"] = f"lỗi: {e}"
+            continue
+        items = []
+        for ln in d.get("lines") or []:
+            spark = ln.get("sparkLine") or ln.get("sparkline") or {}
+            items.append({
+                "id": ln.get("detailsId") or ln.get("id"),
+                "name": ln.get("name") or ln.get("baseType"),
+                "icon": ln.get("icon"),
+                "divine": round(ln.get("primaryValue") or 0, 5),
+                "volume": ln.get("listingCount") or 0,
+                "change_7d": spark.get("totalChange"),
+                "change_24h": pct_24h(spark.get("data")),
+                "spark": spark.get("data") or [],
+            })
+        items.sort(key=lambda x: -x["divine"])
+        groups.append({"type": type_id, "label": label, "mechanic": None, "hint": None, "items": items, "listing": True})
+        status[f"poe.ninja {label}"] = f"ok ({len(items)} món)"
+    if not groups:
+        raise RuntimeError("không lấy được nhóm giá nào từ poe.ninja")
+    ex = rates.get("exalted") if primary == "divine" else None
+    ch = rates.get("chaos") if primary == "divine" else None
+    return {"league": league, "primary": primary, "exalted_per_divine": ex, "chaos_per_divine": ch, "groups": groups}
+
+
+def update_history(market: dict) -> list:
+    path = OUT / "history.json"
+    hist = load_json(path, [])
+    if market.get("exalted_per_divine"):
+        hist.append({
+            "t": now_vn().isoformat(timespec="minutes"),
+            "league": market["league"],
+            "ex": round(market["exalted_per_divine"], 2),
+            "chaos": round(market["chaos_per_divine"] or 0, 3),
+        })
+    hist = [h for h in hist if h.get("league") == market["league"]][-8 * 60:]  # ~60 ngày
+    save_json(path, hist)
+    return hist
+
+
+# ---------------------------------------------------------------- lời khuyên theo quy tắc
+
+def league_age(settings: dict, league: str) -> int | None:
+    base = league.removeprefix("HC ").strip()
+    start = (settings.get("league_start") or {}).get(base)
+    state = load_json(OUT / "state.json", {})
+    if not start:
+        start = (state.get("first_seen") or {}).get(base)
+    if not start:
+        start = now_vn().date().isoformat()
+        state.setdefault("first_seen", {})[base] = start
+        save_json(OUT / "state.json", state)
+    try:
+        return (now_vn().date() - dt.date.fromisoformat(start)).days
+    except ValueError:
+        return None
+
+
+def phase_advice(age: int | None) -> dict | None:
+    if age is None:
+        return None
+    if age < 0:
+        return {"title": f"League mới mở sau {-age} ngày", "text": "Chuẩn bị build khởi đầu rẻ, xem video build league start. Giá league cũ không còn ý nghĩa với league mới."}
+    if age <= 3:
+        t = "Tuần đầu: currency có giá trị cao nhất cả mùa. Bán ngay đồ nhặt được có giá, đừng tích trữ. Ưu tiên lên map nhanh hơn là craft."
+    elif age <= 14:
+        t = "Tuần 1–2: giá đồ giảm nhanh từng ngày. Mua trang bị cần thiết thay vì tự craft; bắt đầu chọn 1 chiến lược farm và đi theo nó."
+    elif age <= 42:
+        t = "Giữa mùa: thị trường ổn định. Hợp để farm có hệ thống (tablet, waystone cao) và craft đồ để bán."
+    else:
+        t = "Cuối mùa: người chơi ít dần, đồ cao cấp rẻ đi. Đổi bớt currency lẻ sang Divine; mua đồ mạnh lúc giá thấp nếu còn chơi tiếp."
+    return {"title": f"Ngày thứ {age + 1} của league", "text": t + " (kinh nghiệm chung, không phải số liệu)"}
+
+
+def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> list[dict]:
+    adv: list[dict] = []
+    ex = market.get("exalted_per_divine")
+    min_vol = float(settings.get("min_volume_divine", 2))
+    a24 = float(settings.get("alert_change_24h", 15))
+    a7 = float(settings.get("alert_change_7d", 25))
+
+    p = phase_advice(age)
+    if p:
+        adv.append({"kind": "phase", **p})
+
+    # 1. Tỷ giá Divine ↔ Exalted
+    if ex:
+        ref = None
+        cutoff = now_vn() - dt.timedelta(days=1)
+        for h in hist:
+            if dt.datetime.fromisoformat(h["t"]) <= cutoff:
+                ref = h
+        exalted_line = next((i for g in market["groups"] if g["type"] == "Currency" for i in g["items"] if i["id"] == "exalted"), None)
+        change = None
+        if ref and ref.get("ex"):
+            change = (ex / ref["ex"] - 1) * 100
+        elif exalted_line and exalted_line.get("change_24h") is not None:
+            change = -exalted_line["change_24h"]
+        text = f"1 Divine = {ex:.0f} Exalted"
+        if market.get("chaos_per_divine"):
+            text += f" = {market['chaos_per_divine']:.2f} Chaos"
+        if change is not None and abs(change) >= 3:
+            if change > 0:
+                note = f"Divine tăng {change:.0f}% so với Exalted trong 24 giờ: nếu cần mua đồ bằng Exalted, đổi Divine lúc này có lợi."
+            else:
+                note = f"Divine giảm {-change:.0f}% so với Exalted trong 24 giờ: nên giữ Divine, đổi Exalted sang Divine nếu đang tích nhiều Exalted."
+        else:
+            note = "Tỷ giá ổn định trong 24 giờ qua."
+        adv.append({"kind": "rate", "title": "Tỷ giá", "text": f"{text}. {note}", "note": note})
+
+    # 2. Món tăng/giảm mạnh (có giao dịch đủ lớn)
+    risers, fallers = [], []
+    for g in market["groups"]:
+        if g.get("listing"):
+            continue
+        for it in g["items"]:
+            if it["volume"] < min_vol or it["divine"] <= 0 or it["id"] == market.get("primary"):
+                continue
+            c24, c7 = it.get("change_24h"), it.get("change_7d")
+            if (c24 is not None and c24 >= a24) or (c7 is not None and c7 >= a7):
+                risers.append((max(c24 or 0, (c7 or 0) / 2), it, g))
+            if (c24 is not None and c24 <= -a24) or (c7 is not None and c7 <= -a7):
+                fallers.append((min(c24 or 0, (c7 or 0) / 2), it, g))
+    risers.sort(key=lambda x: -x[0])
+    fallers.sort(key=lambda x: x[0])
+    if risers:
+        lst = "; ".join(f"{it['name']} ({fmt_pct(it['change_24h'])} 24h, {fmt_pct(it['change_7d'])} 7 ngày, {fmt_price(it['divine'], ex)})" for _, it, _ in risers[:5])
+        adv.append({"kind": "sell", "title": "Đang tăng mạnh: bán nếu đang có", "text": lst + ". Nếu bạn đang giữ, bán dần khi giá còn cao. Tránh mua đuổi lúc đang tăng."})
+    if fallers:
+        lst = "; ".join(f"{it['name']} ({fmt_pct(it['change_24h'])} 24h, {fmt_pct(it['change_7d'])} 7 ngày, {fmt_price(it['divine'], ex)})" for _, it, _ in fallers[:5])
+        adv.append({"kind": "buy", "title": "Đang giảm mạnh: mua nếu cần dùng", "text": lst + ". Nếu cần để craft hay dùng, đây là lúc mua rẻ. Đừng bán tháo nếu không cần tiền gấp."})
+
+    # 3. Cơ chế đáng farm: giá trị trung bình 5 món đắt nhất có giao dịch
+    mech = []
+    for g in market["groups"]:
+        if not g.get("mechanic"):
+            continue
+        top = [i for i in g["items"] if i["volume"] >= min_vol / 4][:5]
+        if not top:
+            continue
+        avg = sum(i["divine"] for i in top) / len(top)
+        mech.append((avg, g, top))
+    mech.sort(key=lambda x: -x[0])
+    if mech:
+        parts = []
+        for avg, g, top in mech[:3]:
+            parts.append(f"{g['mechanic']}: đồ giá trị như {', '.join(i['name'] for i in top[:3])} (trung bình {fmt_price(avg, ex)}). Gợi ý: {g['hint']}.")
+        adv.append({"kind": "farm", "title": "Cơ chế đáng farm lúc này (theo giá đồ rơi)", "text": " ".join(parts), "list": parts})
+
+    # 4. Tablet
+    tabs = next((g for g in market["groups"] if g["type"] == "PrecursorTablets"), None)
+    if tabs and tabs["items"]:
+        top = tabs["items"][:3]
+        adv.append({"kind": "tablet", "title": "Tablet đắt nhất", "text": "; ".join(f"{i['name']} ({fmt_price(i['divine'], ex)})" for i in top) + ". Tablet đắt = nhiều người dùng để farm: xem video về cơ chế đó. Nếu bạn nhặt được, bán sẽ có lời."})
+
+    # 5. Craft: currency craft biến động
+    cur = next((g for g in market["groups"] if g["type"] == "Currency"), None)
+    if cur:
+        moves = [i for i in cur["items"] if i["id"] not in ("divine",) and i.get("change_7d") is not None and abs(i["change_7d"]) >= 15 and i["volume"] >= min_vol]
+        moves.sort(key=lambda i: i["change_7d"])
+        cheap = [i for i in moves if i["change_7d"] < 0][:3]
+        dear = [i for i in moves if i["change_7d"] > 0][-3:]
+        if cheap or dear:
+            t = []
+            if cheap:
+                t.append("Rẻ đi trong 7 ngày: " + ", ".join(f"{i['name']} ({fmt_pct(i['change_7d'])})" for i in cheap) + " → thời điểm tốt mua để craft.")
+            if dear:
+                t.append("Đắt lên: " + ", ".join(f"{i['name']} ({fmt_pct(i['change_7d'])})" for i in dear) + " → craft dùng loại này đang tốn hơn, cân nhắc mua đồ sẵn.")
+            adv.append({"kind": "craft", "title": "Chi phí craft", "text": " ".join(t)})
+    return adv
+
+
+# ---------------------------------------------------------------- video & tin
+
+ATOM = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+
+
+def resolve_channel(src: Source, handle: str, cache: dict) -> str | None:
+    if handle.startswith("UC"):
+        return handle
+    if handle in cache:
+        return cache[handle]
+    html = src.text(f"https://www.youtube.com/{handle}").decode("utf-8", "ignore")
+    m = re.search(r'"externalId":"(UC[\w-]{22})"', html) or re.search(r'channel_id=(UC[\w-]{22})', html)
+    if m:
+        cache[handle] = m.group(1)
+        return m.group(1)
+    return None
+
+
+def tag_video(title: str) -> list[str]:
+    return [key for key, _, pat in VIDEO_TAGS if re.search(pat, title, re.I)]
+
+
+def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
+    cache_path = OUT / "channels_cache.json"
+    cache = load_json(cache_path, {})
+    days = int(settings.get("video_days", 14))
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+    videos = []
+    for line in read_lines(CONFIG / "channels.txt"):
+        handle, _, flag = (s.strip() for s in line.partition("|"))
+        take_all = flag.lower().replace("ấ", "a").startswith("tat")
+        try:
+            cid = resolve_channel(src, handle, cache)
+            if not cid:
+                status[f"YouTube {handle}"] = "lỗi: không tìm thấy kênh, kiểm tra lại tên"
+                continue
+            root = ET.fromstring(src.text(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+            author = root.findtext("a:title", default=handle, namespaces=ATOM)
+            n = 0
+            for e in root.findall("a:entry", ATOM):
+                title = e.findtext("a:title", default="", namespaces=ATOM)
+                pub = dt.datetime.fromisoformat(e.findtext("a:published", default="", namespaces=ATOM))
+                if pub < since or not (take_all or POE2_RE.search(title)):
+                    continue
+                vid = e.findtext("yt:videoId", default="", namespaces=ATOM)
+                videos.append({
+                    "id": vid, "title": title, "channel": author,
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
+                    "published": pub.astimezone(VN_TZ).isoformat(timespec="minutes"),
+                    "tags": tag_video(title),
+                })
+                n += 1
+            status[f"YouTube {handle}"] = f"ok ({n} video PoE 2 mới)"
+        except Exception as e:  # noqa: BLE001
+            status[f"YouTube {handle}"] = f"lỗi: {e}"
+    save_json(cache_path, cache)
+    videos.sort(key=lambda v: v["published"], reverse=True)
+    return videos
+
+
+def fetch_news(src: Source, status: dict) -> list[dict]:
+    items = []
+    for line in read_lines(CONFIG / "feeds.txt"):
+        name, _, url = (s.strip() for s in line.partition("|"))
+        try:
+            root = ET.fromstring(src.text(url))
+            n = 0
+            entries = root.findall(".//item") or root.findall("a:entry", ATOM)
+            for e in entries[:15]:
+                title = (e.findtext("title") or e.findtext("a:title", namespaces=ATOM) or "").strip()
+                link = e.findtext("link") or ""
+                if not link:
+                    le = e.find("a:link", ATOM)
+                    link = le.get("href") if le is not None else ""
+                date = e.findtext("pubDate") or e.findtext("a:updated", namespaces=ATOM) or e.findtext("a:published", namespaces=ATOM) or ""
+                if "pathofexile.com/news" in url and not POE2_RE.search(title) and "poe2" not in link.lower():
+                    continue
+                items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip()})
+                n += 1
+            status[f"Tin: {name}"] = f"ok ({n} tin)"
+        except Exception as e:  # noqa: BLE001
+            status[f"Tin: {name}"] = f"lỗi: {e}"
+    return items
+
+
+# ---------------------------------------------------------------- câu hỏi cho AI chat
+
+def build_prompt(market: dict, advice: list, videos: list) -> str:
+    ex = market.get("exalted_per_divine")
+    lines = [
+        "Bạn là chuyên gia Path of Exile 2. Dựa trên số liệu thị trường dưới đây (lấy từ poe.ninja),",
+        "hãy trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu cho người chơi bình thường:",
+        "1) Nên farm cơ chế nào để kiếm currency (kèm gợi ý cây atlas, tablet, waystone)?",
+        "2) Nên bán gì, giữ gì, mua gì lúc này?",
+        "3) Có cách craft nào rẻ và đáng làm với giá hiện tại không?",
+        "Hãy nói rõ chỗ nào bạn không chắc.",
+        "",
+        f"League: {market['league']}. Thời điểm: {now_vn():%d/%m/%Y %H:%M} (giờ Việt Nam).",
+    ]
+    if ex:
+        lines.append(f"Tỷ giá: 1 Divine = {ex:.0f} Exalted, = {market.get('chaos_per_divine') or 0:.1f} Chaos.")
+    for g in market["groups"]:
+        top = g["items"][:8]
+        if not top:
+            continue
+        lines.append(f"\n{g['label']} (đắt nhất; giá, thay đổi 24h / 7 ngày):")
+        for i in top:
+            lines.append(f"- {i['name']}: {fmt_price(i['divine'], ex)}, {fmt_pct(i['change_24h'])} / {fmt_pct(i['change_7d'])}")
+    lines.append("\nNhận xét tự động của trang:")
+    for a in advice:
+        lines.append(f"- {a['title']}: {a['text']}")
+    if videos:
+        lines.append("\nVideo mới gần đây:")
+        for v in videos[:10]:
+            lines.append(f"- {v['channel']}: {v['title']}")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- chạy
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fixture", type=Path, help="thư mục dữ liệu mẫu, không dùng mạng")
+    ap.add_argument("--out", type=Path, help="thư mục ghi kết quả (mặc định docs/data)")
+    args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = args.out
+    src = Source(args.fixture)
+    settings = load_json(CONFIG / "settings.json", {})
+    status: dict[str, str] = {}
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    market = None
+    try:
+        league = pick_league(src, settings)
+        market = fetch_market(src, league, status)
+    except Exception as e:  # noqa: BLE001
+        status["poe.ninja"] = f"lỗi: {e}"
+
+    if market:
+        hist = update_history(market)
+        advice = build_advice(market, hist, settings, league_age(settings, market["league"]))
+        market["updated"] = now_vn().isoformat(timespec="minutes")
+        save_json(OUT / "market.json", market)
+    else:
+        prev = load_json(OUT / "market.json", None)
+        market = prev or {"league": "?", "groups": []}
+        advice = load_json(OUT / "advice.json", {}).get("items", [])
+
+    videos = fetch_videos(src, settings, status) if not args.fixture else []
+    if videos or not args.fixture:
+        old = load_json(OUT / "videos.json", {}).get("items", [])
+        if not videos and old:
+            videos = old  # giữ danh sách cũ nếu YouTube lỗi
+        save_json(OUT / "videos.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": videos})
+    news = fetch_news(src, status) if not args.fixture else []
+    if not args.fixture:
+        old = load_json(OUT / "news.json", {}).get("items", [])
+        save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old})
+
+    save_json(OUT / "advice.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": advice, "prompt": build_prompt(market, advice, videos)})
+    save_json(OUT / "status.json", {"updated": now_vn().isoformat(timespec="minutes"), "sources": status})
+
+    for k, v in status.items():
+        print(f"{k}: {v}")
+    # Chỉ báo lỗi (đỏ trên GitHub) khi mất hẳn dữ liệu giá
+    return 1 if "poe.ninja" in status and status["poe.ninja"].startswith("lỗi") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

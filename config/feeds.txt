@@ -1,0 +1,5 @@
+# Nguồn tin (RSS). Mỗi dòng: tên hiển thị | link RSS
+# Dòng bắt đầu bằng # là ghi chú.
+
+Reddit r/PathOfExile2 (nổi bật trong tuần) | https://www.reddit.com/r/PathOfExile2/top/.rss?t=week
+Tin chính thức GGG | https://www.pathofexile.com/news/rss

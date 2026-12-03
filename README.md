@@ -1,1 +1,77 @@
-# poe2-tracker
+# PoE 2 Tracker
+
+Trang web cá nhân theo dõi Path of Exile 2: giá currency, lời khuyên trade và farm bằng tiếng Việt, video mới, tin tức. Trang tự cập nhật mỗi 3 giờ, miễn phí, không cần Claude hay bất kỳ dịch vụ trả phí nào.
+
+**Mở trang:** https://nqminh043.github.io/poe2-tracker/
+
+Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình chính** (iPhone) hoặc **⋮ → Thêm vào màn hình chính** (Android) để dùng như một app.
+
+## Trang có gì
+
+| Tab | Nội dung |
+| --- | --- |
+| Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
+| Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. |
+| Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
+| Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
+| Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
+
+Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
+
+## Tự chỉnh (không cần biết code)
+
+Mọi chỉnh sửa làm ngay trên web GitHub: mở file, bấm biểu tượng **cây bút ✏️** ở góc phải, sửa, rồi bấm **Commit changes**. Trang tự chạy lại sau khoảng 2 phút.
+
+### Thêm hoặc bớt kênh YouTube
+
+Sửa file [`config/channels.txt`](config/channels.txt). Mỗi dòng một kênh, viết dạng `@tenkenh` (lấy từ link `youtube.com/@tenkenh`). Muốn bỏ kênh thì xoá dòng hoặc thêm `#` ở đầu dòng.
+
+Mặc định trang chỉ lấy video có chữ "PoE 2", "PoE2" hoặc "Path of Exile 2" trong tiêu đề. Nếu kênh chỉ làm PoE 2, thêm `| tat-ca` sau tên kênh để lấy mọi video.
+
+### Đổi league, chơi Hardcore
+
+Sửa file [`config/settings.json`](config/settings.json):
+
+| Dòng | Ý nghĩa |
+| --- | --- |
+| `"league": ""` | Để trống = tự chọn league mới nhất. Muốn cố định thì ghi tên, ví dụ `"Standard"`. |
+| `"hardcore": false` | Đổi thành `true` nếu bạn chơi Hardcore. |
+| `"league_start"` | Ngày mở của từng league (năm-tháng-ngày), để trang biết đang ở giai đoạn nào của mùa. League mới chưa có ở đây thì trang tự lấy ngày đầu tiên nó thấy league đó. |
+| `"video_days": 14` | Lấy video trong bao nhiêu ngày gần nhất. |
+| `"min_volume_divine": 2` | Bỏ qua món giao dịch ít hơn mức này (tính bằng Divine) khi đưa lời khuyên mua bán. |
+| `"alert_change_24h": 15` | Tăng hoặc giảm bao nhiêu % trong 24 giờ thì được coi là "mạnh". |
+| `"alert_change_7d": 25` | Như trên, cho 7 ngày. |
+
+Giữ nguyên dấu ngoặc kép, dấu phẩy. Nếu sửa sai, trang báo lỗi; chỉ cần sửa lại cho đúng.
+
+### Thêm nguồn tin
+
+Sửa file [`config/feeds.txt`](config/feeds.txt). Mỗi dòng: `Tên hiển thị | link RSS`.
+
+## Khi trang báo dữ liệu cũ
+
+Trang hiện dòng vàng "Dữ liệu cũ" khi hơn 8 giờ không cập nhật. Làm lần lượt:
+
+1. **Chạy lại bằng tay.** Vào tab [Actions](../../actions) → chọn **Cập nhật dữ liệu** bên trái → bấm **Run workflow** → **Run workflow**. Chờ 2 phút rồi tải lại trang.
+2. **Nếu Actions báo lịch đã bị tắt** (dòng vàng "This scheduled workflow is disabled..."): bấm **Enable workflow**. GitHub tự tắt lịch khi kho không có thay đổi trong 60 ngày; trang tự lưu dữ liệu mỗi lần chạy nên chuyện này hiếm khi xảy ra.
+3. **Nếu lần chạy bị đỏ (❌):** bấm vào lần chạy đó → bấm bước **Lấy giá, video, tin và viết lời khuyên** để xem lỗi.
+   - Có chữ `poe.ninja` và `403`, `404` hoặc `500`: poe.ninja tạm lỗi hoặc đã đổi cách cung cấp dữ liệu. Chờ vài giờ. Nếu kéo dài hơn 1 ngày, xem cách nhờ AI ở bước 4.
+   - Có chữ `settings.json` hoặc `JSONDecodeError`: bạn vừa sửa file cài đặt bị sai dấu. Sửa lại.
+4. **Nhờ AI miễn phí sửa.** Mở [Gemini](https://gemini.google.com/app) hoặc [ChatGPT](https://chatgpt.com/), dán:
+   - nội dung lỗi (bôi đen, sao chép từ trang Actions),
+   - nội dung file [`scripts/update.py`](scripts/update.py) (mở file → bấm nút **Copy raw file**),
+   - câu: *"Đây là script Python lấy dữ liệu Path of Exile 2 từ poe.ninja, chạy trên GitHub Actions. Nó báo lỗi trên. Hãy sửa và đưa tôi toàn bộ file mới."*
+
+   Rồi mở `scripts/update.py` trên GitHub → cây bút ✏️ → xoá hết → dán file AI đưa → **Commit changes**. Trang tự chạy lại.
+
+Video hoặc tin bị lỗi riêng lẻ không làm hỏng trang: tab **Công cụ** cho biết nguồn nào lỗi; thường do sai tên kênh.
+
+## Trang hoạt động thế nào
+
+- `scripts/update.py`: lấy giá từ API công khai của poe.ninja, video từ RSS YouTube, tin từ RSS; viết lời khuyên theo quy tắc; lưu vào `docs/data/`.
+- `.github/workflows/update.yml`: GitHub Actions chạy script mỗi 3 giờ (miễn phí với kho công khai).
+- `docs/index.html`: trang web, đọc dữ liệu trong `docs/data/`, được GitHub Pages phát miễn phí.
+
+Chạy thử trên máy (cần Python 3.10+): `python scripts/update.py`. Chạy với dữ liệu mẫu không cần mạng: `python scripts/update.py --fixture tests/fixture --out /tmp/out`.
+
+Dữ liệu giá thuộc [poe.ninja](https://poe.ninja). Trang gọi API không quá 3 giờ một lần theo [hướng dẫn của poe.ninja](https://poe.ninja/docs/api). Không liên kết với Grinding Gear Games.

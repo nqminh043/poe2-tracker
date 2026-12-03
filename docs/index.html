@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PoE 2">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PoE 2 Tracker</title>
+<meta name="description" content="Giá currency, lời khuyên trade và farm, video và tin mới về Path of Exile 2, tự cập nhật mỗi 3 giờ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8a86b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%231a1611' font-family='sans-serif' font-weight='700'%3E2%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f3ee;--surface:#fff;--surface2:#efe9df;--text:#1f1b16;--muted:#6b6257;--line:#e2dacd;
+  --accent:#9a6b1f;--accent-soft:#f3e6cc;--up:#1d7a46;--down:#b3372b;--warn-bg:#fff4d6;--warn:#7a5600;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14120f;--surface:#1d1a16;--surface2:#26221c;--text:#ece6dc;--muted:#a39a8d;--line:#332e26;
+    --accent:#d9b46a;--accent-soft:#3a3020;--up:#5cc98a;--down:#ef7a6c;--warn-bg:#3a2f12;--warn:#f2cf7a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14120f;--surface:#1d1a16;--surface2:#26221c;--text:#ece6dc;--muted:#a39a8d;--line:#332e26;
+  --accent:#d9b46a;--accent-soft:#3a3020;--up:#5cc98a;--down:#ef7a6c;--warn-bg:#3a2f12;--warn:#f2cf7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+header{padding:20px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13px}
+.warn{background:var(--warn-bg);color:var(--warn);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent-soft);color:var(--text)}
+section{display:none;padding-top:16px}
+section.on{display:block}
+h2{font-size:17px;margin:20px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:15px}
+.card p{margin:0}
+.k-sell h3{color:var(--up)} .k-buy h3{color:var(--down)}
+.k-phase{background:var(--surface2)}
+.rate{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.rate .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+input[type=search]{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.nm{display:flex;align-items:center;gap:8px;min-width:0}
+.nm img{width:26px;height:26px;flex:none}
+.up{color:var(--up)} .down{color:var(--down)}
+.hide-sm{}
+@media (max-width:600px){.hide-sm{display:none}}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.video{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--text);display:flex;flex-direction:column}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface2)}
+.video div{padding:10px 12px}
+.video b{display:block;font-size:14px;line-height:1.4}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);margin:6px 4px 0 0}
+.news a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.news small{color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+.status{font-size:13px;color:var(--muted)}
+.status li.err{color:var(--down)}
+svg.spark{width:70px;height:22px}
+.empty{color:var(--muted);padding:20px 0}
+.ico{display:none}
+/* Điện thoại: thanh tab cố định ở dưới, chạm dễ bằng ngón cái */
+@media (max-width:600px){
+  body{font-size:15px}
+  .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  header{padding:14px 0 4px}
+  h1{font-size:19px}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:11px;min-height:48px}
+  nav button .ico{display:block;font-size:19px;line-height:1}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -16px 8px;padding:0 16px}
+  .chip{flex:none;padding:8px 14px;font-size:14px}
+  .card{padding:12px 14px;border-radius:10px}
+  th,td{padding:10px 4px}
+  td .nm img{width:22px;height:22px}
+  .rate .big{font-size:24px}
+  .videos{gap:10px}
+  .video{flex-direction:row}
+  .video img{width:42%;flex:none;aspect-ratio:16/9;height:auto;align-self:center}
+  .video b{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .video div{padding:8px 10px}
+  .btn{padding:11px 14px}
+  .news a{padding:12px 0}
+  input[type=search]{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>PoE 2 Tracker</h1>
+  <span class="meta" id="meta">Đang tải…</span>
+</header>
+<div id="stale" class="warn" hidden></div>
+<nav role="tablist">
+  <button role="tab" data-tab="advice" aria-selected="true"><span class="ico" aria-hidden="true">💡</span>Lời khuyên</button>
+  <button role="tab" data-tab="market"><span class="ico" aria-hidden="true">💰</span>Thị trường</button>
+  <button role="tab" data-tab="videos"><span class="ico" aria-hidden="true">▶️</span>Video</button>
+  <button role="tab" data-tab="news"><span class="ico" aria-hidden="true">📰</span>Tin tức</button>
+  <button role="tab" data-tab="tools"><span class="ico" aria-hidden="true">🧰</span>Công cụ</button>
+</nav>
+
+<section id="advice" class="on">
+  <div id="rateCard"></div>
+  <div id="adviceList"></div>
+  <h2>Hỏi AI miễn phí</h2>
+  <div class="card">
+    <p>Muốn phân tích kỹ hơn? Bấm sao chép, rồi dán vào một AI chat miễn phí. Câu hỏi đã viết sẵn bằng tiếng Việt, kèm số liệu giá mới nhất.</p>
+    <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="copyBtn">Sao chép câu hỏi</button>
+      <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Mở Gemini</a>
+      <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a>
+      <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a>
+    </p>
+    <details style="margin-top:10px"><summary>Xem câu hỏi</summary><textarea id="prompt" readonly></textarea></details>
+  </div>
+</section>
+
+<section id="market">
+  <div class="chips" id="groupChips"></div>
+  <input type="search" id="q" placeholder="Tìm món, ví dụ: omen, essence, chaos">
+  <table>
+    <thead><tr><th>Món</th><th>Giá</th><th>24 giờ</th><th>7 ngày</th><th class="hide-sm">Xu hướng</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="status">Giá từ <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noopener">poe.ninja</a>. 24 giờ và 7 ngày là % thay đổi giá.</p>
+</section>
+
+<section id="videos">
+  <div class="chips" id="videoChips"></div>
+  <div class="videos" id="videoList"></div>
+  <p class="status">Muốn thêm hoặc bớt kênh? Sửa file <code>config/channels.txt</code> trên GitHub (xem README).</p>
+</section>
+
+<section id="news">
+  <div class="news" id="newsList"></div>
+</section>
+
+<section id="tools">
+  <div class="tools" id="toolList"></div>
+  <h2>Tình trạng nguồn dữ liệu</h2>
+  <ul class="status" id="statusList"></ul>
+</section>
+</div>
+
+<script>
+const TOOLS = [
+  ["poe.ninja Builds", "https://poe.ninja/poe2/builds", "Xem class, skill, trang bị mà người chơi top đang dùng. Bấm vào một nhân vật để xem cả build."],
+  ["poe.ninja Economy", "https://poe.ninja/poe2/economy", "Bảng giá đầy đủ mọi loại đồ, có biểu đồ."],
+  ["Exiled Exchange 2", "https://kvan7.github.io/Exiled-Exchange-2/quick-start", "App miễn phí: trỏ chuột vào món đồ trong game, bấm phím tắt là biết giá."],
+  ["Trade chính thức", "https://www.pathofexile.com/trade2", "Chợ mua bán chính thức của game."],
+  ["poebuilds.cc", "https://www.poebuilds.cc/poe2", "Tổng hợp video hướng dẫn build PoE 2, lọc theo league."],
+  ["Maxroll PoE 2", "https://maxroll.gg/poe2", "Hướng dẫn build, farm, craft chi tiết, dễ đọc."],
+  ["Mobalytics PoE 2", "https://mobalytics.gg/poe-2", "Build của các streamer, có hướng dẫn từng bước."],
+  ["poe2db", "https://poe2db.tw/us/", "Tra mod, base item, tỷ lệ ra mod để craft."],
+  ["Path of Building 2", "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases", "Phần mềm tính sát thương, máu của build trước khi làm."],
+  ["Reddit r/PathOfExile2", "https://www.reddit.com/r/PathOfExile2/", "Cộng đồng, trick mới, thảo luận meta."],
+];
+const TAGS = {all:"Tất cả", build:"Build", farm:"Farm", craft:"Craft", news:"Tin tức"};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x) => x == null ? "–" : `<span class="${x >= 0 ? "up" : "down"}">${x > 0 ? "+" : ""}${Math.round(x)}%</span>`;
+const fmtTime = (iso) => { if (!iso) return "?"; const d = new Date(iso); const o = {timeZone:"Asia/Ho_Chi_Minh"};
+  return d.toLocaleTimeString("vi-VN", {...o, hour:"2-digit", minute:"2-digit"}) + " " + d.toLocaleDateString("vi-VN", {...o, day:"2-digit", month:"2-digit"}); };
+let market = null, group = 0, vtag = "all", videos = [];
+
+function price(div) {
+  const ex = market && market.exalted_per_divine;
+  if (div >= 1) return div.toFixed(div >= 100 ? 0 : 1) + " Div";
+  if (ex) { const e = div * ex; return (e >= 10 ? e.toFixed(0) : e >= 1 ? e.toFixed(1) : e.toFixed(2)) + " Ex"; }
+  return div.toFixed(3) + " Div";
+}
+function spark(data, w = 70, h = 22) {
+  const pts = (data || []).map((v, i) => [i, v]).filter(p => typeof p[1] === "number");
+  if (pts.length < 2) return "";
+  const ys = pts.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys), n = data.length - 1 || 1;
+  const d = pts.map(([i, v]) => `${(i / n * (w - 2) + 1).toFixed(1)},${(h - 2 - (hi === lo ? .5 : (v - lo) / (hi - lo)) * (h - 4)).toFixed(1)}`).join(" ");
+  const col = ys[ys.length - 1] >= ys[0] ? "var(--up)" : "var(--down)";
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.6" points="${d}"/></svg>`;
+}
+async function get(name) {
+  try { const r = await fetch(`data/${name}.json?t=${Date.now()}`); return r.ok ? r.json() : null; } catch { return null; }
+}
+
+function renderAdvice(adv, hist) {
+  const ex = market && market.exalted_per_divine;
+  const rateItem = (adv && adv.items || []).find(a => a.kind === "rate");
+  const rateNote = rateItem ? esc(rateItem.note || "") : "";
+  let rate = "";
+  if (ex) {
+    const h = (hist || []).slice(-8 * 14).map(x => x.ex);
+    rate = `<div class="card rate"><div><div class="meta">1 Divine =</div><div class="big">${Math.round(ex)} Exalted</div>
+      ${market.chaos_per_divine ? `<div class="meta">= ${market.chaos_per_divine.toFixed(2)} Chaos</div>` : ""}</div>
+      ${h.length > 2 ? `<div><div class="meta">Divine/Exalted 14 ngày qua</div>${spark(h, 220, 50).replace('class="spark"', 'style="width:220px;height:50px"')}</div>` : ""}
+      ${rateNote ? `<p style="flex-basis:100%">${rateNote}</p>` : ""}</div>`;
+  }
+  $("#rateCard").innerHTML = rate;
+  const all = (adv && adv.items || []).filter(a => a.kind !== "rate" || !ex);
+  $("#adviceList").innerHTML = all.length ? all.map(a => `<div class="card k-${esc(a.kind)}"><h3>${esc(a.title)}</h3>${
+    a.list ? `<ul style="margin:4px 0 0;padding-left:18px">${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(a.text)}</p>`}</div>`).join("")
+    : `<p class="empty">Chưa có lời khuyên. Dữ liệu sẽ có sau lần cập nhật đầu tiên.</p>`;
+  $("#prompt").value = (adv && adv.prompt) || "";
+}
+
+function renderMarket() {
+  if (!market || !market.groups.length) { $("#rows").innerHTML = `<tr><td colspan="5" class="empty">Chưa có dữ liệu giá.</td></tr>`; return; }
+  $("#groupChips").innerHTML = market.groups.map((g, i) => `<button class="chip" aria-pressed="${i === group}" data-g="${i}">${esc(g.label)}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  const pool = q ? market.groups.flatMap(g => g.items) : market.groups[group].items;
+  const rows = pool.filter(it => !q || it.name.toLowerCase().includes(q)).slice(0, 150);
+  $("#rows").innerHTML = rows.map(it => `<tr><td><span class="nm">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(it.name)}</span></span></td>
+    <td>${price(it.divine)}</td><td>${pct(it.change_24h)}</td><td>${pct(it.change_7d)}</td><td class="hide-sm">${spark(it.spark)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="empty">Không tìm thấy.</td></tr>`;
+}
+
+function renderVideos() {
+  $("#videoChips").innerHTML = Object.entries(TAGS).map(([k, v]) => `<button class="chip" aria-pressed="${k === vtag}" data-v="${k}">${v}</button>`).join("");
+  const list = videos.filter(v => vtag === "all" || (v.tags || []).includes(vtag));
+  $("#videoList").innerHTML = list.map(v => `<a class="video" href="${esc(v.url)}" target="_blank" rel="noopener">
+    <img src="${esc(v.thumb)}" alt="" loading="lazy"><div><b>${esc(v.title)}</b>
+    <span class="meta">${esc(v.channel)} · ${fmtTime(v.published)}</span><br>${(v.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></a>`).join("")
+    || `<p class="empty">Chưa có video PoE 2 mới trong các kênh đang theo dõi.</p>`;
+}
+
+function renderNews(news) {
+  const items = (news && news.items) || [];
+  $("#newsList").innerHTML = items.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<br><small>${esc(n.source)}${n.date ? " · " + esc(n.date.slice(0, 16)) : ""}</small></a>`).join("")
+    || `<p class="empty">Chưa có tin. Xem tab Công cụ để biết nguồn nào đang lỗi.</p>`;
+}
+
+function renderTools(status) {
+  $("#toolList").innerHTML = TOOLS.map(([n, u, d]) => `<a class="card" style="display:block;text-decoration:none;color:var(--text)" href="${u}" target="_blank" rel="noopener"><h3 style="color:var(--accent)">${n}</h3><p>${d}</p></a>`).join("");
+  const s = (status && status.sources) || {};
+  $("#statusList").innerHTML = Object.entries(s).map(([k, v]) => `<li class="${String(v).startsWith("lỗi") ? "err" : ""}">${esc(k)}: ${esc(v)}</li>`).join("") || "<li>Chưa chạy lần nào.</li>";
+}
+
+async function main() {
+  const [m, adv, hist, vids, news, status] = await Promise.all(["market", "advice", "history", "videos", "news", "status"].map(get));
+  market = m; videos = (vids && vids.items) || [];
+  const upd = status && status.updated;
+  $("#meta").textContent = `League: ${m ? m.league : "?"} · cập nhật ${fmtTime(upd)}`;
+  if (!upd || Date.now() - new Date(upd) > 8 * 3600e3) {
+    $("#stale").hidden = false;
+    $("#stale").innerHTML = `Dữ liệu cũ (lần cập nhật cuối: ${fmtTime(upd)}). Có thể lịch tự chạy đã dừng. Xem mục "Khi trang báo dữ liệu cũ" trong <a href="https://github.com/nqminh043/poe2-tracker#readme">hướng dẫn</a>.`;
+  }
+  const errs = Object.values((status && status.sources) || {}).filter(v => String(v).startsWith("lỗi")).length;
+  if (errs) $("#meta").textContent += ` · ${errs} nguồn lỗi (xem tab Công cụ)`;
+  renderAdvice(adv, hist); renderMarket(); renderVideos(); renderNews(news); renderTools(status);
+}
+
+document.querySelector("nav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+  try { localStorage.setItem("tab", b.dataset.tab); } catch {}
+  window.scrollTo({top: 0});
+});
+$("#groupChips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { group = +b.dataset.g; $("#q").value = ""; renderMarket(); } });
+$("#videoChips").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { vtag = b.dataset.v; renderVideos(); } });
+$("#q").addEventListener("input", renderMarket);
+$("#copyBtn").addEventListener("click", async () => {
+  const t = $("#prompt").value;
+  try { await navigator.clipboard.writeText(t); } catch { const a = $("#prompt"); a.closest("details").open = true; a.select(); document.execCommand("copy"); }
+  $("#copyBtn").textContent = "Đã sao chép ✓"; setTimeout(() => $("#copyBtn").textContent = "Sao chép câu hỏi", 2000);
+});
+try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav [data-tab="${t}"]`)?.click(); } catch {}
+main();
+</script>
+</body>
+</html>
