@@ -1,0 +1,56 @@
+{
+ "updated": "2026-12-03T22:21+07:00",
+ "league": "Standard",
+ "items": [
+  {
+   "kind": "rate",
+   "title": "Tỷ giá",
+   "text": "1 Divine = 363 Exalted = 2.25 Chaos. Divine tăng 24% so với Exalted trong 24 giờ: nếu cần mua đồ bằng Exalted, đổi Divine lúc này có lợi.",
+   "note": "Divine tăng 24% so với Exalted trong 24 giờ: nếu cần mua đồ bằng Exalted, đổi Divine lúc này có lợi."
+  },
+  {
+   "kind": "sell",
+   "title": "Đang tăng mạnh: bán nếu đang có",
+   "list": [
+    "Refined Skittering Catalyst: 16.4 Divine (+1536% 24h, +145% 7 ngày)",
+    "Quipolatls Soul Core of Flow: 30.0 Divine (+1400% 24h, -9% 7 ngày)",
+    "Rune of the Blossom: 18.0 Divine (+26% 24h, +1700% 7 ngày)",
+    "Tzamotos Soul Core of Ferocity: 8.8 Divine (+82% 24h, +1660% 7 ngày)",
+    "Rune of the Prism: 15.0 Divine (+68% 24h, +1400% 7 ngày)"
+   ],
+   "text": "Nếu bạn đang giữ, bán dần khi giá còn cao. Tránh mua đuổi lúc đang tăng."
+  },
+  {
+   "kind": "buy",
+   "title": "Đang giảm mạnh: mua nếu cần dùng",
+   "list": [
+    "Preserved Vertebrae: 125 Exalted (-88% 24h, -92% 7 ngày)",
+    "Xophs Catalyst: 73 Exalted (-86% 24h, -62% 7 ngày)",
+    "Eshs Catalyst: 1.0 Divine (-75% 24h, -71% 7 ngày)",
+    "Jiquanis Thesis: 40.0 Divine (-74% 24h, -56% 7 ngày)",
+    "Scrap: 6 Exalted (-67% 24h, -66% 7 ngày)"
+   ],
+   "text": "Nếu cần để craft hay dùng, đây là lúc mua rẻ. Đừng bán tháo nếu không cần tiền gấp."
+  },
+  {
+   "kind": "farm",
+   "title": "Cơ chế đáng farm lúc này (theo giá đồ rơi)",
+   "list": [
+    "Ritual (trung bình 141.1 Divine): Omen of Sinistral Erasure, Omen of Sinistral Annulment, Omen of Dextral Erasure. Tablet Ritual + nhánh Ritual trên cây atlas.",
+    "Expedition (trung bình 100.1 Divine): Perfect Flux, Uhtreds Saga, Olroths Saga. Tablet Expedition + nhánh Expedition trên cây atlas.",
+    "Delirium (trung bình 82.1 Divine): Potent Liquid Ferocity, Ancient Potent Liquid Contempt, Potent Liquid Contempt. Tablet Delirium + nhánh Delirium trên cây atlas."
+   ],
+   "text": "Xếp theo giá trung bình 5 món đắt nhất của mỗi cơ chế. Xem tab Video để tìm hướng dẫn farm cơ chế đứng đầu."
+  },
+  {
+   "kind": "craft",
+   "title": "Chi phí craft (7 ngày qua)",
+   "list": [
+    "Rẻ đi (nên mua để craft): Ancient Infuser -82%, Chance -75%, Scrap -66%",
+    "Đắt lên (craft tốn hơn, cân nhắc mua đồ sẵn): Cryptic Key +42%, Vaal Blacksmiths Infuser +59%, Kopecs Orb of Sacrifice +84%"
+   ],
+   "text": ""
+  }
+ ],
+ "prompt": "Bạn là chuyên gia Path of Exile 2. Dựa trên số liệu thị trường dưới đây (lấy từ poe.ninja),\nhãy trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu cho người chơi bình thường:\n1) Nên farm cơ chế nào để kiếm currency (kèm gợi ý cây atlas, tablet, waystone)?\n2) Nên bán gì, giữ gì, mua gì lúc này?\n3) Có cách craft nào rẻ và đáng làm với giá hiện tại không?\nHãy nói rõ chỗ nào bạn không chắc.\n\nLeague: Standard (league vĩnh viễn, giá thường khác mùa hiện tại). Thời điểm: 03/12/2026 22:21 (giờ Việt Nam).\nTỷ giá: 1 Divine = 363 Exalted, = 2.2 Chaos.\n\nCurrency (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Mirror: 9678.0 Divine, +0% / -2%\n- Hinekoras Lock: 5695.0 Divine, -0% / -2%\n- Kopecs Orb of Sacrifice: 165.8 Divine, +53% / +84%\n- Vaal Catalysing Infuser: 68.0 Divine, +3% / -32%\n- Fracturing Orb: 36.9 Divine, +1% / +1%\n- Orb of Extraction: 16.1 Divine, -5% / +10%\n- Vaal Blacksmiths Infuser: 13.2 Divine, +38% / +59%\n- Crystallised Corruption: 5.3 Divine, -35% / -24%\n\nOmen (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Omen of Sinistral Erasure: 193.2 Divine, -16% / +16%\n- Omen of Sinistral Annulment: 182.6 Divine, +0% / +4%\n- Omen of Dextral Erasure: 124.5 Divine, -9% / -5%\n- Omen of Dextral Annulment: 123.1 Divine, -0% / +14%\n- Omen of Whittling: 81.9 Divine, -4% / +4%\n- Omen of Light: 64.8 Divine, +5% / -0%\n- Head of the King: 35.2 Divine, +21% / -4%\n- Omen of Chance: 31.0 Divine, -48% / -22%\n\nEssence (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Essence of Delirium: 11.3 Divine, +58% / +183%\n- Greater Essence of Seeking: 10.0 Divine, +20% / +900%\n- Essence of Hysteria: 7.5 Divine, +7% / -17%\n- Essence of Horror: 6.5 Divine, +8% / -3%\n- Essence of the Breach: 4.8 Divine, -55% / -67%\n- Perfect Essence of Haste: 4.0 Divine, +33% / +300%\n- Perfect Essence of Battle: 2.0 Divine, -31% / -50%\n- Essence of Insanity: 1.0 Divine, +50% / -62%\n\nCatalyst (Breach) (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Refined Sibilant Catalyst: 135.2 Divine, +26% / +90%\n- Refined Reaver Catalyst: 70.6 Divine, -4% / +16%\n- Refined Xophs Catalyst: 16.7 Divine, +301% / +456%\n- Refined Skittering Catalyst: 16.4 Divine, +1536% / +145%\n- Refined Necrotic Catalyst: 6.8 Divine, -18% / -32%\n- Refined Chayulas Catalyst: 6.0 Divine, +0% / +20%\n- Refined Tuls Catalyst: 6.0 Divine, -15% / +40%\n- Refined Carapace Catalyst: 3.8 Divine, -46% / +114%\n\nLiquid Emotion (Delirium) (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Potent Liquid Ferocity: 192.7 Divine, +6% / +10%\n- Ancient Potent Liquid Contempt: 131.5 Divine, -24% / -42%\n- Potent Liquid Contempt: 72.8 Divine, +8% / -9%\n- Ancient Potent Liquid Melancholy: 7.0 Divine, -22% / -34%\n- Concentrated Liquid Isolation: 6.6 Divine, -4% / -22%\n- Ancient Concentrated Liquid Fear: 6.0 Divine, +50% / +329%\n- Concentrated Liquid Suffering: 1.6 Divine, -8% / -48%\n- Concentrated Liquid Fear: 1.2 Divine, +40% / -40%\n\nExpedition (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Perfect Flux: 435.0 Divine, +7% / -6%\n- Uhtreds Saga: 34.2 Divine, -8% / +28%\n- Olroths Saga: 14.3 Divine, +32% / +160%\n- Medveds Saga: 9.0 Divine, +164% / +113%\n- Chilling Flux: 8.0 Divine, +321% / +100%\n- Blazing Flux: 6.3 Divine, +46% / +5%\n- Expedition Logbook: 4.7 Divine, +4% / +25%\n\nAbyssal Bones (Abyss) (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Tecrods Gaze: 73.3 Divine, +32% / -7%\n- Ancient Collarbone: 48.9 Divine, +33% / +92%\n- Kurgals Gaze: 41.3 Divine, -11% / +10%\n- Preserved Cranium: 36.2 Divine, -9% / -7%\n- Amanamus Gaze: 26.0 Divine, +36% / +53%\n- Ancient Jawbone: 21.4 Divine, -47% / +18%\n- Ancient Rib: 16.7 Divine, -8% / -44%\n- Preserved Vertebrae: 125 Exalted, -88% / -92%\n\nSoul Core (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Raven Touched Shard: 660.0 Divine, +18% / +71%\n- Atziris Soul Core of Vitality: 100.0 Divine, -66% / -29%\n- Jiquanis Soul Core of Rippling: 78.8 Divine, -2% / +215%\n- Atziris Soul Core of Inoculation: 49.0 Divine, +0% / +4%\n- Jiquanis Thesis: 40.0 Divine, -74% / -56%\n- Quipolatls Soul Core of Flow: 30.0 Divine, +1400% / -9%\n- Jiquanis Soul Core of Squalls: 25.0 Divine, +4% / +35%\n- Jiquanis Soul Core of Radiance: 20.0 Divine, +0% / +43%\n\nRune (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Aldurs Legacy: 6500.0 Divine, +11% / -2%\n- Perfect Desert Rune: 166.7 Divine, +47% / +9%\n- Serles Triumph: 100.0 Divine, +36% / -62%\n- Perfect Glacial Rune: 95.0 Divine, -24% / -10%\n- Perfect Body Rune: 87.0 Divine, +2% / -2%\n- Perfect Iron Rune: 81.2 Divine, +3% / +7%\n- Emergent Protection: 80.0 Divine, +5% / +16%\n- Astrids Creativity: 69.1 Divine, +34% / -11%\n\nFragment (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Origin Core: 82.0 Divine, +9% / +10%\n- Origin Spark: 32.6 Divine, +6% / +17%\n- Breachlord Sac: 31.5 Divine, -24% / -37%\n- Origin Cradle: 28.3 Divine, +15% / -11%\n- Simulacrum: 24.4 Divine, -12% / -24%\n- Cowardly Fate: 24.0 Divine, +16% / +46%\n- Deadly Fate: 22.4 Divine, +4% / +31%\n- Ritualistic Reliquary Key: 20.0 Divine, +0% / +0%\n\nUncut Gem (đắt nhất; giá, thay đổi 24h / 7 ngày):\n- Uncut Spirit Gem 4: 55.0 Divine, +6% / +15%\n- Uncut Spirit Gem 20: 46.8 Divine, -19% / -25%\n- Uncut Spirit Gem 19: 5.3 Divine, +12% / +111%\n- Uncut Spirit Gem 16: 5.0 Divine, -38% / -38%\n- Uncut Spirit Gem 14: 4.0 Divine, -69% / +33%\n- Uncut Skill Gem 20: 3.5 Divine, -53% / -81%\n- Uncut Skill Gem 3: 2.0 Divine, -69% / +100%\n- Uncut Skill Gem 10: 1.0 Divine, +0% / +5%\n\nNhận xét tự động của trang:\n- Tỷ giá:  1 Divine = 363 Exalted = 2.25 Chaos. Divine tăng 24% so với Exalted trong 24 giờ: nếu cần mua đồ bằng Exalted, đổi Divine lúc này có lợi.\n- Đang tăng mạnh: bán nếu đang có: Refined Skittering Catalyst: 16.4 Divine (+1536% 24h, +145% 7 ngày); Quipolatls Soul Core of Flow: 30.0 Divine (+1400% 24h, -9% 7 ngày); Rune of the Blossom: 18.0 Divine (+26% 24h, +1700% 7 ngày); Tzamotos Soul Core of Ferocity: 8.8 Divine (+82% 24h, +1660% 7 ngày); Rune of the Prism: 15.0 Divine (+68% 24h, +1400% 7 ngày) Nếu bạn đang giữ, bán dần khi giá còn cao. Tránh mua đuổi lúc đang tăng.\n- Đang giảm mạnh: mua nếu cần dùng: Preserved Vertebrae: 125 Exalted (-88% 24h, -92% 7 ngày); Xophs Catalyst: 73 Exalted (-86% 24h, -62% 7 ngày); Eshs Catalyst: 1.0 Divine (-75% 24h, -71% 7 ngày); Jiquanis Thesis: 40.0 Divine (-74% 24h, -56% 7 ngày); Scrap: 6 Exalted (-67% 24h, -66% 7 ngày) Nếu cần để craft hay dùng, đây là lúc mua rẻ. Đừng bán tháo nếu không cần tiền gấp.\n- Cơ chế đáng farm lúc này (theo giá đồ rơi): Ritual (trung bình 141.1 Divine): Omen of Sinistral Erasure, Omen of Sinistral Annulment, Omen of Dextral Erasure. Tablet Ritual + nhánh Ritual trên cây atlas.; Expedition (trung bình 100.1 Divine): Perfect Flux, Uhtreds Saga, Olroths Saga. Tablet Expedition + nhánh Expedition trên cây atlas.; Delirium (trung bình 82.1 Divine): Potent Liquid Ferocity, Ancient Potent Liquid Contempt, Potent Liquid Contempt. Tablet Delirium + nhánh Delirium trên cây atlas. Xếp theo giá trung bình 5 món đắt nhất của mỗi cơ chế. Xem tab Video để tìm hướng dẫn farm cơ chế đứng đầu.\n- Chi phí craft (7 ngày qua): Rẻ đi (nên mua để craft): Ancient Infuser -82%, Chance -75%, Scrap -66%; Đắt lên (craft tốn hơn, cân nhắc mua đồ sẵn): Cryptic Key +42%, Vaal Blacksmiths Infuser +59%, Kopecs Orb of Sacrifice +84%\n\nVideo mới gần đây:\n- GhazzyTV: A Minion Build with A SWORD in PoE2??\n- Ventrua: PoE2 Streams Need This Feature!\n- Fubgun: NEW shadow gameplay/campaign practice - path of exile 2\n- Fubgun: NEW shadow gameplay/campaign practice - path of exile 2\n- Zizaran: Save money in POE2 with this guide!\n- Palsteron: This Needs to Be Addressed | 1.0 Predictions  for Path of Exile 2\n- GhazzyTV: One Week Before PoE 2 Launch ...this guy is already Doomposting\n- Lolcohol: 🔴[LIVE] PoE 2 - Full Lore Playthrough: Act 3\n- Fubgun: 1.0 Patch Predictions, Which Classes Will get Nerf or Buffed? - Path of Exile 2\n- Lolcohol: PoE 2 - Which Stash Tabs Should You Buy? Stash Tab Guide"
+}

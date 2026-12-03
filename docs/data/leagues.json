@@ -1,0 +1,17 @@
+{
+ "default": "season",
+ "list": [
+  {
+   "slug": "season",
+   "id": "Forbidden Rites",
+   "label": "Forbidden Rites",
+   "note": "league mùa hiện tại"
+  },
+  {
+   "slug": "standard",
+   "id": "Standard",
+   "label": "Standard",
+   "note": "league vĩnh viễn, giá thường khác mùa hiện tại"
+  }
+ ]
+}
