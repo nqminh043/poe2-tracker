@@ -10,6 +10,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 
 | Tab | Nội dung |
 | --- | --- |
+| (đầu trang) | Nút chọn league: **mùa hiện tại** (mặc định) hoặc **Standard**. Lời khuyên và bảng giá đổi theo league bạn chọn; trang nhớ lựa chọn của bạn. |
 | Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
 | Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
@@ -34,8 +35,8 @@ Sửa file [`config/settings.json`](config/settings.json):
 
 | Dòng | Ý nghĩa |
 | --- | --- |
-| `"league": ""` | Để trống = tự chọn league mới nhất. Muốn cố định thì ghi tên, ví dụ `"Standard"`. |
-| `"hardcore": false` | Đổi thành `true` nếu bạn chơi Hardcore. |
+| `"league": ""` | Để trống = tự chọn league mùa mới nhất. Muốn cố định một league mùa thì ghi tên của nó. |
+| `"hardcore": false` | Đổi thành `true` nếu bạn chơi Hardcore: trang sẽ lấy giá HC mùa hiện tại và Hardcore thay cho Standard. |
 | `"league_start"` | Ngày mở của từng league (năm-tháng-ngày), để trang biết đang ở giai đoạn nào của mùa. League mới chưa có ở đây thì trang tự lấy ngày đầu tiên nó thấy league đó. |
 | `"video_days": 14` | Lấy video trong bao nhiêu ngày gần nhất. |
 | `"min_volume_divine": 2` | Bỏ qua món giao dịch ít hơn mức này (tính bằng Divine) khi đưa lời khuyên mua bán. |

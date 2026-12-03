@@ -77,6 +77,13 @@ textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace;background
 .status li.err{color:var(--down)}
 svg.spark{width:70px;height:22px}
 .empty{color:var(--muted);padding:20px 0}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 6px}
+.seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.lgnote{font-size:13px;color:var(--muted);margin:0 0 6px}
+.lgnote b{color:var(--text)}
 .ico{display:none}
 /* Điện thoại: thanh tab cố định ở dưới, chạm dễ bằng ngón cái */
 @media (max-width:600px){
@@ -111,6 +118,10 @@ svg.spark{width:70px;height:22px}
   <span class="meta" id="meta">Đang tải…</span>
 </header>
 <div id="stale" class="warn" hidden></div>
+<div class="lg" id="leagueBox" hidden>
+  <span class="meta">Giá theo league:</span>
+  <div class="seg" id="leagueSeg" role="radiogroup" aria-label="Chọn league"></div>
+</div>
 <nav role="tablist">
   <button role="tab" data-tab="advice" aria-selected="true"><span class="ico" aria-hidden="true">💡</span>Lời khuyên</button>
   <button role="tab" data-tab="market"><span class="ico" aria-hidden="true">💰</span>Thị trường</button>
@@ -120,6 +131,7 @@ svg.spark{width:70px;height:22px}
 </nav>
 
 <section id="advice" class="on">
+  <p class="lgnote" id="advNote"></p>
   <div id="rateCard"></div>
   <div id="adviceList"></div>
   <h2>Hỏi AI miễn phí</h2>
@@ -136,6 +148,7 @@ svg.spark{width:70px;height:22px}
 </section>
 
 <section id="market">
+  <p class="lgnote" id="mktNote"></p>
   <div class="chips" id="groupChips"></div>
   <input type="search" id="q" placeholder="Tìm món, ví dụ: omen, essence, chaos">
   <table>
@@ -253,24 +266,49 @@ function renderTools(status) {
   $("#statusList").innerHTML = Object.entries(s).map(([k, v]) => `<li class="${String(v).startsWith("lỗi") ? "err" : ""}">${esc(k)}: ${esc(v)}</li>`).join("") || "<li>Chưa chạy lần nào.</li>";
 }
 
+let leagues = null, slug = "season", cache = {};
+function noteHtml(m) {
+  if (!m) return "";
+  return `Đang xem giá league <b>${esc(m.league)}</b> (${esc(m.note || "")}) · cập nhật ${fmtTime(m.updated)}`;
+}
+async function loadLeague(sl) {
+  slug = sl;
+  try { localStorage.setItem("league", sl); } catch {}
+  if (!cache[sl]) cache[sl] = await Promise.all([get(`market-${sl}`), get(`advice-${sl}`), get(`history-${sl}`)]);
+  const [m, adv, hist] = cache[sl];
+  market = m; group = 0;
+  document.querySelectorAll("#leagueSeg button").forEach(b => b.setAttribute("aria-checked", b.dataset.l === sl));
+  $("#advNote").innerHTML = noteHtml(m); $("#mktNote").innerHTML = noteHtml(m);
+  renderAdvice(adv, hist); renderMarket();
+}
 async function main() {
-  const [m, adv, hist, vids, news, status] = await Promise.all(["market", "advice", "history", "videos", "news", "status"].map(get));
-  market = m; videos = (vids && vids.items) || [];
+  const [lgs, vids, news, status] = await Promise.all(["leagues", "videos", "news", "status"].map(get));
+  leagues = lgs; videos = (vids && vids.items) || [];
+  const list = (lgs && lgs.list) || [];
+  if (list.length) {
+    $("#leagueBox").hidden = false;
+    $("#leagueSeg").innerHTML = list.map(l => `<button role="radio" data-l="${esc(l.slug)}">${esc(l.label)}<small>${l.slug === "season" ? "mùa hiện tại" : "vĩnh viễn"}</small></button>`).join("");
+  }
+  let saved = null; try { saved = localStorage.getItem("league"); } catch {}
+  const start = list.some(l => l.slug === saved) ? saved : ((lgs && lgs.default) || "season");
   const upd = status && status.updated;
-  $("#meta").textContent = `League: ${m ? m.league : "?"} · cập nhật ${fmtTime(upd)}`;
+  $("#meta").textContent = `cập nhật ${fmtTime(upd)}`;
   if (!upd || Date.now() - new Date(upd) > 8 * 3600e3) {
     $("#stale").hidden = false;
     $("#stale").innerHTML = `Dữ liệu cũ (lần cập nhật cuối: ${fmtTime(upd)}). Có thể lịch tự chạy đã dừng. Xem mục "Khi trang báo dữ liệu cũ" trong <a href="https://github.com/nqminh043/poe2-tracker#readme">hướng dẫn</a>.`;
   }
   const errs = Object.values((status && status.sources) || {}).filter(v => String(v).startsWith("lỗi")).length;
   if (errs) $("#meta").textContent += ` · ${errs} nguồn lỗi (xem tab Công cụ)`;
-  renderAdvice(adv, hist); renderMarket(); renderVideos(); renderNews(news); renderTools(status);
+  renderVideos(); renderNews(news); renderTools(status);
+  await loadLeague(start);
 }
 
+$("#leagueSeg").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b && b.dataset.l !== slug) loadLeague(b.dataset.l); });
 document.querySelector("nav").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+  $("#leagueBox").style.display = ["advice", "market"].includes(b.dataset.tab) ? "" : "none";
   try { localStorage.setItem("tab", b.dataset.tab); } catch {}
   window.scrollTo({top: 0});
 });

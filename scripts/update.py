@@ -155,20 +155,27 @@ def fmt_price(div: float, ex_per_div: float | None) -> str:
 
 # ---------------------------------------------------------------- thị trường
 
-def pick_league(src: Source, settings: dict) -> str:
+def pick_leagues(src: Source, settings: dict) -> list[dict]:
+    """Trả về league mùa hiện tại và league vĩnh viễn (Standard hoặc Hardcore)."""
     leagues = src.json(f"{NINJA}/leagues")
     ids = [l.get("id") for l in leagues if l.get("id")]
-    if settings.get("league") and settings["league"] in ids:
-        return settings["league"]
     hc = bool(settings.get("hardcore"))
-    for lid in ids:  # poe.ninja đặt league thử thách hiện tại lên đầu
-        is_hc = lid.startswith("HC ") or lid == "Hardcore"
-        if is_hc == hc and lid not in ("Standard", "Hardcore"):
-            return lid
-    return "Hardcore" if hc else "Standard"
+    perm = "Hardcore" if hc else "Standard"
+    season = settings.get("league") if settings.get("league") in ids else None
+    if not season:
+        for lid in ids:  # poe.ninja đặt league mùa hiện tại lên đầu
+            is_hc = lid.startswith("HC ") or lid == "Hardcore"
+            if is_hc == hc and lid not in ("Standard", "Hardcore"):
+                season = lid
+                break
+    out = []
+    if season:
+        out.append({"slug": "season", "id": season, "label": season, "note": "league mùa hiện tại"})
+    out.append({"slug": "standard", "id": perm, "label": perm, "note": "league vĩnh viễn, giá thường khác mùa hiện tại"})
+    return out
 
 
-def fetch_market(src: Source, league: str, status: dict) -> dict:
+def fetch_market(src: Source, league: str, status: dict, tag: str = "") -> dict:
     q = urllib.parse.quote(league)
     rates = {}
     primary = "divine"
@@ -178,7 +185,7 @@ def fetch_market(src: Source, league: str, status: dict) -> dict:
         try:
             d = src.json(f"{NINJA}/exchange/current/overview?league={q}&type={type_id}")
         except Exception as e:  # noqa: BLE001
-            status[f"poe.ninja {label}"] = f"lỗi: {e}"
+            status[f"poe.ninja{tag} {label}"] = f"lỗi: {e}"
             continue
         core = d.get("core") or {}
         if type_id == "Currency" or not rates:
@@ -204,12 +211,12 @@ def fetch_market(src: Source, league: str, status: dict) -> dict:
             })
         items.sort(key=lambda x: -x["divine"])
         groups.append({"type": type_id, "label": label, "mechanic": mechanic, "hint": hint, "items": items})
-        status[f"poe.ninja {label}"] = f"ok ({len(items)} món)"
+        status[f"poe.ninja{tag} {label}"] = f"ok ({len(items)} món)"
     for type_id, label in STASH_TYPES:
         try:
             d = src.json(f"{NINJA}/stash/current/item/overview?league={q}&type={type_id}")
         except Exception as e:  # noqa: BLE001
-            status[f"poe.ninja {label}"] = f"lỗi: {e}"
+            status[f"poe.ninja{tag} {label}"] = f"lỗi: {e}"
             continue
         items = []
         for ln in d.get("lines") or []:
@@ -226,7 +233,7 @@ def fetch_market(src: Source, league: str, status: dict) -> dict:
             })
         items.sort(key=lambda x: -x["divine"])
         groups.append({"type": type_id, "label": label, "mechanic": None, "hint": None, "items": items, "listing": True})
-        status[f"poe.ninja {label}"] = f"ok ({len(items)} món)"
+        status[f"poe.ninja{tag} {label}"] = f"ok ({len(items)} món)"
     if not groups:
         raise RuntimeError("không lấy được nhóm giá nào từ poe.ninja")
     ex = rates.get("exalted") if primary == "divine" else None
@@ -234,8 +241,8 @@ def fetch_market(src: Source, league: str, status: dict) -> dict:
     return {"league": league, "primary": primary, "exalted_per_divine": ex, "chaos_per_divine": ch, "groups": groups}
 
 
-def update_history(market: dict) -> list:
-    path = OUT / "history.json"
+def update_history(market: dict, slug: str) -> list:
+    path = OUT / f"history-{slug}.json"
     hist = load_json(path, [])
     if market.get("exalted_per_divine"):
         hist.append({
@@ -485,7 +492,7 @@ def build_prompt(market: dict, advice: list, videos: list) -> str:
         "3) Có cách craft nào rẻ và đáng làm với giá hiện tại không?",
         "Hãy nói rõ chỗ nào bạn không chắc.",
         "",
-        f"League: {market['league']}. Thời điểm: {now_vn():%d/%m/%Y %H:%M} (giờ Việt Nam).",
+        f"League: {market['league']} ({market.get('note', '')}). Thời điểm: {now_vn():%d/%m/%Y %H:%M} (giờ Việt Nam).",
     ]
     if ex:
         lines.append(f"Tỷ giá: 1 Divine = {ex:.0f} Exalted, = {market.get('chaos_per_divine') or 0:.1f} Chaos.")
@@ -521,22 +528,28 @@ def main() -> int:
     status: dict[str, str] = {}
     OUT.mkdir(parents=True, exist_ok=True)
 
-    market = None
     try:
-        league = pick_league(src, settings)
-        market = fetch_market(src, league, status)
+        leagues = pick_leagues(src, settings)
     except Exception as e:  # noqa: BLE001
         status["poe.ninja"] = f"lỗi: {e}"
-
-    if market:
-        hist = update_history(market)
-        advice = build_advice(market, hist, settings, league_age(settings, market["league"]))
-        market["updated"] = now_vn().isoformat(timespec="minutes")
-        save_json(OUT / "market.json", market)
-    else:
-        prev = load_json(OUT / "market.json", None)
-        market = prev or {"league": "?", "groups": []}
-        advice = load_json(OUT / "advice.json", {}).get("items", [])
+        leagues = load_json(OUT / "leagues.json", {}).get("list", [])
+    results = {}
+    for lg in leagues:
+        slug = lg["slug"]
+        try:
+            market = fetch_market(src, lg["id"], status, f" [{lg['label']}]")
+            market.update({"slug": slug, "note": lg["note"], "updated": now_vn().isoformat(timespec="minutes")})
+            hist = update_history(market, slug)
+            age = league_age(settings, lg["id"]) if slug == "season" else None
+            advice = build_advice(market, hist, settings, age)
+            save_json(OUT / f"market-{slug}.json", market)
+        except Exception as e:  # noqa: BLE001 - giữ dữ liệu cũ của league này
+            status[f"poe.ninja [{lg['label']}]"] = f"lỗi: {e}"
+            market = load_json(OUT / f"market-{slug}.json", None) or {"league": lg["id"], "groups": []}
+            advice = load_json(OUT / f"advice-{slug}.json", {}).get("items", [])
+        results[slug] = (market, advice)
+    if leagues:
+        save_json(OUT / "leagues.json", {"default": leagues[0]["slug"], "list": leagues})
 
     videos = fetch_videos(src, settings, status) if not args.fixture else []
     if videos or not args.fixture:
@@ -549,13 +562,15 @@ def main() -> int:
         old = load_json(OUT / "news.json", {}).get("items", [])
         save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old})
 
-    save_json(OUT / "advice.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": advice, "prompt": build_prompt(market, advice, videos)})
+    for slug, (market, advice) in results.items():
+        save_json(OUT / f"advice-{slug}.json", {"updated": now_vn().isoformat(timespec="minutes"), "league": market.get("league"),
+                                                "items": advice, "prompt": build_prompt(market, advice, videos)})
     save_json(OUT / "status.json", {"updated": now_vn().isoformat(timespec="minutes"), "sources": status})
 
     for k, v in status.items():
         print(f"{k}: {v}")
     # Chỉ báo lỗi (đỏ trên GitHub) khi mất hẳn dữ liệu giá
-    return 1 if "poe.ninja" in status and status["poe.ninja"].startswith("lỗi") else 0
+    return 0 if results and any(m.get("groups") for m, _ in results.values()) else 1
 
 
 if __name__ == "__main__":
