@@ -11,7 +11,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Tab | Nội dung |
 | --- | --- |
 | (đầu trang) | Nút chọn league: **mùa hiện tại** (mặc định) hoặc **Standard**. Lời khuyên và bảng giá đổi theo league bạn chọn; trang nhớ lựa chọn của bạn. |
-| Lời khuyên | Tỷ giá Divine/Exalted (nhập thêm giá 1 Divine bằng VND thì cả bảng giá hiện thêm giá VND; giá này bạn tự nhập, chỉ lưu trên máy bạn), món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
+| Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
 | Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. Bấm một món để xem biểu đồ 7 ngày; nút ⚡ lọc các món đang biến động mạnh. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
 | Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
