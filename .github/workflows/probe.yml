@@ -1,0 +1,13 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="poe2-tracker/1.0 (+https://github.com/nqminh043/poe2-tracker)"
+          for u in https://api.poe2scout.com/swagger https://api.poe2scout.com/openapi.json https://api.poe2scout.com/swagger/v1/swagger.json https://api.poe2scout.com/swagger.json https://api.poe2scout.com/docs/openapi.json https://api.poe2scout.com/leagues https://api.poe2scout.com/items/categories; do
+            echo "=== $u"; curl -s -m 20 -A "$UA" -w "\nHTTP %{http_code}\n" "$u" | head -c 6000; echo; done
+          echo "=== swagger html scripts"; curl -s -m 20 -A "$UA" https://api.poe2scout.com/swagger | grep -oE '(src|href|url)="?[^" >]+' | head -20
