@@ -695,7 +695,7 @@ function crRender() {
   $("#crPool").innerHTML = tot ? `<p class="meta" style="margin-bottom:6px">${gl.length} nhóm mod còn có thể ra trên món này. % là ước lượng.</p><table class="crtab"><tbody>${gl.map(([g, o]) => `<tr><td style="text-align:left">${(want.includes(g) ? "★ " : "")}${esc(o.top.x.join(", "))}</td><td>${o.t === "P" ? "Tiền tố" : "Hậu tố"}</td><td>${(o.w / tot * 100).toFixed(1)}%</td></tr>`).join("")}</tbody></table>` : `<p class="meta">Món này đã hết chỗ cho mod mới.</p>`;
 }
 let crStats = undefined;
-const crTpl = (t) => t.replace(/\((-?[\d.]+)-(-?[\d.]+)\)/g, "#").replace(/\d+(\.\d+)?/g, "#");
+const crTpl = (t) => t.replace(/\((-?[\d.]+)-(-?[\d.]+)\)/g, "#").replace(/\d+(\.\d+)?/g, "#").replace(/\+#/g, "#");
 function crTradeUrl() {
   const it = crIt, lg = (leagues && leagues.list.find(l => l.slug === "season") || {}).id || "Standard";
   const filters = []; let miss = 0;
