@@ -52,7 +52,9 @@ Sửa file [`config/feeds.txt`](config/feeds.txt). Mỗi dòng: `Tên hiển th�
 
 ## Tạo loot filter
 
-Tab **Filter**: chọn giai đoạn, chọn loại vũ khí và giáp build bạn dùng, chỉnh vài ô nếu muốn, rồi bấm **Tải file filter** (nên làm trên máy tính).
+Tab **Filter**: chọn giai đoạn, chọn loại vũ khí và giáp build bạn dùng, chỉnh vài ô nếu muốn. Mục **Từng nhóm đồ** cho chọn mỗi nhóm (waystone, tablet, omen, rune...) giữ theo NeverSink, làm nổi bật theo màu, cỡ chữ, âm báo bạn chọn, hoặc ẩn; có thể thêm tên đồ bạn muốn luôn thấy. Mục **Xem trước như trong game** cho thấy đồ mẫu sẽ hiện thế nào ở từng cấp khu vực. Xong bấm **Tải file filter** (nên làm trên máy tính). Trang nhớ lựa chọn của bạn trên máy đó.
+
+Muốn filter có sẵn trên tài khoản PoE (không cần chép file): dùng [FilterBlade](https://www.filterblade.xyz/), đăng nhập và bấm Sync. Trang này không đăng nhập tài khoản PoE được vì GGG hiện không nhận đăng ký app mới.
 
 Cài vào game: chép file `.filter` vừa tải vào thư mục `Documents\My Games\Path of Exile 2` (dán `%userprofile%\Documents\My Games\Path of Exile 2` vào thanh địa chỉ của File Explorer), mở game → **Esc → Options → Game → Item Filter** → chọn tên file. Khi giá đổi hoặc bạn lên giai đoạn mới, tải lại file và chép đè.
 

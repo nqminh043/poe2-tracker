@@ -117,6 +117,28 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 .dmeta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:4px}
 .dmeta b{color:var(--text)}
 .lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 6px}
+.fcat{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:6px}
+.fcat summary{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none}
+.fcat summary::-webkit-details-marker{display:none}
+.fcat summary .nm2{flex:1;min-width:0;font-weight:600;font-size:14px}
+.fcat summary .md{font-size:12px;color:var(--muted);white-space:nowrap}
+.fcat .body{padding:4px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.fcat .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.plabel{display:inline-flex;align-items:center;gap:4px;font-family:Georgia,serif;font-weight:600;padding:2px 8px;border:2px solid transparent;border-radius:2px;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.plabel.ns{background:transparent;color:var(--muted);border:1px dashed var(--line);font-family:inherit;font-weight:500;font-size:12px}
+.plabel.hide{opacity:.45;text-decoration:line-through;background:transparent;color:var(--muted);border:1px dashed var(--line);font-family:inherit;font-size:12px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.seg.sm button{font-size:13px;padding:5px 11px;min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text)}
+.fcustom{display:flex;gap:6px;flex-wrap:wrap}
+.fcustom input{flex:1;min-width:160px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.ground{position:relative;border-radius:12px;padding:18px 10px 14px;min-height:200px;background:radial-gradient(ellipse at 30% 20%,#3a3428 0,#1d1a15 45%,#0c0b09 100%);display:flex;flex-wrap:wrap;gap:16px 10px;align-items:flex-end;justify-content:center;overflow:hidden}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center}
+.drop .beam{width:4px;height:42px;margin-bottom:2px;border-radius:2px;opacity:.9}
+.drop .lbl{font-family:Georgia,"Times New Roman",serif;padding:1px 7px;border:2px solid transparent;white-space:nowrap;line-height:1.35;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+.drop .mm{position:absolute;top:0;right:-6px;font-size:11px;line-height:1}
+.drop.hidden .lbl{opacity:.35;text-decoration:line-through;font-size:11px!important;background:transparent!important;border-color:transparent!important;color:#aaa!important}
 .seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
 .seg button[aria-checked="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -227,12 +249,28 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
     <label class="ck"><input type="checkbox" id="fBuild"><span>Luôn hiện đồ vàng/xanh đúng loại build (tới hết cốt truyện)</span></label>
     <label>Ẩn vàng (Gold) dưới <input type="number" id="fGold" min="0" step="50" inputmode="numeric"> mỗi đống</label>
     <label>Ẩn waystone dưới tier <input type="number" id="fWs" min="0" max="16" step="1" inputmode="numeric"> <span class="meta">(0 = hiện tất cả)</span></label>
-    <label class="ck"><input type="checkbox" id="fTab"><span>Luôn hiện tablet</span></label>
     <label class="ck"><input type="checkbox" id="fSound"><span>Bật âm thanh cho đồ giá trị</span></label>
     <label>Độ lọc nền NeverSink <select id="fLvl"></select></label>
   </div>
 
-  <div class="card">
+  <h3 class="fh">4. Từng nhóm đồ <span class="meta">(bấm một nhóm để chỉnh: giữ theo NeverSink, làm nổi bật theo màu bạn chọn, hoặc ẩn)</span></h3>
+  <div id="fCats"></div>
+  <div class="card" style="margin-top:8px">
+    <b>Đồ bạn muốn luôn thấy</b>
+    <p class="meta" style="margin:4px 0 8px">Gõ tên đồ tiếng Anh (gợi ý tự hiện), bấm Thêm. Ví dụ: Orb of Chance, Gemcutter's Prism.</p>
+    <div class="fcustom"><input id="fCusIn" list="fNames" placeholder="Tên đồ, ví dụ: Orb of Chance" autocomplete="off"><button class="btn" id="fCusAdd">Thêm</button></div>
+    <datalist id="fNames"></datalist>
+    <div class="chips" id="fCusList"></div>
+    <div id="fCusStyle"></div>
+  </div>
+
+  <h3 class="fh">5. Xem trước như trong game</h3>
+  <p class="meta" style="margin:-2px 0 8px">Đồ mẫu rơi ở khu vực cấp <b id="fAreaTxt"></b>, hiển thị theo đúng file filter bạn sắp tải (phần của bạn + NeverSink). Cột màu phía trên là tia sáng, ký hiệu nhỏ ở góc là icon trên bản đồ, 🔊 là có âm báo, đồ bị ẩn bị gạch mờ.</p>
+  <div class="row2" style="margin-bottom:8px">Cấp khu vực <div class="seg sm" id="fArea" style="flex-wrap:wrap"></div>
+    <label class="ck" style="font-size:14px"><input type="checkbox" id="fShowHidden" checked><span>Hiện cả đồ bị ẩn</span></label></div>
+  <div class="ground" id="fGround"><span style="color:#a99f8a">Đang tải…</span></div>
+
+  <div class="card" style="margin-top:12px">
     <p id="fSum" class="meta"></p>
     <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="fDl">Tải file filter</button>
@@ -471,16 +509,90 @@ const WEAPONS = ["Bows","Crossbows","Quarterstaves","Spears","One Hand Maces","T
 const WEAP_VN = {"Bows":"Cung","Crossbows":"Nỏ","Quarterstaves":"Gậy","Spears":"Giáo","One Hand Maces":"Chuỳ 1 tay","Two Hand Maces":"Chuỳ 2 tay","Wands":"Đũa","Sceptres":"Quyền trượng","Staves":"Trượng","Foci":"Focus","Talismans":"Talisman","Quivers":"Ống tên","Shields":"Khiên","Bucklers":"Khiên nhỏ"};
 const ARMS = [["BaseArmour","Giáp (Str)"],["BaseEvasion","Né (Dex)"],["BaseEnergyShield","Năng lượng (Int)"]];
 const LVL_VN = ["0 Mềm nhất","1 Thường","2 Hơi chặt","3 Chặt","4 Rất chặt","5 Siêu chặt","6 Siêu chặt+"];
+const COLORS = {
+  red:{n:"Đỏ", t:[255,255,255], b:[255,40,40], bg:[190,0,0], fx:"Red"},
+  orange:{n:"Cam", t:[0,0,0], b:[0,0,0], bg:[249,150,25], fx:"Orange"},
+  yellow:{n:"Vàng", t:[0,0,0], b:[0,0,0], bg:[255,220,0], fx:"Yellow"},
+  green:{n:"Xanh lá", t:[0,0,0], b:[0,0,0], bg:[60,210,90], fx:"Green"},
+  cyan:{n:"Xanh ngọc", t:[0,240,190], b:[0,240,190], bg:[0,40,35], fx:"Cyan"},
+  blue:{n:"Xanh dương", t:[255,255,255], b:[255,255,255], bg:[30,90,220], fx:"Blue"},
+  purple:{n:"Tím", t:[255,255,255], b:[255,255,255], bg:[140,60,200], fx:"Purple"},
+  pink:{n:"Hồng", t:[0,0,0], b:[0,0,0], bg:[255,130,205], fx:"Pink"},
+  white:{n:"Trắng", t:[200,0,0], b:[200,0,0], bg:[245,245,245], fx:"White"},
+  brown:{n:"Nâu", t:[255,220,160], b:[255,220,160], bg:[90,50,20], fx:"Brown"},
+};
+const SIZES = {S:{n:"Nhỏ", f:32, px:12}, M:{n:"Vừa", f:38, px:14}, L:{n:"Lớn", f:45, px:17}};
+const CATS = [
+  {id:"ws", name:"Waystone", cond:['Class == "Waystones"'], sample:"Waystone (Tier 15)"},
+  {id:"tab", name:"Tablet", cond:['Class == "Tablet"'], sample:"Breach Tablet", def:{m:"show", c:"cyan", s:"M", snd:0, beam:true}},
+  {id:"spl", name:"Splinter (Breach, Simulacrum...)", cond:['BaseType "Splinter"'], sample:"Simulacrum Splinter"},
+  {id:"frag", name:"Fragment, chìa khoá boss", cond:['Class == "Map Fragments" "Pinnacle Keys" "Vault Keys"'], sample:"Cryptic Key"},
+  {id:"rune", name:"Rune, Soul Core", cond:['Class == "Augment"'], sample:"Greater Iron Rune"},
+  {id:"omen", name:"Omen", cond:['Class == "Omen"'], sample:"Omen of Light"},
+  {id:"ess", name:"Essence", cond:['BaseType "Essence of"'], sample:"Essence of Battle"},
+  {id:"cat", name:"Catalyst (Breach)", cond:['BaseType "Catalyst"'], sample:"Flesh Catalyst"},
+  {id:"liq", name:"Liquid Emotion (Delirium)", cond:['BaseType "Liquid "'], sample:"Diluted Liquid Ire"},
+  {id:"gem", name:"Uncut Gem", cond:['BaseType "Uncut "'], sample:"Uncut Skill Gem"},
+  {id:"jewel", name:"Jewel", cond:['Class == "Jewels"'], sample:"Sapphire"},
+  {id:"uniq", name:"Đồ Unique", cond:['Rarity Unique'], sample:"Unique Item"},
+  {id:"jwl", name:"Nhẫn, dây chuyền, thắt lưng Rare", cond:['Rarity Rare', 'Class == "Rings" "Amulets" "Belts"'], sample:"Gold Ring"},
+  {id:"charm", name:"Charm", cond:['Class == "Charms"'], sample:"Golden Charm"},
+  {id:"flask", name:"Bình máu, bình mana", cond:['Class == "Life Flasks" "Mana Flasks"'], sample:"Ultimate Life Flask"},
+  {id:"relic", name:"Relic (Trial of the Sekhema)", cond:['BaseType "Relic"'], sample:"Vase Relic"},
+];
+const CDEF = {m:"ns", c:"yellow", s:"M", snd:0, beam:false};
+const MODE_VN = {ns:"theo NeverSink", show:"nổi bật", hide:"ẩn"};
+let fCat = {}, fCus = {items: [], st: {m:"show", c:"pink", s:"L", snd:2, beam:true}}, fOpen = new Set();
+CATS.forEach(c => fCat[c.id] = {...CDEF, ...(c.def || {})});
 let fMeta = null, fStage = STAGES[0], fSel = {w: new Set(), a: new Set()};
-try { const sv = JSON.parse(localStorage.getItem("filterPrefs") || "{}"); if (sv.w) fSel.w = new Set(sv.w); if (sv.a) fSel.a = new Set(sv.a); if (sv.stage) fStage = STAGES.find(x => x.id === sv.stage) || fStage; } catch {}
+try { const sv = JSON.parse(localStorage.getItem("filterPrefs") || "{}"); if (sv.w) fSel.w = new Set(sv.w); if (sv.a) fSel.a = new Set(sv.a); if (sv.stage) fStage = STAGES.find(x => x.id === sv.stage) || fStage;
+  if (sv.cat) for (const k in sv.cat) if (fCat[k]) fCat[k] = {...fCat[k], ...sv.cat[k]};
+  if (sv.cus) fCus = {items: sv.cus.items || [], st: {...fCus.st, ...(sv.cus.st || {})}}; } catch {}
+const rgb = (a) => `rgb(${a.join(",")})`;
+function fLabel(st, text) {
+  if (st.m === "ns") return `<span class="plabel ns">NeverSink</span>`;
+  if (st.m === "hide") return `<span class="plabel hide">${esc(text)}</span>`;
+  const c = COLORS[st.c] || COLORS.yellow, z = SIZES[st.s] || SIZES.M;
+  return `<span class="plabel" style="background:${rgb(c.bg)};color:${rgb(c.t)};border-color:${rgb(c.b)};font-size:${z.px}px">${st.beam ? `<span style="color:${rgb(c.bg)};filter:drop-shadow(0 0 1px #000)">▲</span>` : ""}${esc(text)}${st.snd ? " 🔊" : ""}</span>`;
+}
+function fStyleCtl(key, st, allowNs) {
+  const modes = allowNs ? ["ns", "show", "hide"] : ["show"];
+  let h = modes.length > 1 ? `<div class="row2"><div class="seg sm">${modes.map(m => `<button data-key="${key}" data-k="m" data-v="${m}" aria-pressed="${st.m === m}">${m === "ns" ? "Theo NeverSink" : m === "show" ? "Nổi bật" : "Ẩn"}</button>`).join("")}</div></div>` : "";
+  if (st.m === "show") {
+    h += `<div class="row2">${Object.entries(COLORS).map(([k, c]) => `<button class="sw" title="${c.n}" aria-label="${c.n}" style="background:${rgb(c.bg)};border-color:${rgb(c.b)}" data-key="${key}" data-k="c" data-v="${k}" aria-pressed="${st.c === k}"></button>`).join("")}</div>
+      <div class="row2">Cỡ chữ <div class="seg sm">${Object.entries(SIZES).map(([k, z]) => `<button data-key="${key}" data-k="s" data-v="${k}" aria-pressed="${st.s === k}">${z.n}</button>`).join("")}</div></div>
+      <div class="row2">Âm báo <select data-key="${key}" data-k="snd">${Array.from({length: 17}, (_, i) => `<option value="${i}" ${+st.snd === i ? "selected" : ""}>${i ? "Âm " + i : "Không"}</option>`).join("")}</select>
+      <label class="ck"><input type="checkbox" data-key="${key}" data-k="beam" ${st.beam ? "checked" : ""}><span>Tia sáng + icon bản đồ</span></label></div>`;
+  } else if (st.m === "hide") h += `<p class="meta">Ẩn cả nhóm. Món đắt theo giá thị trường (mục 3) vẫn hiện vì được xét trước.</p>`;
+  else h += `<p class="meta">Giữ cách NeverSink hiển thị (đã phân hạng sẵn, thường là lựa chọn tốt).</p>`;
+  return h;
+}
+function fCatsRender() {
+  $("#fCats").innerHTML = CATS.map(c => { const st = fCat[c.id];
+    return `<details class="fcat" data-id="${c.id}" ${fOpen.has(c.id) ? "open" : ""}><summary>${fLabel(st, c.sample)}<span class="nm2">${c.name}</span><span class="md">${MODE_VN[st.m]} ▾</span></summary><div class="body">${fStyleCtl(c.id, st, true)}</div></details>`; }).join("");
+  $("#fCusList").innerHTML = fCus.items.map((n, i) => `<button class="chip" data-del="${i}" aria-pressed="true">${esc(n)} ✕</button>`).join("");
+  $("#fCusStyle").innerHTML = fCus.items.length ? `<div class="row2" style="margin:6px 0">Xem trước: ${fLabel(fCus.st, fCus.items[0])}</div>${fStyleCtl("cus", fCus.st, false)}` : "";
+}
+function fSetStyle(key, k, v) {
+  const st = key === "cus" ? fCus.st : fCat[key]; if (!st) return;
+  st[k] = k === "snd" ? +v : k === "beam" ? !!v : v;
+  fSave(); fCatsRender(); fRender();
+}
+function fStyleLines(st, z0) {
+  const c = COLORS[st.c] || COLORS.yellow, z = SIZES[st.s] || SIZES.M, l = [];
+  l.push(`\tSetFontSize ${z.f}`, `\tSetTextColor ${c.t.join(" ")} 255`, `\tSetBorderColor ${c.b.join(" ")} 255`, `\tSetBackgroundColor ${c.bg.join(" ")} 255`);
+  if (st.snd && $("#fSound").checked) l.push(`\tPlayAlertSound ${st.snd} 250`);
+  if (st.beam) l.push(`\tPlayEffect ${c.fx}`, `\tMinimapIcon ${z0} ${c.fx === "Brown" ? "Brown" : c.fx} Circle`);
+  return l;
+}
 
 function fApplyStage(st) {
-  fStage = st;
+  fStage = st; fArea = null;
   $("#fValA").value = st.valA; $("#fGold").value = st.gold; $("#fWs").value = st.ws; $("#fBuild").checked = st.build;
-  $("#fLvl").value = st.lvl; $("#fPrice").checked = true; $("#fTab").checked = true; $("#fSound").checked = true;
+  $("#fLvl").value = st.lvl; $("#fPrice").checked = true; $("#fSound").checked = true;
   fRender();
 }
-function fSave() { try { localStorage.setItem("filterPrefs", JSON.stringify({stage: fStage.id, w: [...fSel.w], a: [...fSel.a]})); } catch {} }
+function fSave() { try { localStorage.setItem("filterPrefs", JSON.stringify({stage: fStage.id, w: [...fSel.w], a: [...fSel.a], cat: fCat, cus: fCus})); } catch {} }
 function fRender() {
   $("#fStages").innerHTML = STAGES.map(st => `<button class="stage" aria-pressed="${st === fStage}" data-st="${st.id}"><b>${st.name}</b><span>${st.desc}</span></button>`).join("");
   $("#fWeap").innerHTML = WEAPONS.map(w => `<button class="chip" aria-pressed="${fSel.w.has(w)}" data-w="${w}">${WEAP_VN[w]}</button>`).join("");
@@ -489,8 +601,10 @@ function fRender() {
   $("#fSum").innerHTML = !fMeta ? "Đang tải dữ liệu filter… (nếu lâu, có thể filter NeverSink chưa được tải về lần đầu, thử lại sau vài phút)"
     : `Giai đoạn <b>${fStage.name}</b>, nền NeverSink mức ${LVL_VN[+$("#fLvl").value]}. ` +
       ($("#fPrice").checked ? `Theo giá hiện tại: <b>${t.s.length}</b> món từ 1 Divine, <b>${t.a.length}</b> món từ ${$("#fValA").value} Exalted được làm nổi bật. ` : "") +
+      (() => { const sh = CATS.filter(c => fCat[c.id].m === "show").length, hd = CATS.filter(c => fCat[c.id].m === "hide").length; return (sh || hd ? `Nhóm đồ: ${sh} nổi bật, ${hd} ẩn. ` : "") + (fCus.items.length ? `${fCus.items.length} món bạn chọn luôn hiện. ` : ""); })() +
       (fSel.w.size || fSel.a.size ? `Build: ${[...fSel.w].map(w => WEAP_VN[w]).concat([...fSel.a].map(a => ARMS.find(x => x[0] === a)[1])).join(", ")}.` : "Chưa chọn loại đồ build.");
   $("#fDl").disabled = !fMeta;
+  fPreviewSoon();
 }
 async function fMarket() { if (!cache.season) cache.season = await Promise.all([get("market-season"), get("advice-season"), get("history-season")]); return cache.season[0]; }
 let fMk = null;
@@ -511,11 +625,14 @@ function fBuild() {
     `#===============================================================================`, ``);
   if (t.s.length) b.push(`Show # PoE2Tracker: tu 1 Divine (gia hien tai)`, `\tBaseType == ${q(t.s)}`, `\tSetFontSize 45`, `\tSetTextColor 255 0 0 255`, `\tSetBorderColor 255 0 0 255`, `\tSetBackgroundColor 255 255 255 255`, ...(snd ? [`\tPlayAlertSound 6 300`] : []), `\tPlayEffect Red`, `\tMinimapIcon 0 Red Star`, ``);
   if (t.a.length) b.push(`Show # PoE2Tracker: tu ${$("#fValA").value} Exalted (gia hien tai)`, `\tBaseType == ${q(t.a)}`, `\tSetFontSize 42`, `\tSetTextColor 0 0 0 255`, `\tSetBorderColor 0 0 0 255`, `\tSetBackgroundColor 249 150 25 255`, ...(snd ? [`\tPlayAlertSound 1 250`] : []), `\tPlayEffect Orange`, `\tMinimapIcon 1 Orange Pentagon`, ``);
-  if ($("#fTab").checked) b.push(`Show # PoE2Tracker: tablet`, `\tClass == "Tablet"`, `\tSetFontSize 40`, `\tSetTextColor 0 240 190 255`, `\tSetBorderColor 0 240 190 255`, `\tSetBackgroundColor 0 40 35 255`, `\tPlayEffect Cyan`, `\tMinimapIcon 1 Cyan Diamond`, ``);
+  if (fCus.items.length) b.push(`Show # PoE2Tracker: do ban chon`, `\tBaseType == ${q(fCus.items)}`, ...fStyleLines(fCus.st, 0), ``);
   const gold = +$("#fGold").value || 0;
   if (gold > 0) b.push(`Hide # PoE2Tracker: vang nho`, `\tBaseType == "Gold"`, `\tStackSize < ${gold}`, `\tAreaLevel >= 65`, ``);
   const ws = +$("#fWs").value || 0;
   if (ws > 1) b.push(`Hide # PoE2Tracker: waystone tier thap`, `\tClass == "Waystones"`, `\tWaystoneTier < ${ws}`, `\tSetFontSize 18`, ``);
+  for (const c of CATS) { const st = fCat[c.id]; if (st.m === "ns") continue;
+    if (st.m === "hide") b.push(`Hide # PoE2Tracker: an ${c.id}`, ...c.cond.map(x => "\t" + x), ``);
+    else b.push(`Show # PoE2Tracker: noi bat ${c.id}`, ...c.cond.map(x => "\t" + x), ...fStyleLines(st, 1), ``); }
   if ($("#fBuild").checked) {
     if (fSel.w.size) {
       b.push(`Show # PoE2Tracker: vu khi build (rare)`, `\tRarity Rare`, `\tClass == ${q([...fSel.w])}`, `\tAreaLevel < 65`, `\tSetFontSize 40`, `\tSetBorderColor 80 200 255 255`, `\tMinimapIcon 2 Cyan Circle`, ``);
@@ -527,6 +644,105 @@ function fBuild() {
     }
   }
   return b.join("\n") + "\n";
+}
+const AREAS = [["Act 2", 15], ["Act 4", 35], ["Map T1", 65], ["Map T10", 74], ["Map T15", 79], ["T16+", 82]];
+const STAGE_AREA = {lv: 15, early: 65, end: 79, juice: 82};
+let fArea = null;
+const W = (b, cls, r, ex = {}) => ({BaseType: b, Class: cls, Rarity: r || "Normal", ...ex});
+const SAMPLES = [
+  W("Divine Orb", "Stackable Currency"), W("Exalted Orb", "Stackable Currency"), W("Chaos Orb", "Stackable Currency"),
+  W("Regal Orb", "Stackable Currency"), W("Orb of Augmentation", "Stackable Currency"), W("Orb of Transmutation", "Stackable Currency"),
+  W("Gold", "Stackable Currency", "Normal", {StackSize: 150, label: "150 Gold"}), W("Gold", "Stackable Currency", "Normal", {StackSize: 1200, label: "1200 Gold"}),
+  W("Waystone (Tier 15)", "Waystones", "Rare", {WaystoneTier: 15}), W("Waystone (Tier 5)", "Waystones", "Normal", {WaystoneTier: 5}),
+  W("Breach Tablet", "Tablet", "Magic"), W("Simulacrum Splinter", "Stackable Currency"), W("Cryptic Key", "Pinnacle Keys"),
+  W("Greater Iron Rune", "Augment"), W("Iron Rune", "Augment"), W("Omen of Light", "Omen"), W("Essence of Battle", "Stackable Currency"),
+  W("Flesh Catalyst", "Stackable Currency"), W("Diluted Liquid Ire", "Stackable Currency"),
+  W("Uncut Skill Gem", "Uncut Skill Gems", "Normal", {ItemLevel: 19, label: "Uncut Skill Gem (Level 19)"}),
+  W("Sapphire", "Jewels", "Magic"), W("Gold Ring", "Rings", "Unique"), W("Lunar Amulet", "Amulets", "Rare"),
+  W("Golden Charm", "Charms", "Magic"), W("Ultimate Life Flask", "Life Flasks", "Normal"), W("Vase Relic", "Relics", "Magic"),
+  W("Vaal Cuirass", "Body Armours", "Rare", {BaseArmour: 300}), W("Armoured Vest", "Body Armours", "Normal", {BaseArmour: 60}),
+];
+const WEAP_BASE = {"Bows":"Heavy Bow","Crossbows":"Desolate Crossbow","Quarterstaves":"Warding Quarterstaff","Spears":"Winged Spear","One Hand Maces":"Morning Star","Two Hand Maces":"Totemic Greatclub","Wands":"Twisted Wand","Sceptres":"Shrine Sceptre","Staves":"Permafrost Staff","Foci":"Sacred Focus","Talismans":"Ashbark Talisman","Quivers":"Primed Quiver","Shields":"Intricate Crest Shield","Bucklers":"Array Buckler"};
+const RAR = ["Normal", "Magic", "Rare", "Unique"];
+const OPS = new Set(["==", "=", "!=", "!", "<", "<=", ">", ">="]);
+function fParse(text) {
+  const blocks = []; let cur = null;
+  for (const raw of text.split("\n")) {
+    const line = raw.replace(/#.*$/, "").trim(); if (!line) continue;
+    const tk = line.match(/"[^"]*"|\S+/g); const kw = tk[0];
+    if (kw === "Show" || kw === "Hide" || kw === "Minimal") { cur = {show: kw !== "Hide", c: [], a: {}, cont: false}; blocks.push(cur); continue; }
+    if (!cur) continue;
+    let op = "", rest = tk.slice(1);
+    if (rest.length && OPS.has(rest[0])) { op = rest[0]; rest = rest.slice(1); }
+    const vals = rest.map(v => v.replace(/^"|"$/g, ""));
+    if (kw === "Continue") cur.cont = true;
+    else if (/^(Set|Play|Minimap|Disable|Custom)/.test(kw)) cur.a[kw] = vals;
+    else cur.c.push([kw, op, vals]);
+  }
+  return blocks;
+}
+function fCmp(a, op, b) { switch (op) { case "<": return a < b; case "<=": return a <= b; case ">": return a > b; case ">=": return a >= b; case "!=": case "!": return a != b; default: return a == b; } }
+const BOOLS = new Set(["Corrupted", "Mirrored", "Identified", "AnyEnchantment", "TwiceCorrupted", "IsVaalUnique", "HasVaalUniqueMod", "Fractured", "Synthesised", "Imbued"]);
+function fCond(it, [kw, op, vals]) {
+  if (kw === "BaseType" || kw === "Class") {
+    const v = String(it[kw] || "").toLowerCase();
+    const hit = vals.some(x => op === "==" ? v === x.toLowerCase() : v.includes(x.toLowerCase()));
+    return op === "!=" || op === "!" ? !hit : hit;
+  }
+  if (kw === "Rarity") {
+    if (!op || op === "=" || op === "==") return vals.includes(it.Rarity);
+    const r = RAR.indexOf(it.Rarity); return vals.some(x => fCmp(r, op, RAR.indexOf(x)));
+  }
+  if (BOOLS.has(kw)) return String(!!it[kw]) === String(vals[0]).toLowerCase();
+  const D = {ItemLevel: it.AreaLevel, AreaLevel: it.AreaLevel, Quality: 0, Sockets: 0, StackSize: 1, GemLevel: 1, Width: 1, Height: 1, BaseArmour: 0, BaseEvasion: 0, BaseEnergyShield: 0, WaystoneTier: 0, UnidentifiedItemTier: 0, DropLevel: 1};
+  if (kw in D) { const v = it[kw] ?? D[kw]; return vals.length > 1 ? vals.some(x => fCmp(v, op || "=", +x)) : fCmp(v, op || "=", +vals[0]); }
+  return false;
+}
+function fEval(blocks, it) {
+  const st = {}; let shown = true;
+  for (const b of blocks) {
+    if (!b.c.every(c => fCond(it, c))) continue;
+    Object.assign(st, b.a); shown = b.show;
+    if (!b.cont) return {show: b.show, st};
+  }
+  return {show: shown, st};
+}
+const DEF_TXT = {Normal: [200, 200, 200], Magic: [136, 136, 255], Rare: [255, 255, 119], Unique: [175, 96, 37]};
+const FXC = {Red: "#ff3030", Green: "#3cd25a", Blue: "#3a7bff", Brown: "#a0642a", White: "#f4f4f4", Yellow: "#ffdc00", Cyan: "#00f0c0", Grey: "#999999", Orange: "#f99619", Pink: "#ff82cd", Purple: "#a050e0"};
+const MMS = {Circle: "●", Diamond: "◆", Hexagon: "⬢", Square: "■", Star: "★", Triangle: "▲", Cross: "✚", Moon: "☾", Raindrop: "●", Kite: "◆", Pentagon: "⬟", UpsideDownHouse: "⌂"};
+const cssC = (v, def) => v ? `rgba(${+v[0]},${+v[1]},${+v[2]},${v[3] != null ? (+v[3] / 255).toFixed(2) : 1})` : def;
+const nsCache = {};
+async function fNs(lvl) {
+  if (!nsCache[lvl]) {
+    const r = await fetch(`filters/ns-${lvl}.filter?v=${encodeURIComponent(fMeta.version)}`); if (!r.ok) throw new Error(r.status);
+    const t = await r.text(); nsCache[lvl] = {text: t, blocks: fParse(t)};
+  }
+  return nsCache[lvl];
+}
+let fPrevT = null;
+function fPreviewSoon() { clearTimeout(fPrevT); fPrevT = setTimeout(fPreview, 150); }
+async function fPreview() {
+  if (!fMeta) return;
+  const area = fArea ?? STAGE_AREA[fStage.id] ?? 65;
+  $("#fArea").innerHTML = AREAS.map(([n, a]) => `<button data-area="${a}" aria-pressed="${a === area}">${n}</button>`).join("");
+  $("#fAreaTxt").textContent = area;
+  let ns;
+  try { ns = await fNs(+$("#fLvl").value); } catch { $("#fGround").innerHTML = `<span style="color:#a99f8a">Chưa tải được filter NeverSink.</span>`; return; }
+  const blocks = fParse(fBuild()).concat(ns.blocks);
+  const items = SAMPLES.slice();
+  for (const w of fSel.w) items.push(W(WEAP_BASE[w], w, "Rare"), W(WEAP_BASE[w], w, "Magic"));
+  for (const n of fCus.items) if (!items.some(i => i.BaseType === n)) items.push(W(n, "Stackable Currency"));
+  const showH = $("#fShowHidden").checked;
+  $("#fGround").innerHTML = items.map(it0 => {
+    const it = {...it0, AreaLevel: area};
+    const {show, st} = fEval(blocks, it); if (!show && !showH) return "";
+    const fs = +(st.SetFontSize?.[0] || 32), px = Math.max(10, Math.min(20, Math.round(fs * 0.42)));
+    const fx = st.PlayEffect && st.PlayEffect[0] !== "None" ? FXC[st.PlayEffect[0]] : null;
+    const mm = st.MinimapIcon && +st.MinimapIcon[0] >= 0 && st.MinimapIcon[1] ? `<span class="mm" style="color:${FXC[st.MinimapIcon[1]] || "#fff"}">${MMS[st.MinimapIcon[2]] || "●"}</span>` : "";
+    const name = it.label || (it.Rarity === "Normal" ? it.BaseType : `${it.Rarity} ${it.BaseType}`);
+    const snd = show && st.PlayAlertSound && st.PlayAlertSound[0] !== "None" ? " 🔊" : "";
+    return `<div class="drop ${show ? "" : "hidden"}">${fx && show ? `<div class="beam" style="background:linear-gradient(${fx}00,${fx})"></div>` : ""}<span class="lbl" style="font-size:${px}px;color:${cssC(st.SetTextColor, rgb(DEF_TXT[it.Rarity] || [200, 200, 200]))};background:${cssC(st.SetBackgroundColor, "rgba(0,0,0,.7)")};border-color:${cssC(st.SetBorderColor, "transparent")}">${esc(name)}${snd}</span>${show ? mm : ""}</div>`;
+  }).join("") || `<span style="color:#a99f8a">Tất cả đồ mẫu đều bị ẩn.</span>`;
 }
 async function fDownload() {
   const lvl = +$("#fLvl").value, btn = $("#fDl"); btn.disabled = true; btn.textContent = "Đang tạo…";
@@ -546,11 +762,24 @@ $("#fWeap").addEventListener("click", e => { const b = e.target.closest("[data-w
 $("#fArm").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { fSel.a.has(b.dataset.a) ? fSel.a.delete(b.dataset.a) : fSel.a.add(b.dataset.a); fSave(); fRender(); } });
 document.querySelector("#filter .fopts").addEventListener("input", fRender);
 $("#fDl").addEventListener("click", fDownload);
+const fCtl = (e) => { const el = e.target.closest("[data-key]"); if (!el) return; if (el.tagName === "BUTTON") e.preventDefault();
+  fSetStyle(el.dataset.key, el.dataset.k, el.type === "checkbox" ? el.checked : (el.dataset.v ?? el.value)); };
+for (const id of ["#fCats", "#fCusStyle"]) { $(id).addEventListener("click", e => { if (e.target.closest("button[data-key]")) fCtl(e); }); $(id).addEventListener("change", fCtl); }
+$("#fCats").addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.id) d.open ? fOpen.add(d.dataset.id) : fOpen.delete(d.dataset.id); }, true);
+function fCusAdd() { const v = $("#fCusIn").value.trim(); if (!v) return;
+  const nm = (fMeta && fMeta.basetypes.find(n => n.toLowerCase() === v.toLowerCase())) || v;
+  if (!fCus.items.includes(nm)) fCus.items.push(nm); $("#fCusIn").value = ""; fSave(); fCatsRender(); fRender(); }
+$("#fCusAdd").addEventListener("click", fCusAdd);
+$("#fCusIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fCusAdd(); } });
+$("#fCusList").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) { fCus.items.splice(+b.dataset.del, 1); fSave(); fCatsRender(); fRender(); } });
+fCatsRender();
+$("#fArea").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (b) { fArea = +b.dataset.area; fPreview(); } });
+$("#fShowHidden").addEventListener("change", fPreview);
 (async () => {
   fApplyStage(fStage);
   const [meta, mk] = await Promise.all([fetch(`filters/meta.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null), fMarket()]);
   fMeta = meta; fMk = mk;
-  if (meta) $("#fVer").textContent = `Bản NeverSink ${meta.version}.`;
+  if (meta) { $("#fVer").textContent = `Bản NeverSink ${meta.version}.`; $("#fNames").innerHTML = meta.basetypes.map(n => `<option value="${esc(n)}">`).join(""); }
   fRender();
 })();
 main();
