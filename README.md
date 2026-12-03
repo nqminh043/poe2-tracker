@@ -15,6 +15,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. Bấm một món để xem biểu đồ 7 ngày; nút ⚡ lọc các món đang biến động mạnh. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
 | Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
+| Filter | Tạo loot filter theo giai đoạn chơi (Leveling, Đầu map, Endgame, Farm giàu), nền là filter NeverSink, đồ đắt theo giá hiện tại được làm nổi bật. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
@@ -48,6 +49,14 @@ Giữ nguyên dấu ngoặc kép, dấu phẩy. Nếu sửa sai, trang báo lỗ
 ### Thêm nguồn tin
 
 Sửa file [`config/feeds.txt`](config/feeds.txt). Mỗi dòng: `Tên hiển thị | link RSS`.
+
+## Tạo loot filter
+
+Tab **Filter**: chọn giai đoạn, chọn loại vũ khí và giáp build bạn dùng, chỉnh vài ô nếu muốn, rồi bấm **Tải file filter** (nên làm trên máy tính).
+
+Cài vào game: chép file `.filter` vừa tải vào thư mục `Documents\My Games\Path of Exile 2` (dán `%userprofile%\Documents\My Games\Path of Exile 2` vào thanh địa chỉ của File Explorer), mở game → **Esc → Options → Game → Item Filter** → chọn tên file. Khi giá đổi hoặc bạn lên giai đoạn mới, tải lại file và chép đè.
+
+Nền filter là [NeverSink's filter 2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (giấy phép MIT), trang tự lấy bản mới mỗi lần cập nhật.
 
 ## Thông báo Discord
 

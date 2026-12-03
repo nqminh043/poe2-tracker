@@ -89,6 +89,20 @@ textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace;background
 .status li.err{color:var(--down)}
 svg.spark{width:70px;height:22px}
 .empty{color:var(--muted);padding:20px 0}
+.fh{font-size:15px;margin:18px 0 6px}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.stage{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.stage b{display:block;font-size:15px}
+.stage span{font-size:12.5px;color:var(--muted)}
+.stage[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fopts{display:flex;flex-direction:column;gap:10px}
+.fopts label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fopts .sub2{padding-left:26px;font-size:14px;color:var(--muted)}
+.fopts input[type=number]{width:84px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+.fopts select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+.fopts input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--accent)}
+.fopts label.ck{flex-wrap:nowrap;align-items:flex-start}
+.fopts label.ck span{flex:1;min-width:0}
 tr.row{cursor:pointer}
 tr.row:hover td{background:var(--surface2)}
 tr.hot-up td:first-child{box-shadow:inset 3px 0 0 var(--up)}
@@ -116,8 +130,8 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   header{padding:14px 0 4px}
   h1{font-size:19px}
-  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
-  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:11px;min-height:48px}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:10px;font-size:10.5px;min-height:48px;white-space:nowrap}
   nav button .ico{display:block;font-size:19px;line-height:1}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -16px 8px;padding:0 16px}
   .chip{flex:none;padding:8px 14px;font-size:14px}
@@ -152,6 +166,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <button role="tab" data-tab="market"><span class="ico" aria-hidden="true">💰</span>Thị trường</button>
   <button role="tab" data-tab="videos"><span class="ico" aria-hidden="true">▶️</span>Video</button>
   <button role="tab" data-tab="news"><span class="ico" aria-hidden="true">📰</span>Tin tức</button>
+  <button role="tab" data-tab="filter"><span class="ico" aria-hidden="true">🧹</span>Filter</button>
   <button role="tab" data-tab="tools"><span class="ico" aria-hidden="true">🧰</span>Công cụ</button>
 </nav>
 
@@ -191,6 +206,46 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 
 <section id="news">
   <div class="news" id="newsList"></div>
+</section>
+
+<section id="filter">
+  <h2 style="margin-top:4px">Tạo loot filter theo giai đoạn</h2>
+  <p class="meta">Dựa trên filter <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2" target="_blank" rel="noopener">NeverSink</a> (phổ biến nhất PoE 2), thêm phần tuỳ chỉnh của bạn và giá thị trường mới nhất. <span id="fVer"></span></p>
+
+  <h3 class="fh">1. Bạn đang ở giai đoạn nào?</h3>
+  <div class="stages" id="fStages"></div>
+
+  <h3 class="fh">2. Build của bạn dùng gì? <span class="meta">(hiện rõ đồ đúng loại khi leveling)</span></h3>
+  <div class="chips" id="fWeap"></div>
+  <div class="chips" id="fArm"></div>
+
+  <h3 class="fh">3. Tuỳ chỉnh <span class="meta">(đã điền sẵn theo giai đoạn, sửa nếu muốn)</span></h3>
+  <div class="card fopts">
+    <label class="ck"><input type="checkbox" id="fPrice"><span>Làm nổi bật currency theo <b>giá thị trường hiện tại</b></span></label>
+    <label class="sub2">Đồ từ <input type="number" id="fValA" min="0" step="1" inputmode="decimal"> Exalted trở lên: nổi bật + tiếng báo</label>
+    <label class="sub2">Đồ từ 1 Divine trở lên: nổi bật nhất + tia sáng đỏ (luôn bật)</label>
+    <label class="ck"><input type="checkbox" id="fBuild"><span>Luôn hiện đồ vàng/xanh đúng loại build (tới hết cốt truyện)</span></label>
+    <label>Ẩn vàng (Gold) dưới <input type="number" id="fGold" min="0" step="50" inputmode="numeric"> mỗi đống</label>
+    <label>Ẩn waystone dưới tier <input type="number" id="fWs" min="0" max="16" step="1" inputmode="numeric"> <span class="meta">(0 = hiện tất cả)</span></label>
+    <label class="ck"><input type="checkbox" id="fTab"><span>Luôn hiện tablet</span></label>
+    <label class="ck"><input type="checkbox" id="fSound"><span>Bật âm thanh cho đồ giá trị</span></label>
+    <label>Độ lọc nền NeverSink <select id="fLvl"></select></label>
+  </div>
+
+  <div class="card">
+    <p id="fSum" class="meta"></p>
+    <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="fDl">Tải file filter</button>
+    </p>
+    <details style="margin-top:10px"><summary>Cách cài vào game</summary>
+      <ol class="alist">
+        <li>Tải file trên <b>máy tính</b> (file có đuôi <code>.filter</code>).</li>
+        <li>Chép file vào thư mục <code>%userprofile%\Documents\My Games\Path of Exile 2</code> (dán đường dẫn này vào thanh địa chỉ của File Explorer).</li>
+        <li>Trong game: <b>Esc → Options → Game → Filters</b>, chọn file vừa chép. Nếu đang chơi, bấm nút tải lại filter.</li>
+        <li>Đổi giai đoạn hoặc đầu league mới: tạo và tải lại file, vì giá thay đổi.</li>
+      </ol>
+    </details>
+  </div>
 </section>
 
 <section id="tools">
@@ -402,6 +457,100 @@ $("#copyBtn").addEventListener("click", async () => {
   $("#copyBtn").textContent = "Đã sao chép ✓"; setTimeout(() => $("#copyBtn").textContent = "Sao chép câu hỏi", 2000);
 });
 try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav [data-tab="${t}"]`)?.click(); } catch {}
+
+// ---------------------------------------------------------------- tạo loot filter
+const STAGES = [
+  {id:"lv", name:"Leveling", desc:"Cốt truyện, Act 1 đến hết. Hiện nhiều đồ, rõ đồ đúng build.", lvl:1, valA:3, gold:0, ws:0, build:true},
+  {id:"early", name:"Đầu map", desc:"Waystone tier 1–10. Bắt đầu ẩn đồ rác.", lvl:2, valA:10, gold:100, ws:0, build:false},
+  {id:"end", name:"Endgame", desc:"Waystone tier 11–15. Chỉ hiện đồ đáng nhặt.", lvl:3, valA:40, gold:300, ws:10, build:false},
+  {id:"juice", name:"Farm giàu", desc:"Map 15+, juice, boss. Lọc rất chặt.", lvl:4, valA:150, gold:1000, ws:14, build:false},
+];
+const WEAPONS = ["Bows","Crossbows","Quarterstaves","Spears","One Hand Maces","Two Hand Maces","Wands","Sceptres","Staves","Foci","Talismans","Quivers","Shields","Bucklers"];
+const WEAP_VN = {"Bows":"Cung","Crossbows":"Nỏ","Quarterstaves":"Gậy","Spears":"Giáo","One Hand Maces":"Chuỳ 1 tay","Two Hand Maces":"Chuỳ 2 tay","Wands":"Đũa","Sceptres":"Quyền trượng","Staves":"Trượng","Foci":"Focus","Talismans":"Talisman","Quivers":"Ống tên","Shields":"Khiên","Bucklers":"Khiên nhỏ"};
+const ARMS = [["BaseArmour","Giáp (Str)"],["BaseEvasion","Né (Dex)"],["BaseEnergyShield","Năng lượng (Int)"]];
+const LVL_VN = ["0 Mềm nhất","1 Thường","2 Hơi chặt","3 Chặt","4 Rất chặt","5 Siêu chặt","6 Siêu chặt+"];
+let fMeta = null, fStage = STAGES[0], fSel = {w: new Set(), a: new Set()};
+try { const sv = JSON.parse(localStorage.getItem("filterPrefs") || "{}"); if (sv.w) fSel.w = new Set(sv.w); if (sv.a) fSel.a = new Set(sv.a); if (sv.stage) fStage = STAGES.find(x => x.id === sv.stage) || fStage; } catch {}
+
+function fApplyStage(st) {
+  fStage = st;
+  $("#fValA").value = st.valA; $("#fGold").value = st.gold; $("#fWs").value = st.ws; $("#fBuild").checked = st.build;
+  $("#fLvl").value = st.lvl; $("#fPrice").checked = true; $("#fTab").checked = true; $("#fSound").checked = true;
+  fRender();
+}
+function fSave() { try { localStorage.setItem("filterPrefs", JSON.stringify({stage: fStage.id, w: [...fSel.w], a: [...fSel.a]})); } catch {} }
+function fRender() {
+  $("#fStages").innerHTML = STAGES.map(st => `<button class="stage" aria-pressed="${st === fStage}" data-st="${st.id}"><b>${st.name}</b><span>${st.desc}</span></button>`).join("");
+  $("#fWeap").innerHTML = WEAPONS.map(w => `<button class="chip" aria-pressed="${fSel.w.has(w)}" data-w="${w}">${WEAP_VN[w]}</button>`).join("");
+  $("#fArm").innerHTML = ARMS.map(([k, v]) => `<button class="chip" aria-pressed="${fSel.a.has(k)}" data-a="${k}">${v}</button>`).join("");
+  const t = fTiers();
+  $("#fSum").innerHTML = !fMeta ? "Đang tải dữ liệu filter… (nếu lâu, có thể filter NeverSink chưa được tải về lần đầu, thử lại sau vài phút)"
+    : `Giai đoạn <b>${fStage.name}</b>, nền NeverSink mức ${LVL_VN[+$("#fLvl").value]}. ` +
+      ($("#fPrice").checked ? `Theo giá hiện tại: <b>${t.s.length}</b> món từ 1 Divine, <b>${t.a.length}</b> món từ ${$("#fValA").value} Exalted được làm nổi bật. ` : "") +
+      (fSel.w.size || fSel.a.size ? `Build: ${[...fSel.w].map(w => WEAP_VN[w]).concat([...fSel.a].map(a => ARMS.find(x => x[0] === a)[1])).join(", ")}.` : "Chưa chọn loại đồ build.");
+  $("#fDl").disabled = !fMeta;
+}
+async function fMarket() { if (!cache.season) cache.season = await Promise.all([get("market-season"), get("advice-season"), get("history-season")]); return cache.season[0]; }
+let fMk = null;
+function fTiers() {
+  if (!fMk || !fMeta || !$("#fPrice").checked) return {s: [], a: []};
+  const ok = new Set(fMeta.basetypes), ex = fMk.exalted_per_divine || 400, va = +$("#fValA").value || 0;
+  const items = fMk.groups.filter(g => !g.listing).flatMap(g => g.items).filter(i => ok.has(i.name) && i.name !== "Gold");
+  return {s: items.filter(i => i.divine >= 1).map(i => i.name), a: items.filter(i => i.divine < 1 && i.divine * ex >= va && va > 0).map(i => i.name)};
+}
+const q = (arr) => arr.map(x => `"${x.replace(/"/g, "")}"`).join(" ");
+function fBuild() {
+  const snd = $("#fSound").checked, t = fTiers(), b = [];
+  const now = new Date().toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"});
+  b.push(`#===============================================================================`,
+    `# PoE 2 Tracker - filter tuỳ chỉnh (${fStage.name}) - tạo lúc ${now}`,
+    `# https://nqminh043.github.io/poe2-tracker/  ·  giá league: ${fMk ? fMk.league : "?"}`,
+    `# Phần tuỳ chỉnh ở trên cùng, bên dưới là NeverSink's filter 2 (${fMeta.levels[+$("#fLvl").value]}, bản ${fMeta.version}, giấy phép MIT).`,
+    `#===============================================================================`, ``);
+  if (t.s.length) b.push(`Show # PoE2Tracker: tu 1 Divine (gia hien tai)`, `\tBaseType == ${q(t.s)}`, `\tSetFontSize 45`, `\tSetTextColor 255 0 0 255`, `\tSetBorderColor 255 0 0 255`, `\tSetBackgroundColor 255 255 255 255`, ...(snd ? [`\tPlayAlertSound 6 300`] : []), `\tPlayEffect Red`, `\tMinimapIcon 0 Red Star`, ``);
+  if (t.a.length) b.push(`Show # PoE2Tracker: tu ${$("#fValA").value} Exalted (gia hien tai)`, `\tBaseType == ${q(t.a)}`, `\tSetFontSize 42`, `\tSetTextColor 0 0 0 255`, `\tSetBorderColor 0 0 0 255`, `\tSetBackgroundColor 249 150 25 255`, ...(snd ? [`\tPlayAlertSound 1 250`] : []), `\tPlayEffect Orange`, `\tMinimapIcon 1 Orange Pentagon`, ``);
+  if ($("#fTab").checked) b.push(`Show # PoE2Tracker: tablet`, `\tClass == "Tablet"`, `\tSetFontSize 40`, `\tSetTextColor 0 240 190 255`, `\tSetBorderColor 0 240 190 255`, `\tSetBackgroundColor 0 40 35 255`, `\tPlayEffect Cyan`, `\tMinimapIcon 1 Cyan Diamond`, ``);
+  const gold = +$("#fGold").value || 0;
+  if (gold > 0) b.push(`Hide # PoE2Tracker: vang nho`, `\tBaseType == "Gold"`, `\tStackSize < ${gold}`, `\tAreaLevel >= 65`, ``);
+  const ws = +$("#fWs").value || 0;
+  if (ws > 1) b.push(`Hide # PoE2Tracker: waystone tier thap`, `\tClass == "Waystones"`, `\tWaystoneTier < ${ws}`, `\tSetFontSize 18`, ``);
+  if ($("#fBuild").checked) {
+    if (fSel.w.size) {
+      b.push(`Show # PoE2Tracker: vu khi build (rare)`, `\tRarity Rare`, `\tClass == ${q([...fSel.w])}`, `\tAreaLevel < 65`, `\tSetFontSize 40`, `\tSetBorderColor 80 200 255 255`, `\tMinimapIcon 2 Cyan Circle`, ``);
+      b.push(`Show # PoE2Tracker: vu khi build (thuong/xanh)`, `\tRarity Normal Magic`, `\tClass == ${q([...fSel.w])}`, `\tAreaLevel < 65`, `\tSetFontSize 34`, `\tSetBorderColor 80 200 255 160`, ``);
+    }
+    for (const a of fSel.a) {
+      b.push(`Show # PoE2Tracker: giap build ${a} (rare)`, `\tRarity Rare`, `\tClass == "Body Armours" "Helmets" "Gloves" "Boots"`, `\t${a} > 0`, `\tAreaLevel < 65`, `\tSetFontSize 38`, `\tSetBorderColor 80 200 255 255`, ``);
+      b.push(`Show # PoE2Tracker: giap build ${a} (xanh)`, `\tRarity Magic`, `\tClass == "Body Armours" "Helmets" "Gloves" "Boots"`, `\t${a} > 0`, `\tAreaLevel < 30`, `\tSetFontSize 34`, `\tSetBorderColor 80 200 255 140`, ``);
+    }
+  }
+  return b.join("\n") + "\n";
+}
+async function fDownload() {
+  const lvl = +$("#fLvl").value, btn = $("#fDl"); btn.disabled = true; btn.textContent = "Đang tạo…";
+  try {
+    const r = await fetch(`filters/ns-${lvl}.filter?v=${encodeURIComponent(fMeta.version)}`); if (!r.ok) throw new Error(r.status);
+    const text = fBuild() + "\n" + (await r.text());
+    const blob = new Blob([text], {type: "text/plain"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `PoE2Tracker-${fStage.id}.filter`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    btn.textContent = "Đã tải ✓";
+  } catch (e) { btn.textContent = "Lỗi, thử lại"; }
+  setTimeout(() => { btn.textContent = "Tải file filter"; btn.disabled = false; }, 2500);
+}
+$("#fLvl").innerHTML = LVL_VN.map((n, i) => `<option value="${i}">${n}</option>`).join("");
+$("#fStages").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { fApplyStage(STAGES.find(x => x.id === b.dataset.st)); fSave(); } });
+$("#fWeap").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) { fSel.w.has(b.dataset.w) ? fSel.w.delete(b.dataset.w) : fSel.w.add(b.dataset.w); fSave(); fRender(); } });
+$("#fArm").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { fSel.a.has(b.dataset.a) ? fSel.a.delete(b.dataset.a) : fSel.a.add(b.dataset.a); fSave(); fRender(); } });
+document.querySelector("#filter .fopts").addEventListener("input", fRender);
+$("#fDl").addEventListener("click", fDownload);
+(async () => {
+  fApplyStage(fStage);
+  const [meta, mk] = await Promise.all([fetch(`filters/meta.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null), fMarket()]);
+  fMeta = meta; fMk = mk;
+  if (meta) $("#fVer").textContent = `Bản NeverSink ${meta.version}.`;
+  fRender();
+})();
 main();
 </script>
 </body>

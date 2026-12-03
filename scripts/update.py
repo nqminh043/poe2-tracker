@@ -313,6 +313,37 @@ def fetch_market_scout(src: Source, league: str, status: dict, tag: str = "") ->
             "chaos_per_divine": chaos_per_div, "groups": groups, "source": "poe2scout.com"}
 
 
+def scout_meta(src: Source, league: str, status: dict) -> dict:
+    """Tên và icon của từng món từ poe2scout (poe.ninja không gửi icon cho đa số món). Có lưu đệm."""
+    path = OUT / "item_meta.json"
+    cache = load_json(path, {})
+    try:
+        q = urllib.parse.quote(league)
+        cats = src.json(f"{SCOUT}/Leagues/{q}/Items/Categories").get("CurrencyCategories") or []
+        n = 0
+        for c in cats:
+            d = src.json(f"{SCOUT}/Leagues/{q}/Currencies/ByCategory?category={urllib.parse.quote(c.get('ApiId') or '')}&perPage=200&dataPoints=1&frequencyHours=24")
+            for it in d.get("Items") or []:
+                if it.get("ApiId"):
+                    cache[it["ApiId"]] = {"name": it.get("Text"), "icon": (it.get("IconUrl") or "").replace("com//", "com/")}
+                    n += 1
+        save_json(path, cache)
+        status["poe2scout (tên + icon)"] = f"ok ({n} món)"
+    except Exception as e:  # noqa: BLE001
+        status["poe2scout (tên + icon)"] = f"lỗi: {e} (dùng bản lưu)"
+    return cache
+
+
+def enrich(market: dict, meta: dict) -> None:
+    for g in market.get("groups", []):
+        for it in g["items"]:
+            m = meta.get(it.get("id")) or {}
+            if m.get("icon") and not it.get("icon"):
+                it["icon"] = m["icon"]
+            if m.get("name"):
+                it["name"] = m["name"]
+
+
 def update_history(market: dict, slug: str) -> list:
     path = OUT / f"history-{slug}.json"
     hist = load_json(path, [])
@@ -698,6 +729,7 @@ def main() -> int:
             except Exception as e2:  # noqa: BLE001
                 status["poe2scout"] = f"lỗi: {e2}"
     results = {}
+    meta = scout_meta(src, leagues[0]["id"], status) if leagues and not args.fixture else {}
     for lg in leagues:
         slug = lg["slug"]
         try:
@@ -706,6 +738,7 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001 - poe.ninja hỏng hẳn: dùng poe2scout
                 status[f"poe.ninja [{lg['label']}]"] = f"lỗi: {e} → dùng poe2scout"
                 market = fetch_market_scout(src, lg["id"], status, f" [{lg['label']}]")
+            enrich(market, meta)
             market.update({"slug": slug, "note": lg["note"], "updated": now_vn().isoformat(timespec="minutes"),
                            "thresholds": {"min_volume": float(settings.get("min_volume_divine", 10)),
                                           "h24": float(settings.get("alert_change_24h", 20)),
