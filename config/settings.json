@@ -7,7 +7,14 @@
     "Conquerors of Wraeclast": "2026-12-11"
   },
   "video_days": 14,
-  "min_volume_divine": 2,
-  "alert_change_24h": 15,
-  "alert_change_7d": 25
+  "min_volume_divine": 10,
+  "alert_change_24h": 20,
+  "alert_change_7d": 40,
+  "notify": {
+    "_ghi_chu": "Thông báo Discord. Đổi true thành false để tắt từng loại. price_change_24h: tăng/giảm bao nhiêu % trong 24 giờ thì báo.",
+    "price": true,
+    "news": true,
+    "videos": true,
+    "price_change_24h": 30
+  }
 }

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 import time
@@ -244,7 +245,72 @@ def fetch_market(src: Source, league: str, status: dict, tag: str = "") -> dict:
         raise RuntimeError("không lấy được nhóm giá nào từ poe.ninja")
     ex = rates.get("exalted") if primary == "divine" else None
     ch = rates.get("chaos") if primary == "divine" else None
-    return {"league": league, "primary": primary, "exalted_per_divine": ex, "chaos_per_divine": ch, "groups": groups}
+    return {"league": league, "primary": primary, "exalted_per_divine": ex, "chaos_per_divine": ch, "groups": groups, "source": "poe.ninja"}
+
+
+# ---------------------------------------------------------------- nguồn dự phòng: poe2scout.com
+
+SCOUT = "https://api.poe2scout.com/poe2"
+SCOUT_HINTS = [  # (từ khoá trong mã nhóm, tên cơ chế, gợi ý atlas/tablet)
+    ("ritual", "Ritual", "Tablet Ritual + nhánh Ritual trên cây atlas"),
+    ("omen", "Ritual", "Tablet Ritual + nhánh Ritual trên cây atlas"),
+    ("essence", "Essence", "Nhánh Essence trên cây atlas; waystone nhiều mod"),
+    ("breach", "Breach", "Tablet Breach + nhánh Breach trên cây atlas"),
+    ("catalyst", "Breach", "Tablet Breach + nhánh Breach trên cây atlas"),
+    ("delirium", "Delirium", "Tablet Delirium + nhánh Delirium trên cây atlas"),
+    ("emotion", "Delirium", "Tablet Delirium + nhánh Delirium trên cây atlas"),
+    ("expedition", "Expedition", "Tablet Expedition + nhánh Expedition trên cây atlas"),
+    ("abyss", "Abyss", "Nhánh Abyss trên cây atlas"),
+]
+
+
+def scout_leagues(src: Source) -> list[dict]:
+    return src.json(f"{SCOUT}/Leagues")
+
+
+def fetch_market_scout(src: Source, league: str, status: dict, tag: str = "") -> dict:
+    """Giá từ poe2scout.com (tính bằng Exalted), đổi sang cùng dạng với poe.ninja."""
+    info = next((l for l in scout_leagues(src) if l.get("Value") == league), None)
+    if not info or not info.get("DivinePrice"):
+        raise RuntimeError(f"poe2scout không có league {league}")
+    ex_per_div = float(info["DivinePrice"])
+    chaos_per_div = float(info.get("ChaosDivinePrice") or 0) or None
+    q = urllib.parse.quote(league)
+    cats = src.json(f"{SCOUT}/Leagues/{q}/Items/Categories").get("CurrencyCategories") or []
+    groups = []
+    for c in cats:
+        api = c.get("ApiId") or ""
+        try:
+            d = src.json(f"{SCOUT}/Leagues/{q}/Currencies/ByCategory?category={urllib.parse.quote(api)}&perPage=200&dataPoints=8&frequencyHours=24")
+        except Exception as e:  # noqa: BLE001
+            status[f"poe2scout{tag} {c.get('Label', api)}"] = f"lỗi: {e}"
+            continue
+        items = []
+        for it in d.get("Items") or []:
+            logs = [l for l in (it.get("PriceLogs") or []) if l and l.get("Price")]
+            logs.sort(key=lambda l: l.get("Time", ""))  # cũ → mới
+            cur = it.get("CurrentPrice") or (logs[-1]["Price"] if logs else 0)
+            base = logs[0]["Price"] if logs else None
+            spark = [round((p / base - 1) * 100, 2) for p in [l["Price"] for l in logs] + [cur]] if base else []
+            ch24 = round((cur / logs[-2]["Price"] - 1) * 100, 1) if len(logs) >= 2 and logs[-2]["Price"] else None
+            ch7 = round((cur / base - 1) * 100, 1) if base else None
+            items.append({
+                "id": it.get("ApiId"), "name": it.get("Text") or pretty_name(it.get("ApiId")),
+                "icon": (it.get("IconUrl") or "").replace("com//", "com/"),
+                "divine": round(cur / ex_per_div, 5),
+                "volume": round((it.get("CurrentQuantity") or 0) * cur / ex_per_div, 2),
+                "change_7d": ch7, "change_24h": ch24, "spark": spark,
+            })
+        items.sort(key=lambda x: -x["divine"])
+        hint = next(((m, h) for k, m, h in SCOUT_HINTS if k in api.lower()), (None, None))
+        label = c.get("Label") or api
+        groups.append({"type": api, "label": label, "mechanic": hint[0], "hint": hint[1], "items": items})
+        status[f"poe2scout{tag} {label}"] = f"ok ({len(items)} món)"
+    groups.sort(key=lambda g: g["type"] != "currency")
+    if not groups:
+        raise RuntimeError("poe2scout không trả về nhóm giá nào")
+    return {"league": league, "primary": "divine", "exalted_per_divine": ex_per_div,
+            "chaos_per_divine": chaos_per_div, "groups": groups, "source": "poe2scout.com"}
 
 
 def update_history(market: dict, slug: str) -> list:
@@ -299,9 +365,9 @@ def phase_advice(age: int | None) -> dict | None:
 def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> list[dict]:
     adv: list[dict] = []
     ex = market.get("exalted_per_divine")
-    min_vol = float(settings.get("min_volume_divine", 2))
-    a24 = float(settings.get("alert_change_24h", 15))
-    a7 = float(settings.get("alert_change_7d", 25))
+    min_vol = float(settings.get("min_volume_divine", 10))
+    a24 = float(settings.get("alert_change_24h", 20))
+    a7 = float(settings.get("alert_change_7d", 40))
 
     p = phase_advice(age)
     if p:
@@ -487,6 +553,8 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
 # ---------------------------------------------------------------- câu hỏi cho AI chat
 
 def build_prompt(market: dict, advice: list, videos: list) -> str:
+    global CHAOS_PER_DIV
+    CHAOS_PER_DIV = market.get("chaos_per_divine")
     ex = market.get("exalted_per_divine")
     lines = [
         "Bạn là chuyên gia Path of Exile 2. Dựa trên số liệu thị trường dưới đây (lấy từ poe.ninja),",
@@ -517,6 +585,91 @@ def build_prompt(market: dict, advice: list, videos: list) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- thông báo Discord
+
+SITE = "https://nqminh043.github.io/poe2-tracker/"
+
+
+def post_discord(webhook: str, payload: dict) -> None:
+    req = urllib.request.Request(webhook, data=json.dumps(payload).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        r.read()
+
+
+def notify(results: dict, videos: list, news: list, settings: dict, status: dict) -> None:
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+    if not webhook:
+        status["Thông báo Discord"] = "chưa cài (xem README, mục Thông báo Discord)"
+        return
+    cfg = {"price": True, "news": True, "videos": True, "price_change_24h": 30, **(settings.get("notify") or {})}
+    path = OUT / "notify_state.json"
+    state = load_json(path, {})
+    first = not state.get("connected")
+    sent = set(state.get("sent", []))
+    today = now_vn().date().isoformat()
+    embeds = []
+
+    market = (results.get("season") or (None, None))[0]
+    if cfg["price"] and market and market.get("groups"):
+        global CHAOS_PER_DIV
+        CHAOS_PER_DIV = market.get("chaos_per_divine")
+        ex = market.get("exalted_per_divine")
+        th = float(cfg["price_change_24h"])
+        min_vol = float(settings.get("min_volume_divine", 10))
+        lines = []
+        for g in market["groups"]:
+            if g.get("listing"):
+                continue
+            for it in g["items"]:
+                c = it.get("change_24h")
+                if c is None or abs(c) < th or it["volume"] < min_vol or it["id"] == market.get("primary"):
+                    continue
+                key = f"p:{it['id']}:{today}:{'up' if c > 0 else 'down'}"
+                if key in sent:
+                    continue
+                sent.add(key)
+                arrow = "🟢 tăng" if c > 0 else "🔴 giảm"
+                lines.append((abs(c), f"{arrow} **{it['name']}** {fmt_pct(c)} trong 24 giờ → {fmt_price(it['divine'], ex)}"))
+        lines.sort(key=lambda x: -x[0])
+        if lines:
+            embeds.append({"title": f"Giá biến động mạnh ({market['league']})", "url": SITE, "color": 0xC8A86B,
+                           "description": "\n".join(l for _, l in lines[:10])[:4000]})
+
+    if cfg["news"]:
+        fresh = [n for n in news if n.get("url") and f"n:{n['url']}" not in sent]
+        for n in fresh:
+            sent.add(f"n:{n['url']}")
+        if fresh and not first:
+            embeds.append({"title": "Tin mới", "color": 0x5865F2,
+                           "description": "\n".join(f"• [{n['title'][:150]}]({n['url']}) ({n['source']})" for n in fresh[:8])[:4000]})
+
+    if cfg["videos"]:
+        fresh = [v for v in videos if f"v:{v['id']}" not in sent]
+        for v in fresh:
+            sent.add(f"v:{v['id']}")
+        if fresh and not first:
+            embeds.append({"title": "Video PoE 2 mới", "color": 0xFF0000,
+                           "description": "\n".join(f"• [{v['title'][:120]}]({v['url']}) ({v['channel']})" for v in fresh[:8])[:4000]})
+
+    content = None
+    if first:
+        content = (f"✅ Đã kết nối thông báo PoE 2 Tracker. Từ giờ bạn sẽ nhận tin khi giá biến động mạnh, "
+                   f"có tin chính thức mới hoặc video PoE 2 mới. Trang: {SITE}")
+    if not embeds and not content:
+        status["Thông báo Discord"] = "ok (không có gì mới)"
+    else:
+        try:
+            post_discord(webhook, {"username": "PoE 2 Tracker", "content": content, "embeds": embeds[:10]})
+            status["Thông báo Discord"] = f"ok (đã gửi {len(embeds)} mục)"
+            state["connected"] = True
+        except Exception as e:  # noqa: BLE001
+            status["Thông báo Discord"] = f"lỗi: {e} (kiểm tra lại DISCORD_WEBHOOK_URL)"
+            return  # không lưu, lần sau gửi lại
+    state["sent"] = sorted(sent)[-3000:]
+    save_json(path, state)
+
+
 # ---------------------------------------------------------------- chạy
 
 def main() -> int:
@@ -537,12 +690,26 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         status["poe.ninja"] = f"lỗi: {e}"
         leagues = load_json(OUT / "leagues.json", {}).get("list", [])
+        if not leagues:
+            try:  # thử lấy danh sách league từ poe2scout
+                cur = next(l["Value"] for l in scout_leagues(src) if l.get("IsCurrent"))
+                leagues = [{"slug": "season", "id": cur, "label": cur, "note": "league mùa hiện tại"},
+                           {"slug": "standard", "id": "Standard", "label": "Standard", "note": "league vĩnh viễn, giá thường khác mùa hiện tại"}]
+            except Exception as e2:  # noqa: BLE001
+                status["poe2scout"] = f"lỗi: {e2}"
     results = {}
     for lg in leagues:
         slug = lg["slug"]
         try:
-            market = fetch_market(src, lg["id"], status, f" [{lg['label']}]")
-            market.update({"slug": slug, "note": lg["note"], "updated": now_vn().isoformat(timespec="minutes")})
+            try:
+                market = fetch_market(src, lg["id"], status, f" [{lg['label']}]")
+            except Exception as e:  # noqa: BLE001 - poe.ninja hỏng hẳn: dùng poe2scout
+                status[f"poe.ninja [{lg['label']}]"] = f"lỗi: {e} → dùng poe2scout"
+                market = fetch_market_scout(src, lg["id"], status, f" [{lg['label']}]")
+            market.update({"slug": slug, "note": lg["note"], "updated": now_vn().isoformat(timespec="minutes"),
+                           "thresholds": {"min_volume": float(settings.get("min_volume_divine", 10)),
+                                          "h24": float(settings.get("alert_change_24h", 20)),
+                                          "d7": float(settings.get("alert_change_7d", 40))}})
             global CHAOS_PER_DIV
             CHAOS_PER_DIV = market.get("chaos_per_divine")
             hist = update_history(market, slug)
@@ -571,6 +738,8 @@ def main() -> int:
     for slug, (market, advice) in results.items():
         save_json(OUT / f"advice-{slug}.json", {"updated": now_vn().isoformat(timespec="minutes"), "league": market.get("league"),
                                                 "items": advice, "prompt": build_prompt(market, advice, videos)})
+    if not args.fixture:
+        notify(results, videos, news, settings, status)
     save_json(OUT / "status.json", {"updated": now_vn().isoformat(timespec="minutes"), "sources": status})
 
     for k, v in status.items():

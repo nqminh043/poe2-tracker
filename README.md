@@ -12,7 +12,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | --- | --- |
 | (đầu trang) | Nút chọn league: **mùa hiện tại** (mặc định) hoặc **Standard**. Lời khuyên và bảng giá đổi theo league bạn chọn; trang nhớ lựa chọn của bạn. |
 | Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
-| Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. |
+| Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. Bấm một món để xem biểu đồ 7 ngày; nút ⚡ lọc các món đang biến động mạnh. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn, lọc theo Build / Farm / Craft / Tin tức. |
 | Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
@@ -39,15 +39,37 @@ Sửa file [`config/settings.json`](config/settings.json):
 | `"hardcore": false` | Đổi thành `true` nếu bạn chơi Hardcore: trang sẽ lấy giá HC mùa hiện tại và Hardcore thay cho Standard. |
 | `"league_start"` | Ngày mở của từng league (năm-tháng-ngày), để trang biết đang ở giai đoạn nào của mùa. League mới chưa có ở đây thì trang tự lấy ngày đầu tiên nó thấy league đó. |
 | `"video_days": 14` | Lấy video trong bao nhiêu ngày gần nhất. |
-| `"min_volume_divine": 2` | Bỏ qua món giao dịch ít hơn mức này (tính bằng Divine) khi đưa lời khuyên mua bán. |
-| `"alert_change_24h": 15` | Tăng hoặc giảm bao nhiêu % trong 24 giờ thì được coi là "mạnh". |
-| `"alert_change_7d": 25` | Như trên, cho 7 ngày. |
+| `"min_volume_divine": 10` | Bỏ qua món giao dịch ít hơn mức này (tính bằng Divine) khi đưa lời khuyên và đánh dấu biến động, để tránh % ảo. |
+| `"alert_change_24h": 20` | Tăng hoặc giảm bao nhiêu % trong 24 giờ thì được coi là "mạnh". |
+| `"alert_change_7d": 40` | Như trên, cho 7 ngày. |
 
 Giữ nguyên dấu ngoặc kép, dấu phẩy. Nếu sửa sai, trang báo lỗi; chỉ cần sửa lại cho đúng.
 
 ### Thêm nguồn tin
 
 Sửa file [`config/feeds.txt`](config/feeds.txt). Mỗi dòng: `Tên hiển thị | link RSS`.
+
+## Thông báo Discord
+
+Trang gửi tin vào kênh Discord của bạn khi: giá một món biến động mạnh (mặc định từ 30% trong 24 giờ, chỉ món giao dịch nhiều), có tin chính thức mới, hoặc có video PoE 2 mới. Miễn phí.
+
+**Cài một lần (khoảng 3 phút):**
+
+1. **Tạo webhook trên Discord** (nên làm trên máy tính):
+   - Chưa có server riêng: bấm dấu **+** ở cột trái → **Tự tạo** → **Cho tôi và bạn bè** → đặt tên → **Tạo**.
+   - Chuột phải vào kênh muốn nhận tin (ví dụ `#chung`) → **Chỉnh sửa kênh** → **Tích hợp** → **Webhook** → **Webhook mới**.
+   - Bấm vào webhook vừa tạo → **Sao chép URL Webhook**.
+2. **Dán vào GitHub:** mở [trang thêm secret](https://github.com/nqminh043/poe2-tracker/settings/secrets/actions/new):
+   - **Name:** `DISCORD_WEBHOOK_URL`
+   - **Secret:** dán URL vừa sao chép
+   - Bấm **Add secret**.
+3. **Thử:** vào tab [Actions](../../actions) → **Cập nhật dữ liệu** → **Run workflow**. Khoảng 2 phút sau Discord nhận tin "✅ Đã kết nối thông báo PoE 2 Tracker".
+
+URL webhook là bí mật: đừng dán nó vào file nào trong kho, chỉ dán vào mục Secret.
+
+**Bật tắt từng loại thông báo:** sửa phần `"notify"` trong [`config/settings.json`](config/settings.json): đổi `true` thành `false` để tắt; `"price_change_24h": 30` là mức % để báo giá.
+
+**Không nhận được tin?** Xem tab **Công cụ** trên trang, dòng "Thông báo Discord" cho biết lỗi. Nếu báo lỗi 401/404: webhook đã bị xoá, tạo lại và cập nhật secret.
 
 ## Khi trang báo dữ liệu cũ
 
@@ -69,7 +91,7 @@ Video hoặc tin bị lỗi riêng lẻ không làm hỏng trang: tab **Công c�
 
 ## Trang hoạt động thế nào
 
-- `scripts/update.py`: lấy giá từ API công khai của poe.ninja, video từ RSS YouTube, tin từ RSS; viết lời khuyên theo quy tắc; lưu vào `docs/data/`.
+- `scripts/update.py`: lấy giá từ API công khai của poe.ninja (dự phòng: poe2scout.com khi poe.ninja lỗi), video từ RSS YouTube, tin từ RSS; viết lời khuyên theo quy tắc; lưu vào `docs/data/`.
 - `.github/workflows/update.yml`: GitHub Actions chạy script mỗi 3 giờ (miễn phí với kho công khai).
 - `docs/index.html`: trang web, đọc dữ liệu trong `docs/data/`, được GitHub Pages phát miễn phí.
 

@@ -65,6 +65,7 @@ h2{font-size:17px;margin:20px 0 8px}
 input[type=search]{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+td:not(:first-child){white-space:nowrap}
 th{font-size:12px;color:var(--muted);font-weight:600}
 th:first-child,td:first-child{text-align:left}
 .nm{display:flex;align-items:center;gap:8px;min-width:0}
@@ -88,6 +89,19 @@ textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace;background
 .status li.err{color:var(--down)}
 svg.spark{width:70px;height:22px}
 .empty{color:var(--muted);padding:20px 0}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--surface2)}
+tr.hot-up td:first-child{box-shadow:inset 3px 0 0 var(--up)}
+tr.hot-down td:first-child{box-shadow:inset 3px 0 0 var(--down)}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.badge.up{background:color-mix(in srgb,var(--up) 18%,transparent)}
+.badge.down{background:color-mix(in srgb,var(--down) 18%,transparent)}
+tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-size:11px;fill:var(--muted)}
+.chart .lbl{fill:var(--text);font-weight:600}
+.dmeta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:4px}
+.dmeta b{color:var(--text)}
 .lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 6px}
 .seg{display:inline-flex;background:var(--surface2);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
@@ -166,7 +180,7 @@ svg.spark{width:70px;height:22px}
     <thead><tr><th>Món</th><th>Giá</th><th>24 giờ</th><th>7 ngày</th><th class="hide-sm">Xu hướng</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p class="status">Giá từ <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noopener">poe.ninja</a>. 24 giờ và 7 ngày là % thay đổi giá.</p>
+  <p class="status">Bấm vào một món để xem biểu đồ giá 7 ngày. Viền xanh/đỏ: tăng/giảm mạnh (từ 20% trong 24 giờ hoặc 40% trong 7 ngày, chỉ tính món giao dịch từ 10 Divine trở lên; chỉnh trong config/settings.json). Giá từ <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noopener">poe.ninja</a>, dự phòng <a href="https://poe2scout.com" target="_blank" rel="noopener">poe2scout</a>.</p>
 </section>
 
 <section id="videos">
@@ -202,7 +216,7 @@ const TOOLS = [
 const TAGS = {all:"Tất cả", build:"Build", farm:"Farm", craft:"Craft", news:"Tin tức"};
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pct = (x) => x == null ? "–" : `<span class="${x >= 0 ? "up" : "down"}">${x > 0 ? "+" : ""}${Math.round(x)}%</span>`;
+const pct = (x) => { if (x == null) return "–"; const r = Math.round(x); return r === 0 ? `<span class="meta">0%</span>` : `<span class="${r > 0 ? "up" : "down"}">${r > 0 ? "+" : ""}${r}%</span>`; };
 const fmtTime = (iso) => { if (!iso) return "?"; const d = new Date(iso); const o = {timeZone:"Asia/Ho_Chi_Minh"};
   return d.toLocaleTimeString("vi-VN", {...o, hour:"2-digit", minute:"2-digit"}) + " " + d.toLocaleDateString("vi-VN", {...o, day:"2-digit", month:"2-digit"}); };
 let market = null, group = 0, vtag = "all", videos = [];
@@ -251,16 +265,66 @@ function renderAdvice(adv, hist) {
   $("#prompt").value = (adv && adv.prompt) || "";
 }
 
+const TH = () => (market && market.thresholds) || {min_volume: 10, h24: 20, d7: 40};
+// bỏ qua món giao dịch quá ít (tính bằng Divine) để tránh % ảo
+const isHot = (it) => { const t = TH(); return (it.volume ?? 0) >= t.min_volume && ((it.change_24h != null && Math.abs(it.change_24h) >= t.h24) || (it.change_7d != null && Math.abs(it.change_7d) >= t.d7)); };
+const hotDir = (it) => ((it.change_24h ?? 0) + (it.change_7d ?? 0) / 2) >= 0 ? "up" : "down";
+let openRow = null;
+
+function bigChart(it) {
+  const pts = (it.spark || []).map((v, i) => [i, v]).filter(p => typeof p[1] === "number");
+  if (pts.length < 2) return `<p class="meta">Chưa đủ dữ liệu để vẽ biểu đồ.</p>`;
+  const last = pts[pts.length - 1][1];
+  const prices = pts.map(([i, v]) => [i, it.divine * (1 + v / 100) / (1 + last / 100)]);
+  const W = 600, H = 170, L = 8, R = 92, T = 14, B = 26, n = (it.spark.length - 1) || 1;
+  const ys = prices.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || hi * 0.05 || 1;
+  const X = i => L + i / n * (W - L - R), Y = v => T + (1 - (v - lo) / span) * (H - T - B);
+  const up = ys[ys.length - 1] >= ys[0], col = up ? "var(--up)" : "var(--down)";
+  const d = prices.map(([i, v]) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  const area = `${X(prices[0][0]).toFixed(1)},${H - B} ${d} ${X(prices[prices.length - 1][0]).toFixed(1)},${H - B}`;
+  const days = it.spark.length;
+  const xl = Array.from({length: days}, (_, k) => k).filter(k => k === 0 || k === days - 1 || k === Math.floor((days - 1) / 2))
+    .map(k => `<text x="${X(k).toFixed(1)}" y="${H - 8}" text-anchor="${k === 0 ? "start" : k === days - 1 ? "end" : "middle"}">${k === days - 1 ? "hiện tại" : (days - 1 - k) + " ngày trước"}</text>`).join("");
+  const [li, lv] = prices[prices.length - 1];
+  return `<div class="dmeta"><span>7 ngày: thấp nhất <b>${price(lo)}</b></span><span>cao nhất <b>${price(hi)}</b></span><span>hiện tại <b>${price(it.divine)}</b></span></div>
+  <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Giá ${esc(it.name)} 7 ngày">
+    <line x1="${L}" x2="${W - R}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <line x1="${L}" x2="${W - R}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <text x="${W - R + 6}" y="${Y(hi) + 4}">${price(hi)}</text><text x="${W - R + 6}" y="${Y(lo) + 4}">${price(lo)}</text>
+    <polygon points="${area}" fill="${col}" opacity=".12"/>
+    <polyline points="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${X(li)}" cy="${Y(lv)}" r="4" fill="${col}"/>
+    ${xl}</svg>`;
+}
+
 function renderMarket() {
   if (!market || !market.groups.length) { $("#rows").innerHTML = `<tr><td colspan="5" class="empty">Chưa có dữ liệu giá.</td></tr>`; return; }
-  $("#groupChips").innerHTML = market.groups.map((g, i) => `<button class="chip" aria-pressed="${i === group}" data-g="${i}">${esc(g.label)}</button>`).join("");
+  const hotCount = market.groups.filter(g => !g.listing).flatMap(g => g.items).filter(isHot).length;
+  $("#groupChips").innerHTML = `<button class="chip" aria-pressed="${group === -1}" data-g="-1">⚡ Biến động mạnh (${hotCount})</button>` +
+    market.groups.map((g, i) => `<button class="chip" aria-pressed="${i === group}" data-g="${i}">${esc(g.label)}</button>`).join("");
   const q = $("#q").value.trim().toLowerCase();
-  const pool = q ? market.groups.flatMap(g => g.items) : market.groups[group].items;
+  let pool;
+  if (q) pool = market.groups.flatMap(g => g.items);
+  else if (group === -1) pool = market.groups.filter(g => !g.listing).flatMap(g => g.items).filter(isHot)
+    .sort((a, b) => Math.abs(b.change_24h ?? b.change_7d / 2) - Math.abs(a.change_24h ?? a.change_7d / 2));
+  else pool = market.groups[group].items;
   const rows = pool.filter(it => !q || it.name.toLowerCase().includes(q)).slice(0, 150);
-  $("#rows").innerHTML = rows.map(it => `<tr><td><span class="nm">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(it.name)}</span></span></td>
-    <td>${price(it.divine)}</td><td>${pct(it.change_24h)}</td><td>${pct(it.change_7d)}</td><td class="hide-sm">${spark(it.spark)}</td></tr>`).join("")
-    || `<tr><td colspan="5" class="empty">Không tìm thấy.</td></tr>`;
+  $("#rows").innerHTML = rows.map((it, k) => {
+    const hot = isHot(it), dir = hotDir(it);
+    return `<tr class="row ${hot ? "hot-" + dir : ""}" data-k="${k}"><td><span class="nm">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(it.name)}${hot ? `<span class="badge ${dir}">${dir === "up" ? "▲ tăng mạnh" : "▼ giảm mạnh"}</span>` : ""}</span></span></td>
+    <td>${price(it.divine)}</td><td>${pct(it.change_24h)}</td><td>${pct(it.change_7d)}</td><td class="hide-sm">${spark(it.spark)}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="empty">${group === -1 ? "Không có món nào biến động mạnh." : "Không tìm thấy."}</td></tr>`;
+  $("#rows")._items = rows; openRow = null;
 }
+
+$("#rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr.row"); if (!tr) return;
+  const old = $("#rows tr.detail"); if (old) old.remove();
+  if (openRow === tr) { openRow = null; return; }
+  const it = $("#rows")._items[+tr.dataset.k];
+  tr.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="5">${bigChart(it)}</td></tr>`);
+  openRow = tr;
+});
 
 function renderVideos() {
   $("#videoChips").innerHTML = Object.entries(TAGS).map(([k, v]) => `<button class="chip" aria-pressed="${k === vtag}" data-v="${k}">${v}</button>`).join("");
@@ -286,7 +350,7 @@ function renderTools(status) {
 let leagues = null, slug = "season", cache = {};
 function noteHtml(m) {
   if (!m) return "";
-  return `Đang xem giá league <b>${esc(m.league)}</b> (${esc(m.note || "")}) · cập nhật ${fmtTime(m.updated)}`;
+  return `Đang xem giá league <b>${esc(m.league)}</b> (${esc(m.note || "")}) · nguồn ${esc(m.source || "poe.ninja")} · cập nhật ${fmtTime(m.updated)}`;
 }
 async function loadLeague(sl) {
   slug = sl;

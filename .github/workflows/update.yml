@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Lấy giá, video, tin và viết lời khuyên
         run: python scripts/update.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       - name: Lưu dữ liệu mới
         if: always()
         run: |
