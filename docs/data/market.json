@@ -156,7 +156,7 @@
     },
     {
      "id": "orb-of-extraction",
-     "name": "Orb Of Extraction",
+     "name": "Orb of Extraction",
      "icon": null,
      "divine": 2.57,
      "volume": 42.83,
@@ -174,7 +174,7 @@
     },
     {
      "id": "kopecs-orb-of-sacrifice",
-     "name": "Kopecs Orb Of Sacrifice",
+     "name": "Kopecs Orb of Sacrifice",
      "icon": null,
      "divine": 2.42,
      "volume": 10.5,
@@ -300,7 +300,7 @@
     },
     {
      "id": "yaomacs-orb-of-sacrifice",
-     "name": "Yaomacs Orb Of Sacrifice",
+     "name": "Yaomacs Orb of Sacrifice",
      "icon": null,
      "divine": 0.5,
      "volume": 0.33,
@@ -318,7 +318,7 @@
     },
     {
      "id": "kamasas-orb-of-sacrifice",
-     "name": "Kamasas Orb Of Sacrifice",
+     "name": "Kamasas Orb of Sacrifice",
      "icon": null,
      "divine": 0.3232,
      "volume": 0.43,
@@ -390,7 +390,7 @@
     },
     {
      "id": "perfect-orb-of-augmentation",
-     "name": "Perfect Orb Of Augmentation",
+     "name": "Perfect Orb of Augmentation",
      "icon": null,
      "divine": 0.2196,
      "volume": 243.0,
@@ -444,7 +444,7 @@
     },
     {
      "id": "yuguls-orb-of-sacrifice",
-     "name": "Yuguls Orb Of Sacrifice",
+     "name": "Yuguls Orb of Sacrifice",
      "icon": null,
      "divine": 0.08112,
      "volume": 0.2,
@@ -588,7 +588,7 @@
     },
     {
      "id": "perfect-orb-of-transmutation",
-     "name": "Perfect Orb Of Transmutation",
+     "name": "Perfect Orb of Transmutation",
      "icon": null,
      "divine": 0.02824,
      "volume": 9.83,
@@ -822,7 +822,7 @@
     },
     {
      "id": "greater-orb-of-augmentation",
-     "name": "Greater Orb Of Augmentation",
+     "name": "Greater Orb of Augmentation",
      "icon": null,
      "divine": 0.00175,
      "volume": 1.37,
@@ -858,7 +858,7 @@
     },
     {
      "id": "greater-orb-of-transmutation",
-     "name": "Greater Orb Of Transmutation",
+     "name": "Greater Orb of Transmutation",
      "icon": null,
      "divine": 0.00088,
      "volume": 0.18,
@@ -920,7 +920,7 @@
    "items": [
     {
      "id": "omen-of-sinistral-erasure",
-     "name": "Omen Of Sinistral Erasure",
+     "name": "Omen of Sinistral Erasure",
      "icon": null,
      "divine": 32.68,
      "volume": 1760.0,
@@ -938,7 +938,7 @@
     },
     {
      "id": "omen-of-sinistral-annulment",
-     "name": "Omen Of Sinistral Annulment",
+     "name": "Omen of Sinistral Annulment",
      "icon": null,
      "divine": 27.27,
      "volume": 1509.0,
@@ -956,7 +956,7 @@
     },
     {
      "id": "omen-of-chance",
-     "name": "Omen Of Chance",
+     "name": "Omen of Chance",
      "icon": null,
      "divine": 26.49,
      "volume": 287.0,
@@ -974,7 +974,7 @@
     },
     {
      "id": "omen-of-dextral-erasure",
-     "name": "Omen Of Dextral Erasure",
+     "name": "Omen of Dextral Erasure",
      "icon": null,
      "divine": 24.66,
      "volume": 1800.0,
@@ -992,7 +992,7 @@
     },
     {
      "id": "omen-of-dextral-annulment",
-     "name": "Omen Of Dextral Annulment",
+     "name": "Omen of Dextral Annulment",
      "icon": null,
      "divine": 23.48,
      "volume": 1315.0,
@@ -1010,7 +1010,7 @@
     },
     {
      "id": "omen-of-whittling",
-     "name": "Omen Of Whittling",
+     "name": "Omen of Whittling",
      "icon": null,
      "divine": 19.78,
      "volume": 6577.0,
@@ -1028,7 +1028,7 @@
     },
     {
      "id": "omen-of-light",
-     "name": "Omen Of Light",
+     "name": "Omen of Light",
      "icon": null,
      "divine": 15.71,
      "volume": 5372.0,
@@ -1046,7 +1046,7 @@
     },
     {
      "id": "omen-of-answered-prayers",
-     "name": "Omen Of Answered Prayers",
+     "name": "Omen of Answered Prayers",
      "icon": null,
      "divine": 9.58,
      "volume": 83.0,
@@ -1064,7 +1064,7 @@
     },
     {
      "id": "omen-of-sanctification",
-     "name": "Omen Of Sanctification",
+     "name": "Omen of Sanctification",
      "icon": null,
      "divine": 6.95,
      "volume": 204.0,
@@ -1082,7 +1082,7 @@
     },
     {
      "id": "omen-of-secret-compartments",
-     "name": "Omen Of Secret Compartments",
+     "name": "Omen of Secret Compartments",
      "icon": null,
      "divine": 6.28,
      "volume": 131.8,
@@ -1100,7 +1100,7 @@
     },
     {
      "id": "omen-of-the-hunt",
-     "name": "Omen Of The Hunt",
+     "name": "Omen of the Hunt",
      "icon": null,
      "divine": 5.9,
      "volume": 150.5,
@@ -1118,7 +1118,7 @@
     },
     {
      "id": "omen-of-reinforcements",
-     "name": "Omen Of Reinforcements",
+     "name": "Omen of Reinforcements",
      "icon": null,
      "divine": 2.13,
      "volume": 55.33,
@@ -1136,7 +1136,7 @@
     },
     {
      "id": "head-of-the-king",
-     "name": "Head Of The King",
+     "name": "Head of the King",
      "icon": null,
      "divine": 1.83,
      "volume": 268.0,
@@ -1154,7 +1154,7 @@
     },
     {
      "id": "omen-of-the-blessed",
-     "name": "Omen Of The Blessed",
+     "name": "Omen of the Blessed",
      "icon": null,
      "divine": 0.5947,
      "volume": 26.17,
@@ -1172,7 +1172,7 @@
     },
     {
      "id": "omen-of-dextral-crystallisation",
-     "name": "Omen Of Dextral Crystallisation",
+     "name": "Omen of Dextral Crystallisation",
      "icon": null,
      "divine": 0.337,
      "volume": 20.67,
@@ -1190,7 +1190,7 @@
     },
     {
      "id": "omen-of-chaotic-rarity",
-     "name": "Omen Of Chaotic Rarity",
+     "name": "Omen of Chaotic Rarity",
      "icon": null,
      "divine": 0.333,
      "volume": 189.7,
@@ -1208,7 +1208,7 @@
     },
     {
      "id": "omen-of-chaotic-effectiveness",
-     "name": "Omen Of Chaotic Effectiveness",
+     "name": "Omen of Chaotic Effectiveness",
      "icon": null,
      "divine": 0.326,
      "volume": 96.67,
@@ -1226,7 +1226,7 @@
     },
     {
      "id": "omen-of-chaotic-quantity",
-     "name": "Omen Of Chaotic Quantity",
+     "name": "Omen of Chaotic Quantity",
      "icon": null,
      "divine": 0.2584,
      "volume": 167.0,
@@ -1244,7 +1244,7 @@
     },
     {
      "id": "omen-of-dextral-necromancy",
-     "name": "Omen Of Dextral Necromancy",
+     "name": "Omen of Dextral Necromancy",
      "icon": null,
      "divine": 0.2027,
      "volume": 10.0,
@@ -1262,7 +1262,7 @@
     },
     {
      "id": "omen-of-amelioration",
-     "name": "Omen Of Amelioration",
+     "name": "Omen of Amelioration",
      "icon": null,
      "divine": 0.1819,
      "volume": 28.5,
@@ -1280,7 +1280,7 @@
     },
     {
      "id": "omen-of-the-ancients",
-     "name": "Omen Of The Ancients",
+     "name": "Omen of the Ancients",
      "icon": null,
      "divine": 0.179,
      "volume": 13.67,
@@ -1298,7 +1298,7 @@
     },
     {
      "id": "omen-of-sinistral-crystallisation",
-     "name": "Omen Of Sinistral Crystallisation",
+     "name": "Omen of Sinistral Crystallisation",
      "icon": null,
      "divine": 0.141,
      "volume": 9.0,
@@ -1334,7 +1334,7 @@
     },
     {
      "id": "omen-of-bartering",
-     "name": "Omen Of Bartering",
+     "name": "Omen of Bartering",
      "icon": null,
      "divine": 0.1295,
      "volume": 86.83,
@@ -1352,7 +1352,7 @@
     },
     {
      "id": "omen-of-sinistral-necromancy",
-     "name": "Omen Of Sinistral Necromancy",
+     "name": "Omen of Sinistral Necromancy",
      "icon": null,
      "divine": 0.1124,
      "volume": 6.33,
@@ -1370,7 +1370,7 @@
     },
     {
      "id": "omen-of-dextral-exaltation",
-     "name": "Omen Of Dextral Exaltation",
+     "name": "Omen of Dextral Exaltation",
      "icon": null,
      "divine": 0.1115,
      "volume": 5.67,
@@ -1388,7 +1388,7 @@
     },
     {
      "id": "omen-of-sinistral-exaltation",
-     "name": "Omen Of Sinistral Exaltation",
+     "name": "Omen of Sinistral Exaltation",
      "icon": null,
      "divine": 0.1094,
      "volume": 18.67,
@@ -1406,7 +1406,7 @@
     },
     {
      "id": "omen-of-catalysing-exaltation",
-     "name": "Omen Of Catalysing Exaltation",
+     "name": "Omen of Catalysing Exaltation",
      "icon": null,
      "divine": 0.07602,
      "volume": 2.17,
@@ -1424,7 +1424,7 @@
     },
     {
      "id": "omen-of-abyssal-echoes",
-     "name": "Omen Of Abyssal Echoes",
+     "name": "Omen of Abyssal Echoes",
      "icon": null,
      "divine": 0.073,
      "volume": 34.33,
@@ -1442,7 +1442,7 @@
     },
     {
      "id": "omen-of-chaotic-monsters",
-     "name": "Omen Of Chaotic Monsters",
+     "name": "Omen of Chaotic Monsters",
      "icon": null,
      "divine": 0.07179,
      "volume": 16.67,
@@ -1460,7 +1460,7 @@
     },
     {
      "id": "an-audience-with-the-king",
-     "name": "An Audience With The King",
+     "name": "An Audience With the King",
      "icon": null,
      "divine": 0.04464,
      "volume": 2.5,
@@ -1478,7 +1478,7 @@
     },
     {
      "id": "omen-of-resurgence",
-     "name": "Omen Of Resurgence",
+     "name": "Omen of Resurgence",
      "icon": null,
      "divine": 0.02888,
      "volume": 2.67,
@@ -1496,7 +1496,7 @@
     },
     {
      "id": "omen-of-greater-exaltation",
-     "name": "Omen Of Greater Exaltation",
+     "name": "Omen of Greater Exaltation",
      "icon": null,
      "divine": 0.02309,
      "volume": 3.33,
@@ -1514,7 +1514,7 @@
     },
     {
      "id": "omen-of-putrefaction",
-     "name": "Omen Of Putrefaction",
+     "name": "Omen of Putrefaction",
      "icon": null,
      "divine": 0.00793,
      "volume": 0.34,
@@ -1532,7 +1532,7 @@
     },
     {
      "id": "omen-of-refreshment",
-     "name": "Omen Of Refreshment",
+     "name": "Omen of Refreshment",
      "icon": null,
      "divine": 0.00712,
      "volume": 0.09,
@@ -1550,7 +1550,7 @@
     },
     {
      "id": "omen-of-the-sovereign",
-     "name": "Omen Of The Sovereign",
+     "name": "Omen of the Sovereign",
      "icon": null,
      "divine": 0.00667,
      "volume": 0.33,
@@ -1568,7 +1568,7 @@
     },
     {
      "id": "omen-of-the-blackblooded",
-     "name": "Omen Of The Blackblooded",
+     "name": "Omen of the Blackblooded",
      "icon": null,
      "divine": 0.00528,
      "volume": 0.06,
@@ -1586,7 +1586,7 @@
     },
     {
      "id": "omen-of-gambling",
-     "name": "Omen Of Gambling",
+     "name": "Omen of Gambling",
      "icon": null,
      "divine": 0.00366,
      "volume": 0.16,
@@ -1604,7 +1604,7 @@
     },
     {
      "id": "omen-of-the-liege",
-     "name": "Omen Of The Liege",
+     "name": "Omen of the Liege",
      "icon": null,
      "divine": 0.00024,
      "volume": 0.0,
@@ -1630,7 +1630,7 @@
    "items": [
     {
      "id": "essence-of-delirium",
-     "name": "Essence Of Delirium",
+     "name": "Essence of Delirium",
      "icon": null,
      "divine": 2.51,
      "volume": 16.33,
@@ -1648,7 +1648,7 @@
     },
     {
      "id": "essence-of-opulence",
-     "name": "Essence Of Opulence",
+     "name": "Essence of Opulence",
      "icon": null,
      "divine": 2.0,
      "volume": 0.33,
@@ -1666,7 +1666,7 @@
     },
     {
      "id": "essence-of-hysteria",
-     "name": "Essence Of Hysteria",
+     "name": "Essence of Hysteria",
      "icon": null,
      "divine": 1.54,
      "volume": 18.17,
@@ -1684,7 +1684,7 @@
     },
     {
      "id": "essence-of-horror",
-     "name": "Essence Of Horror",
+     "name": "Essence of Horror",
      "icon": null,
      "divine": 1.33,
      "volume": 12.83,
@@ -1702,7 +1702,7 @@
     },
     {
      "id": "essence-of-thawing",
-     "name": "Essence Of Thawing",
+     "name": "Essence of Thawing",
      "icon": null,
      "divine": 1.0,
      "volume": 0.17,
@@ -1720,7 +1720,7 @@
     },
     {
      "id": "essence-of-abrasion",
-     "name": "Essence Of Abrasion",
+     "name": "Essence of Abrasion",
      "icon": null,
      "divine": 0.7605,
      "volume": 0.13,
@@ -1738,7 +1738,7 @@
     },
     {
      "id": "perfect-essence-of-grounding",
-     "name": "Perfect Essence Of Grounding",
+     "name": "Perfect Essence of Grounding",
      "icon": null,
      "divine": 0.5062,
      "volume": 6.83,
@@ -1756,7 +1756,7 @@
     },
     {
      "id": "perfect-essence-of-enhancement",
-     "name": "Perfect Essence Of Enhancement",
+     "name": "Perfect Essence of Enhancement",
      "icon": null,
      "divine": 0.5055,
      "volume": 1.43,
@@ -1774,7 +1774,7 @@
     },
     {
      "id": "perfect-essence-of-opulence",
-     "name": "Perfect Essence Of Opulence",
+     "name": "Perfect Essence of Opulence",
      "icon": null,
      "divine": 0.5,
      "volume": 0.17,
@@ -1792,7 +1792,7 @@
     },
     {
      "id": "essence-of-sorcery",
-     "name": "Essence Of Sorcery",
+     "name": "Essence of Sorcery",
      "icon": null,
      "divine": 0.4563,
      "volume": 0.08,
@@ -1810,7 +1810,7 @@
     },
     {
      "id": "essence-of-the-breach",
-     "name": "Essence Of The Breach",
+     "name": "Essence of the Breach",
      "icon": null,
      "divine": 0.3919,
      "volume": 9.67,
@@ -1828,7 +1828,7 @@
     },
     {
      "id": "perfect-essence-of-thawing",
-     "name": "Perfect Essence Of Thawing",
+     "name": "Perfect Essence of Thawing",
      "icon": null,
      "divine": 0.3158,
      "volume": 1.0,
@@ -1846,7 +1846,7 @@
     },
     {
      "id": "essence-of-ice",
-     "name": "Essence Of Ice",
+     "name": "Essence of Ice",
      "icon": null,
      "divine": 0.2404,
      "volume": 0.04,
@@ -1864,7 +1864,7 @@
     },
     {
      "id": "perfect-essence-of-seeking",
-     "name": "Perfect Essence Of Seeking",
+     "name": "Perfect Essence of Seeking",
      "icon": null,
      "divine": 0.2282,
      "volume": 0.04,
@@ -1882,7 +1882,7 @@
     },
     {
      "id": "essence-of-the-abyss",
-     "name": "Essence Of The Abyss",
+     "name": "Essence of the Abyss",
      "icon": null,
      "divine": 0.2088,
      "volume": 8.67,
@@ -1900,7 +1900,7 @@
     },
     {
      "id": "greater-essence-of-command",
-     "name": "Greater Essence Of Command",
+     "name": "Greater Essence of Command",
      "icon": null,
      "divine": 0.2,
      "volume": 0.17,
@@ -1918,7 +1918,7 @@
     },
     {
      "id": "essence-of-insanity",
-     "name": "Essence Of Insanity",
+     "name": "Essence of Insanity",
      "icon": null,
      "divine": 0.1901,
      "volume": 0.32,
@@ -1936,7 +1936,7 @@
     },
     {
      "id": "perfect-essence-of-flames",
-     "name": "Perfect Essence Of Flames",
+     "name": "Perfect Essence of Flames",
      "icon": null,
      "divine": 0.1901,
      "volume": 0.06,
@@ -1954,7 +1954,7 @@
     },
     {
      "id": "perfect-essence-of-sorcery",
-     "name": "Perfect Essence Of Sorcery",
+     "name": "Perfect Essence of Sorcery",
      "icon": null,
      "divine": 0.1818,
      "volume": 0.67,
@@ -1972,7 +1972,7 @@
     },
     {
      "id": "perfect-essence-of-the-mind",
-     "name": "Perfect Essence Of The Mind",
+     "name": "Perfect Essence of the Mind",
      "icon": null,
      "divine": 0.1667,
      "volume": 0.17,
@@ -1990,7 +1990,7 @@
     },
     {
      "id": "perfect-essence-of-abrasion",
-     "name": "Perfect Essence Of Abrasion",
+     "name": "Perfect Essence of Abrasion",
      "icon": null,
      "divine": 0.1562,
      "volume": 0.83,
@@ -2008,7 +2008,7 @@
     },
     {
      "id": "greater-essence-of-abrasion",
-     "name": "Greater Essence Of Abrasion",
+     "name": "Greater Essence of Abrasion",
      "icon": null,
      "divine": 0.1471,
      "volume": 0.15,
@@ -2026,7 +2026,7 @@
     },
     {
      "id": "greater-essence-of-opulence",
-     "name": "Greater Essence Of Opulence",
+     "name": "Greater Essence of Opulence",
      "icon": null,
      "divine": 0.129,
      "volume": 1.2,
@@ -2044,7 +2044,7 @@
     },
     {
      "id": "perfect-essence-of-command",
-     "name": "Perfect Essence Of Command",
+     "name": "Perfect Essence of Command",
      "icon": null,
      "divine": 0.125,
      "volume": 0.17,
@@ -2062,7 +2062,7 @@
     },
     {
      "id": "perfect-essence-of-the-body",
-     "name": "Perfect Essence Of The Body",
+     "name": "Perfect Essence of the Body",
      "icon": null,
      "divine": 0.125,
      "volume": 0.17,
@@ -2080,7 +2080,7 @@
     },
     {
      "id": "greater-essence-of-seeking",
-     "name": "Greater Essence Of Seeking",
+     "name": "Greater Essence of Seeking",
      "icon": null,
      "divine": 0.1232,
      "volume": 0.08,
@@ -2098,7 +2098,7 @@
     },
     {
      "id": "perfect-essence-of-the-infinite",
-     "name": "Perfect Essence Of The Infinite",
+     "name": "Perfect Essence of the Infinite",
      "icon": null,
      "divine": 0.1226,
      "volume": 2.17,
@@ -2116,7 +2116,7 @@
     },
     {
      "id": "lesser-essence-of-electricity",
-     "name": "Lesser Essence Of Electricity",
+     "name": "Lesser Essence of Electricity",
      "icon": null,
      "divine": 0.1214,
      "volume": 0.04,
@@ -2134,7 +2134,7 @@
     },
     {
      "id": "perfect-essence-of-alacrity",
-     "name": "Perfect Essence Of Alacrity",
+     "name": "Perfect Essence of Alacrity",
      "icon": null,
      "divine": 0.1,
      "volume": 0.33,
@@ -2152,7 +2152,7 @@
     },
     {
      "id": "perfect-essence-of-battle",
-     "name": "Perfect Essence Of Battle",
+     "name": "Perfect Essence of Battle",
      "icon": null,
      "divine": 0.08232,
      "volume": 0.58,
@@ -2170,7 +2170,7 @@
     },
     {
      "id": "perfect-essence-of-ruin",
-     "name": "Perfect Essence Of Ruin",
+     "name": "Perfect Essence of Ruin",
      "icon": null,
      "divine": 0.08175,
      "volume": 0.01,
@@ -2188,7 +2188,7 @@
     },
     {
      "id": "lesser-essence-of-abrasion",
-     "name": "Lesser Essence Of Abrasion",
+     "name": "Lesser Essence of Abrasion",
      "icon": null,
      "divine": 0.07605,
      "volume": 0.01,
@@ -2206,7 +2206,7 @@
     },
     {
      "id": "perfect-essence-of-ice",
-     "name": "Perfect Essence Of Ice",
+     "name": "Perfect Essence of Ice",
      "icon": null,
      "divine": 0.06732,
      "volume": 0.02,
@@ -2224,7 +2224,7 @@
     },
     {
      "id": "perfect-essence-of-haste",
-     "name": "Perfect Essence Of Haste",
+     "name": "Perfect Essence of Haste",
      "icon": null,
      "divine": 0.06443,
      "volume": 0.47,
@@ -2242,7 +2242,7 @@
     },
     {
      "id": "greater-essence-of-alacrity",
-     "name": "Greater Essence Of Alacrity",
+     "name": "Greater Essence of Alacrity",
      "icon": null,
      "divine": 0.04809,
      "volume": 0.03,
@@ -2260,7 +2260,7 @@
     },
     {
      "id": "greater-essence-of-ruin",
-     "name": "Greater Essence Of Ruin",
+     "name": "Greater Essence of Ruin",
      "icon": null,
      "divine": 0.04022,
      "volume": 0.07,
@@ -2278,7 +2278,7 @@
     },
     {
      "id": "perfect-essence-of-electricity",
-     "name": "Perfect Essence Of Electricity",
+     "name": "Perfect Essence of Electricity",
      "icon": null,
      "divine": 0.03727,
      "volume": 0.01,
@@ -2296,7 +2296,7 @@
     },
     {
      "id": "essence-of-flames",
-     "name": "Essence Of Flames",
+     "name": "Essence of Flames",
      "icon": null,
      "divine": 0.03607,
      "volume": 0.01,
@@ -2314,7 +2314,7 @@
     },
     {
      "id": "greater-essence-of-haste",
-     "name": "Greater Essence Of Haste",
+     "name": "Greater Essence of Haste",
      "icon": null,
      "divine": 0.02954,
      "volume": 0.07,
@@ -2332,7 +2332,7 @@
     },
     {
      "id": "greater-essence-of-grounding",
-     "name": "Greater Essence Of Grounding",
+     "name": "Greater Essence of Grounding",
      "icon": null,
      "divine": 0.02217,
      "volume": 0.03,
@@ -2350,7 +2350,7 @@
     },
     {
      "id": "greater-essence-of-enhancement",
-     "name": "Greater Essence Of Enhancement",
+     "name": "Greater Essence of Enhancement",
      "icon": null,
      "divine": 0.01912,
      "volume": 0.13,
@@ -2368,7 +2368,7 @@
     },
     {
      "id": "perfect-essence-of-insulation",
-     "name": "Perfect Essence Of Insulation",
+     "name": "Perfect Essence of Insulation",
      "icon": null,
      "divine": 0.01603,
      "volume": 0.01,
@@ -2386,7 +2386,7 @@
     },
     {
      "id": "greater-essence-of-thawing",
-     "name": "Greater Essence Of Thawing",
+     "name": "Greater Essence of Thawing",
      "icon": null,
      "divine": 0.01572,
      "volume": 0.07,
@@ -2404,7 +2404,7 @@
     },
     {
      "id": "essence-of-haste",
-     "name": "Essence Of Haste",
+     "name": "Essence of Haste",
      "icon": null,
      "divine": 0.01563,
      "volume": 0.01,
@@ -2422,7 +2422,7 @@
     },
     {
      "id": "greater-essence-of-insulation",
-     "name": "Greater Essence Of Insulation",
+     "name": "Greater Essence of Insulation",
      "icon": null,
      "divine": 0.01371,
      "volume": 0.06,
@@ -2440,7 +2440,7 @@
     },
     {
      "id": "greater-essence-of-ice",
-     "name": "Greater Essence Of Ice",
+     "name": "Greater Essence of Ice",
      "icon": null,
      "divine": 0.01322,
      "volume": 0.0,
@@ -2458,7 +2458,7 @@
     },
     {
      "id": "greater-essence-of-sorcery",
-     "name": "Greater Essence Of Sorcery",
+     "name": "Greater Essence of Sorcery",
      "icon": null,
      "divine": 0.01106,
      "volume": 0.01,
@@ -2476,7 +2476,7 @@
     },
     {
      "id": "greater-essence-of-the-infinite",
-     "name": "Greater Essence Of The Infinite",
+     "name": "Greater Essence of the Infinite",
      "icon": null,
      "divine": 0.00962,
      "volume": 0.0,
@@ -2494,7 +2494,7 @@
     },
     {
      "id": "greater-essence-of-electricity",
-     "name": "Greater Essence Of Electricity",
+     "name": "Greater Essence of Electricity",
      "icon": null,
      "divine": 0.00866,
      "volume": 0.01,
@@ -2512,7 +2512,7 @@
     },
     {
      "id": "greater-essence-of-the-mind",
-     "name": "Greater Essence Of The Mind",
+     "name": "Greater Essence of the Mind",
      "icon": null,
      "divine": 0.00331,
      "volume": 0.03,
@@ -2530,7 +2530,7 @@
     },
     {
      "id": "greater-essence-of-flames",
-     "name": "Greater Essence Of Flames",
+     "name": "Greater Essence of Flames",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -2548,7 +2548,7 @@
     },
     {
      "id": "greater-essence-of-the-body",
-     "name": "Greater Essence Of The Body",
+     "name": "Greater Essence of the Body",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -2566,7 +2566,7 @@
     },
     {
      "id": "lesser-essence-of-enhancement",
-     "name": "Lesser Essence Of Enhancement",
+     "name": "Lesser Essence of Enhancement",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -4208,7 +4208,7 @@
     },
     {
      "id": "xopecs-soul-core-of-power",
-     "name": "Xopecs Soul Core Of Power",
+     "name": "Xopecs Soul Core of Power",
      "icon": null,
      "divine": 9.5,
      "volume": 3.17,
@@ -4226,7 +4226,7 @@
     },
     {
      "id": "atziris-soul-core-of-devotion",
-     "name": "Atziris Soul Core Of Devotion",
+     "name": "Atziris Soul Core of Devotion",
      "icon": null,
      "divine": 7.72,
      "volume": 23.17,
@@ -4244,7 +4244,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-abundance",
-     "name": "Jiquanis Soul Core Of Abundance",
+     "name": "Jiquanis Soul Core of Abundance",
      "icon": null,
      "divine": 4.0,
      "volume": 1.33,
@@ -4262,7 +4262,7 @@
     },
     {
      "id": "soul-core-of-azcapa",
-     "name": "Soul Core Of Azcapa",
+     "name": "Soul Core of Azcapa",
      "icon": null,
      "divine": 3.62,
      "volume": 9.67,
@@ -4280,7 +4280,7 @@
     },
     {
      "id": "opilotis-soul-core-of-assault",
-     "name": "Opilotis Soul Core Of Assault",
+     "name": "Opilotis Soul Core of Assault",
      "icon": null,
      "divine": 3.0,
      "volume": 1.0,
@@ -4298,7 +4298,7 @@
     },
     {
      "id": "soul-core-of-quipolatl",
-     "name": "Soul Core Of Quipolatl",
+     "name": "Soul Core of Quipolatl",
      "icon": null,
      "divine": 2.9,
      "volume": 18.83,
@@ -4316,7 +4316,7 @@
     },
     {
      "id": "atziris-soul-core-of-alacrity",
-     "name": "Atziris Soul Core Of Alacrity",
+     "name": "Atziris Soul Core of Alacrity",
      "icon": null,
      "divine": 2.5,
      "volume": 0.83,
@@ -4334,7 +4334,7 @@
     },
     {
      "id": "xipocados-soul-core-of-dominion",
-     "name": "Xipocados Soul Core Of Dominion",
+     "name": "Xipocados Soul Core of Dominion",
      "icon": null,
      "divine": 2.09,
      "volume": 3.83,
@@ -4352,7 +4352,7 @@
     },
     {
      "id": "quipolatls-soul-core-of-flow",
-     "name": "Quipolatls Soul Core Of Flow",
+     "name": "Quipolatls Soul Core of Flow",
      "icon": null,
      "divine": 2.0,
      "volume": 3.0,
@@ -4370,7 +4370,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-severing",
-     "name": "Jiquanis Soul Core Of Severing",
+     "name": "Jiquanis Soul Core of Severing",
      "icon": null,
      "divine": 2.0,
      "volume": 0.33,
@@ -4388,7 +4388,7 @@
     },
     {
      "id": "atziris-soul-core-of-inoculation",
-     "name": "Atziris Soul Core Of Inoculation",
+     "name": "Atziris Soul Core of Inoculation",
      "icon": null,
      "divine": 1.29,
      "volume": 0.43,
@@ -4406,7 +4406,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-rippling",
-     "name": "Jiquanis Soul Core Of Rippling",
+     "name": "Jiquanis Soul Core of Rippling",
      "icon": null,
      "divine": 1.25,
      "volume": 0.84,
@@ -4424,7 +4424,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-quaking",
-     "name": "Jiquanis Soul Core Of Quaking",
+     "name": "Jiquanis Soul Core of Quaking",
      "icon": null,
      "divine": 1.0,
      "volume": 0.17,
@@ -4442,7 +4442,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-rallying",
-     "name": "Jiquanis Soul Core Of Rallying",
+     "name": "Jiquanis Soul Core of Rallying",
      "icon": null,
      "divine": 1.0,
      "volume": 0.5,
@@ -4460,7 +4460,7 @@
     },
     {
      "id": "estazuntis-soul-core-of-convalescence",
-     "name": "Estazuntis Soul Core Of Convalescence",
+     "name": "Estazuntis Soul Core of Convalescence",
      "icon": null,
      "divine": 1.0,
      "volume": 1.17,
@@ -4478,7 +4478,7 @@
     },
     {
      "id": "tzamotos-soul-core-of-ferocity",
-     "name": "Tzamotos Soul Core Of Ferocity",
+     "name": "Tzamotos Soul Core of Ferocity",
      "icon": null,
      "divine": 0.9444,
      "volume": 2.83,
@@ -4496,7 +4496,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-squalls",
-     "name": "Jiquanis Soul Core Of Squalls",
+     "name": "Jiquanis Soul Core of Squalls",
      "icon": null,
      "divine": 0.75,
      "volume": 1.0,
@@ -4514,7 +4514,7 @@
     },
     {
      "id": "atziris-soul-core-of-vitality",
-     "name": "Atziris Soul Core Of Vitality",
+     "name": "Atziris Soul Core of Vitality",
      "icon": null,
      "divine": 0.5831,
      "volume": 0.29,
@@ -4532,7 +4532,7 @@
     },
     {
      "id": "atmohuas-soul-core-of-retreat",
-     "name": "Atmohuas Soul Core Of Retreat",
+     "name": "Atmohuas Soul Core of Retreat",
      "icon": null,
      "divine": 0.5,
      "volume": 0.67,
@@ -4550,7 +4550,7 @@
     },
     {
      "id": "soul-core-of-citaqualotl",
-     "name": "Soul Core Of Citaqualotl",
+     "name": "Soul Core of Citaqualotl",
      "icon": null,
      "divine": 0.3959,
      "volume": 4.49,
@@ -4568,7 +4568,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-thundering",
-     "name": "Jiquanis Soul Core Of Thundering",
+     "name": "Jiquanis Soul Core of Thundering",
      "icon": null,
      "divine": 0.3803,
      "volume": 0.06,
@@ -4586,7 +4586,7 @@
     },
     {
      "id": "soul-core-of-atmohua",
-     "name": "Soul Core Of Atmohua",
+     "name": "Soul Core of Atmohua",
      "icon": null,
      "divine": 0.3333,
      "volume": 0.17,
@@ -4604,7 +4604,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-malediction",
-     "name": "Jiquanis Soul Core Of Malediction",
+     "name": "Jiquanis Soul Core of Malediction",
      "icon": null,
      "divine": 0.3186,
      "volume": 0.11,
@@ -4622,7 +4622,7 @@
     },
     {
      "id": "soul-core-of-zantipi",
-     "name": "Soul Core Of Zantipi",
+     "name": "Soul Core of Zantipi",
      "icon": null,
      "divine": 0.2691,
      "volume": 0.58,
@@ -4640,7 +4640,7 @@
     },
     {
      "id": "soul-core-of-puhuarte",
-     "name": "Soul Core Of Puhuarte",
+     "name": "Soul Core of Puhuarte",
      "icon": null,
      "divine": 0.1476,
      "volume": 0.12,
@@ -4658,7 +4658,7 @@
     },
     {
      "id": "soul-core-of-jiquani",
-     "name": "Soul Core Of Jiquani",
+     "name": "Soul Core of Jiquani",
      "icon": null,
      "divine": 0.1458,
      "volume": 0.29,
@@ -4676,7 +4676,7 @@
     },
     {
      "id": "soul-core-of-zalatl",
-     "name": "Soul Core Of Zalatl",
+     "name": "Soul Core of Zalatl",
      "icon": null,
      "divine": 0.1285,
      "volume": 0.15,
@@ -4694,7 +4694,7 @@
     },
     {
      "id": "soul-core-of-cholotl",
-     "name": "Soul Core Of Cholotl",
+     "name": "Soul Core of Cholotl",
      "icon": null,
      "divine": 0.1241,
      "volume": 0.21,
@@ -4712,7 +4712,7 @@
     },
     {
      "id": "tacatis-soul-core-of-affliction",
-     "name": "Tacatis Soul Core Of Affliction",
+     "name": "Tacatis Soul Core of Affliction",
      "icon": null,
      "divine": 0.1082,
      "volume": 0.04,
@@ -4730,7 +4730,7 @@
     },
     {
      "id": "soul-core-of-tacati",
-     "name": "Soul Core Of Tacati",
+     "name": "Soul Core of Tacati",
      "icon": null,
      "divine": 0.1076,
      "volume": 1.22,
@@ -4748,7 +4748,7 @@
     },
     {
      "id": "topotantes-soul-core-of-dampening",
-     "name": "Topotantes Soul Core Of Dampening",
+     "name": "Topotantes Soul Core of Dampening",
      "icon": null,
      "divine": 0.1,
      "volume": 0.17,
@@ -4766,7 +4766,7 @@
     },
     {
      "id": "soul-core-of-ticaba",
-     "name": "Soul Core Of Ticaba",
+     "name": "Soul Core of Ticaba",
      "icon": null,
      "divine": 0.07605,
      "volume": 0.06,
@@ -4784,7 +4784,7 @@
     },
     {
      "id": "zalatls-soul-core-of-insulation",
-     "name": "Zalatls Soul Core Of Insulation",
+     "name": "Zalatls Soul Core of Insulation",
      "icon": null,
      "divine": 0.07013,
      "volume": 0.07,
@@ -4802,7 +4802,7 @@
     },
     {
      "id": "hayoxis-soul-core-of-heatproofing",
-     "name": "Hayoxis Soul Core Of Heatproofing",
+     "name": "Hayoxis Soul Core of Heatproofing",
      "icon": null,
      "divine": 0.06396,
      "volume": 0.05,
@@ -4820,7 +4820,7 @@
     },
     {
      "id": "jiquanis-soul-core-of-targeting",
-     "name": "Jiquanis Soul Core Of Targeting",
+     "name": "Jiquanis Soul Core of Targeting",
      "icon": null,
      "divine": 0.04809,
      "volume": 0.01,
@@ -4838,7 +4838,7 @@
     },
     {
      "id": "citaqualotls-soul-core-of-foulness",
-     "name": "Citaqualotls Soul Core Of Foulness",
+     "name": "Citaqualotls Soul Core of Foulness",
      "icon": null,
      "divine": 0.03366,
      "volume": 0.01,
@@ -4856,7 +4856,7 @@
     },
     {
      "id": "uromotis-soul-core-of-attenuation",
-     "name": "Uromotis Soul Core Of Attenuation",
+     "name": "Uromotis Soul Core of Attenuation",
      "icon": null,
      "divine": 0.02885,
      "volume": 0.01,
@@ -4874,7 +4874,7 @@
     },
     {
      "id": "soul-core-of-topotante",
-     "name": "Soul Core Of Topotante",
+     "name": "Soul Core of Topotante",
      "icon": null,
      "divine": 0.02015,
      "volume": 0.19,
@@ -4892,7 +4892,7 @@
     },
     {
      "id": "cholotls-soul-core-of-war",
-     "name": "Cholotls Soul Core Of War",
+     "name": "Cholotls Soul Core of War",
      "icon": null,
      "divine": 0.01803,
      "volume": 0.01,
@@ -4910,7 +4910,7 @@
     },
     {
      "id": "soul-core-of-tzamoto",
-     "name": "Soul Core Of Tzamoto",
+     "name": "Soul Core of Tzamoto",
      "icon": null,
      "divine": 0.01269,
      "volume": 0.04,
@@ -4928,7 +4928,7 @@
     },
     {
      "id": "soul-core-of-xopec",
-     "name": "Soul Core Of Xopec",
+     "name": "Soul Core of Xopec",
      "icon": null,
      "divine": 0.00481,
      "volume": 0.0,
@@ -4946,7 +4946,7 @@
     },
     {
      "id": "soul-core-of-opiloti",
-     "name": "Soul Core Of Opiloti",
+     "name": "Soul Core of Opiloti",
      "icon": null,
      "divine": 0.00131,
      "volume": 0.0,
@@ -5062,7 +5062,7 @@
     },
     {
      "id": "greater-rune-of-leadership",
-     "name": "Greater Rune Of Leadership",
+     "name": "Greater Rune of Leadership",
      "icon": null,
      "divine": 10.25,
      "volume": 20.5,
@@ -5314,7 +5314,7 @@
     },
     {
      "id": "greater-rune-of-alacrity",
-     "name": "Greater Rune Of Alacrity",
+     "name": "Greater Rune of Alacrity",
      "icon": null,
      "divine": 7.5,
      "volume": 5.0,
@@ -5332,7 +5332,7 @@
     },
     {
      "id": "greater-rune-of-tithing",
-     "name": "Greater Rune Of Tithing",
+     "name": "Greater Rune of Tithing",
      "icon": null,
      "divine": 7.27,
      "volume": 18.17,
@@ -5458,7 +5458,7 @@
     },
     {
      "id": "the-greatwolfs-rune-of-willpower",
-     "name": "The Greatwolfs Rune Of Willpower",
+     "name": "The Greatwolfs Rune of Willpower",
      "icon": null,
      "divine": 1.67,
      "volume": 1.67,
@@ -5476,7 +5476,7 @@
     },
     {
      "id": "betrayal-of-aldur",
-     "name": "Betrayal Of Aldur",
+     "name": "Betrayal of Aldur",
      "icon": null,
      "divine": 1.64,
      "volume": 3.0,
@@ -5512,7 +5512,7 @@
     },
     {
      "id": "rune-of-culmination",
-     "name": "Rune Of Culmination",
+     "name": "Rune of Culmination",
      "icon": null,
      "divine": 1.5,
      "volume": 0.5,
@@ -5530,7 +5530,7 @@
     },
     {
      "id": "rune-of-foundations",
-     "name": "Rune Of Foundations",
+     "name": "Rune of Foundations",
      "icon": null,
      "divine": 1.47,
      "volume": 4.67,
@@ -5548,7 +5548,7 @@
     },
     {
      "id": "rune-of-the-blossom",
-     "name": "Rune Of The Blossom",
+     "name": "Rune of the Blossom",
      "icon": null,
      "divine": 1.2,
      "volume": 1.0,
@@ -5566,7 +5566,7 @@
     },
     {
      "id": "saqawals-rune-of-the-sky",
-     "name": "Saqawals Rune Of The Sky",
+     "name": "Saqawals Rune of the Sky",
      "icon": null,
      "divine": 1.17,
      "volume": 5.06,
@@ -5584,7 +5584,7 @@
     },
     {
      "id": "hedgewitch-assandras-rune-of-wisdom",
-     "name": "Hedgewitch Assandras Rune Of Wisdom",
+     "name": "Hedgewitch Assandras Rune of Wisdom",
      "icon": null,
      "divine": 1.12,
      "volume": 6.33,
@@ -5620,7 +5620,7 @@
     },
     {
      "id": "countess-seskes-rune-of-archery",
-     "name": "Countess Seskes Rune Of Archery",
+     "name": "Countess Seskes Rune of Archery",
      "icon": null,
      "divine": 1.0,
      "volume": 2.33,
@@ -5638,7 +5638,7 @@
     },
     {
      "id": "craiceanns-rune-of-warding",
-     "name": "Craiceanns Rune Of Warding",
+     "name": "Craiceanns Rune of Warding",
      "icon": null,
      "divine": 1.0,
      "volume": 1.5,
@@ -5674,7 +5674,7 @@
     },
     {
      "id": "thane-grannells-rune-of-mastery",
-     "name": "Thane Grannells Rune Of Mastery",
+     "name": "Thane Grannells Rune of Mastery",
      "icon": null,
      "divine": 1.0,
      "volume": 0.83,
@@ -5710,7 +5710,7 @@
     },
     {
      "id": "warding-rune-of-equinox",
-     "name": "Warding Rune Of Equinox",
+     "name": "Warding Rune of Equinox",
      "icon": null,
      "divine": 1.0,
      "volume": 0.67,
@@ -5728,7 +5728,7 @@
     },
     {
      "id": "warding-rune-of-reinforcement",
-     "name": "Warding Rune Of Reinforcement",
+     "name": "Warding Rune of Reinforcement",
      "icon": null,
      "divine": 1.0,
      "volume": 2.67,
@@ -5746,7 +5746,7 @@
     },
     {
      "id": "ancient-rune-of-the-titan",
-     "name": "Ancient Rune Of The Titan",
+     "name": "Ancient Rune of the Titan",
      "icon": null,
      "divine": 1.0,
      "volume": 0.17,
@@ -5818,7 +5818,7 @@
     },
     {
      "id": "rune-of-accumulation",
-     "name": "Rune Of Accumulation",
+     "name": "Rune of Accumulation",
      "icon": null,
      "divine": 1.0,
      "volume": 0.17,
@@ -5836,7 +5836,7 @@
     },
     {
      "id": "rune-of-the-hunt",
-     "name": "Rune Of The Hunt",
+     "name": "Rune of the Hunt",
      "icon": null,
      "divine": 1.0,
      "volume": 0.33,
@@ -5854,7 +5854,7 @@
     },
     {
      "id": "the-greatwolfs-rune-of-claws",
-     "name": "The Greatwolfs Rune Of Claws",
+     "name": "The Greatwolfs Rune of Claws",
      "icon": null,
      "divine": 1.0,
      "volume": 1.17,
@@ -5872,7 +5872,7 @@
     },
     {
      "id": "warding-rune-of-annihilation",
-     "name": "Warding Rune Of Annihilation",
+     "name": "Warding Rune of Annihilation",
      "icon": null,
      "divine": 1.0,
      "volume": 0.33,
@@ -5890,7 +5890,7 @@
     },
     {
      "id": "warding-rune-of-protection",
-     "name": "Warding Rune Of Protection",
+     "name": "Warding Rune of Protection",
      "icon": null,
      "divine": 1.0,
      "volume": 0.33,
@@ -5908,7 +5908,7 @@
     },
     {
      "id": "rune-of-acrobatics",
-     "name": "Rune Of Acrobatics",
+     "name": "Rune of Acrobatics",
      "icon": null,
      "divine": 0.9507,
      "volume": 0.32,
@@ -5926,7 +5926,7 @@
     },
     {
      "id": "saqawals-rune-of-memory",
-     "name": "Saqawals Rune Of Memory",
+     "name": "Saqawals Rune of Memory",
      "icon": null,
      "divine": 0.9507,
      "volume": 0.63,
@@ -5944,7 +5944,7 @@
     },
     {
      "id": "rune-of-the-prism",
-     "name": "Rune Of The Prism",
+     "name": "Rune of the Prism",
      "icon": null,
      "divine": 0.8936,
      "volume": 0.6,
@@ -5980,7 +5980,7 @@
     },
     {
      "id": "courtesan-mannans-rune-of-cruelty",
-     "name": "Courtesan Mannans Rune Of Cruelty",
+     "name": "Courtesan Mannans Rune of Cruelty",
      "icon": null,
      "divine": 0.75,
      "volume": 1.0,
@@ -5998,7 +5998,7 @@
     },
     {
      "id": "rune-of-consistency",
-     "name": "Rune Of Consistency",
+     "name": "Rune of Consistency",
      "icon": null,
      "divine": 0.6591,
      "volume": 0.33,
@@ -6016,7 +6016,7 @@
     },
     {
      "id": "farruls-rune-of-the-chase",
-     "name": "Farruls Rune Of The Chase",
+     "name": "Farruls Rune of the Chase",
      "icon": null,
      "divine": 0.6084,
      "volume": 3.14,
@@ -6034,7 +6034,7 @@
     },
     {
      "id": "warding-rune-of-heart",
-     "name": "Warding Rune Of Heart",
+     "name": "Warding Rune of Heart",
      "icon": null,
      "divine": 0.5019,
      "volume": 0.42,
@@ -6052,7 +6052,7 @@
     },
     {
      "id": "ancient-rune-of-the-horde",
-     "name": "Ancient Rune Of The Horde",
+     "name": "Ancient Rune of the Horde",
      "icon": null,
      "divine": 0.5,
      "volume": 0.17,
@@ -6070,7 +6070,7 @@
     },
     {
      "id": "fenumus-rune-of-agony",
-     "name": "Fenumus Rune Of Agony",
+     "name": "Fenumus Rune of Agony",
      "icon": null,
      "divine": 0.5,
      "volume": 1.0,
@@ -6088,7 +6088,7 @@
     },
     {
      "id": "ancient-rune-of-dueling",
-     "name": "Ancient Rune Of Dueling",
+     "name": "Ancient Rune of Dueling",
      "icon": null,
      "divine": 0.5,
      "volume": 0.17,
@@ -6106,7 +6106,7 @@
     },
     {
      "id": "ancient-rune-of-witchcraft",
-     "name": "Ancient Rune Of Witchcraft",
+     "name": "Ancient Rune of Witchcraft",
      "icon": null,
      "divine": 0.5,
      "volume": 0.17,
@@ -6160,7 +6160,7 @@
     },
     {
      "id": "warding-rune-of-hollowing",
-     "name": "Warding Rune Of Hollowing",
+     "name": "Warding Rune of Hollowing",
      "icon": null,
      "divine": 0.5,
      "volume": 0.17,
@@ -6178,7 +6178,7 @@
     },
     {
      "id": "warding-rune-of-disintegration",
-     "name": "Warding Rune Of Disintegration",
+     "name": "Warding Rune of Disintegration",
      "icon": null,
      "divine": 0.4809,
      "volume": 0.16,
@@ -6196,7 +6196,7 @@
     },
     {
      "id": "rune-of-reach",
-     "name": "Rune Of Reach",
+     "name": "Rune of Reach",
      "icon": null,
      "divine": 0.4568,
      "volume": 0.15,
@@ -6214,7 +6214,7 @@
     },
     {
      "id": "thane-lelds-rune-of-spring",
-     "name": "Thane Lelds Rune Of Spring",
+     "name": "Thane Lelds Rune of Spring",
      "icon": null,
      "divine": 0.4563,
      "volume": 0.08,
@@ -6232,7 +6232,7 @@
     },
     {
      "id": "warding-rune-of-nourishment",
-     "name": "Warding Rune Of Nourishment",
+     "name": "Warding Rune of Nourishment",
      "icon": null,
      "divine": 0.4,
      "volume": 0.33,
@@ -6250,7 +6250,7 @@
     },
     {
      "id": "ancient-rune-of-detonation",
-     "name": "Ancient Rune Of Detonation",
+     "name": "Ancient Rune of Detonation",
      "icon": null,
      "divine": 0.3803,
      "volume": 0.06,
@@ -6286,7 +6286,7 @@
     },
     {
      "id": "rune-of-renown",
-     "name": "Rune Of Renown",
+     "name": "Rune of Renown",
      "icon": null,
      "divine": 0.3803,
      "volume": 0.19,
@@ -6304,7 +6304,7 @@
     },
     {
      "id": "craiceanns-rune-of-recovery",
-     "name": "Craiceanns Rune Of Recovery",
+     "name": "Craiceanns Rune of Recovery",
      "icon": null,
      "divine": 0.3346,
      "volume": 0.28,
@@ -6322,7 +6322,7 @@
     },
     {
      "id": "fenumus-rune-of-spinning",
-     "name": "Fenumus Rune Of Spinning",
+     "name": "Fenumus Rune of Spinning",
      "icon": null,
      "divine": 0.3043,
      "volume": 1.17,
@@ -6340,7 +6340,7 @@
     },
     {
      "id": "greater-rune-of-nobility",
-     "name": "Greater Rune Of Nobility",
+     "name": "Greater Rune of Nobility",
      "icon": null,
      "divine": 0.3042,
      "volume": 0.05,
@@ -6376,7 +6376,7 @@
     },
     {
      "id": "warding-rune-of-stability",
-     "name": "Warding Rune Of Stability",
+     "name": "Warding Rune of Stability",
      "icon": null,
      "divine": 0.2282,
      "volume": 0.08,
@@ -6394,7 +6394,7 @@
     },
     {
      "id": "breath-of-aldur",
-     "name": "Breath Of Aldur",
+     "name": "Breath of Aldur",
      "icon": null,
      "divine": 0.2222,
      "volume": 0.67,
@@ -6412,7 +6412,7 @@
     },
     {
      "id": "saqawals-rune-of-erosion",
-     "name": "Saqawals Rune Of Erosion",
+     "name": "Saqawals Rune of Erosion",
      "icon": null,
      "divine": 0.2164,
      "volume": 0.07,
@@ -6430,7 +6430,7 @@
     },
     {
      "id": "fenumus-rune-of-draining",
-     "name": "Fenumus Rune Of Draining",
+     "name": "Fenumus Rune of Draining",
      "icon": null,
      "divine": 0.1667,
      "volume": 0.17,
@@ -6448,7 +6448,7 @@
     },
     {
      "id": "thane-myrks-rune-of-summer",
-     "name": "Thane Myrks Rune Of Summer",
+     "name": "Thane Myrks Rune of Summer",
      "icon": null,
      "divine": 0.1667,
      "volume": 0.17,
@@ -6466,7 +6466,7 @@
     },
     {
      "id": "farruls-rune-of-the-hunt",
-     "name": "Farruls Rune Of The Hunt",
+     "name": "Farruls Rune of the Hunt",
      "icon": null,
      "divine": 0.1396,
      "volume": 0.42,
@@ -6538,7 +6538,7 @@
     },
     {
      "id": "ancient-rune-of-animosity",
-     "name": "Ancient Rune Of Animosity",
+     "name": "Ancient Rune of Animosity",
      "icon": null,
      "divine": 0.07605,
      "volume": 0.01,
@@ -6574,7 +6574,7 @@
     },
     {
      "id": "ire-of-aldur",
-     "name": "Ire Of Aldur",
+     "name": "Ire of Aldur",
      "icon": null,
      "divine": 0.07605,
      "volume": 0.05,
@@ -6592,7 +6592,7 @@
     },
     {
      "id": "farruls-rune-of-grace",
-     "name": "Farruls Rune Of Grace",
+     "name": "Farruls Rune of Grace",
      "icon": null,
      "divine": 0.0559,
      "volume": 0.04,
@@ -6664,7 +6664,7 @@
     },
     {
      "id": "ancient-rune-of-splinters",
-     "name": "Ancient Rune Of Splinters",
+     "name": "Ancient Rune of Splinters",
      "icon": null,
      "divine": 0.03005,
      "volume": 0.02,
@@ -6736,7 +6736,7 @@
     },
     {
      "id": "passion-of-aldur",
-     "name": "Passion Of Aldur",
+     "name": "Passion of Aldur",
      "icon": null,
      "divine": 0.00962,
      "volume": 0.0,
@@ -6826,7 +6826,7 @@
     },
     {
      "id": "warding-rune-of-symbiosis",
-     "name": "Warding Rune Of Symbiosis",
+     "name": "Warding Rune of Symbiosis",
      "icon": null,
      "divine": 0.00321,
      "volume": 0.0,
@@ -6862,7 +6862,7 @@
     },
     {
      "id": "ancient-rune-of-control",
-     "name": "Ancient Rune Of Control",
+     "name": "Ancient Rune of Control",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -6880,7 +6880,7 @@
     },
     {
      "id": "ancient-rune-of-retaliation",
-     "name": "Ancient Rune Of Retaliation",
+     "name": "Ancient Rune of Retaliation",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -6898,7 +6898,7 @@
     },
     {
      "id": "thane-girts-rune-of-wildness",
-     "name": "Thane Girts Rune Of Wildness",
+     "name": "Thane Girts Rune of Wildness",
      "icon": null,
      "divine": 0.0024,
      "volume": 0.0,
@@ -7302,7 +7302,7 @@
     },
     {
      "id": "call-of-the-shadows",
-     "name": "Call Of The Shadows",
+     "name": "Call of the Shadows",
      "icon": null,
      "divine": 0.7224,
      "volume": 377.8,
@@ -8751,5 +8751,5 @@
    "listing": true
   }
  ],
- "updated": "2026-12-03T22:14+07:00"
+ "updated": "2026-12-03T22:15+07:00"
 }

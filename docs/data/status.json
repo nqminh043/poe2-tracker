@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:14+07:00",
+ "updated": "2026-12-03T22:16+07:00",
  "sources": {
   "poe.ninja Currency": "ok (50 món)",
   "poe.ninja Omen": "ok (39 món)",
@@ -18,14 +18,13 @@
   "YouTube @Zizaran": "ok (10 video PoE 2 mới)",
   "YouTube @Palsteron": "ok (2 video PoE 2 mới)",
   "YouTube @ghazzytv": "ok (12 video PoE 2 mới)",
-  "YouTube @Mathil1": "lỗi: https://www.youtube.com/@Mathil1: HTTP Error 404: Not Found",
   "YouTube @Pohx": "ok (0 video PoE 2 mới)",
   "YouTube @Goratha": "ok (0 video PoE 2 mới)",
   "YouTube @Lolcohol": "ok (11 video PoE 2 mới)",
   "YouTube @snoobae": "ok (0 video PoE 2 mới)",
   "YouTube @tytykiller": "ok (0 video PoE 2 mới)",
   "YouTube @Ventrua": "ok (2 video PoE 2 mới)",
-  "Tin: Reddit r/PathOfExile2 (nổi bật trong tuần)": "lỗi: https://www.reddit.com/r/PathOfExile2/top/.rss?t=week: HTTP Error 429: Too Many Requests",
-  "Tin: Tin chính thức GGG": "ok (0 tin)"
+  "Tin: Reddit r/PathOfExile2 (nổi bật trong tuần)": "lỗi: https://www.reddit.com/r/PathOfExile2/top/.rss?t=week: HTTP Error 404: Not Found",
+  "Tin: Tin chính thức GGG (cả PoE 1 và PoE 2)": "ok (15 tin)"
  }
 }
