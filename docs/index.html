@@ -46,8 +46,19 @@ h2{font-size:17px;margin:20px 0 8px}
 .k-phase{background:var(--surface2)}
 .alist{margin:4px 0 6px;padding-left:18px}
 .alist li{margin:3px 0}
-.rate{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
-.rate .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.ratebox{border:2px solid var(--accent);background:linear-gradient(180deg,var(--accent-soft),var(--surface) 70%)}
+.curs{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.cur{display:flex;align-items:center;gap:8px}
+.cur img{flex:none}
+.cur .num{font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.cur .cn{font-size:13px;color:var(--muted);font-weight:600}
+.cur.dv img{width:44px;height:44px}.cur.dv .num{font-size:40px;color:var(--accent)}.cur.dv .cn{color:var(--accent)}
+.cur.ch img{width:36px;height:36px}.cur.ch .num{font-size:32px}
+.cur.ex img{width:28px;height:28px}.cur.ex .num{font-size:22px;font-weight:700}
+.eq{font-size:24px;color:var(--muted);font-weight:300}
+.ratebox .sub{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.ratebox .rnote{margin:8px 0 0;font-weight:600}
+@media (max-width:600px){.cur.dv .num{font-size:34px}.cur.ch .num{font-size:27px}.cur.ex .num{font-size:19px}.cur.dv img{width:36px;height:36px}.cur.ch img{width:30px;height:30px}.cur.ex img{width:24px;height:24px}.curs{gap:4px 8px}.eq{font-size:20px}}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
@@ -196,9 +207,11 @@ const fmtTime = (iso) => { if (!iso) return "?"; const d = new Date(iso); const 
   return d.toLocaleTimeString("vi-VN", {...o, hour:"2-digit", minute:"2-digit"}) + " " + d.toLocaleDateString("vi-VN", {...o, day:"2-digit", month:"2-digit"}); };
 let market = null, group = 0, vtag = "all", videos = [];
 
+const fmtNum = (x) => x >= 100 ? Math.round(x).toString() : x >= 10 ? x.toFixed(1) : x.toFixed(2);
 function price(div) {
-  const ex = market && market.exalted_per_divine;
-  if (div >= 1) return div.toFixed(div >= 100 ? 0 : 1) + " Div";
+  const ex = market && market.exalted_per_divine, ch = market && market.chaos_per_divine;
+  if (div >= 1) return fmtNum(div) + " Div";
+  if (ch && div * ch >= 1) return fmtNum(div * ch) + " Chaos";
   if (ex) { const e = div * ex; return (e >= 10 ? e.toFixed(0) : e >= 1 ? e.toFixed(1) : e.toFixed(2)) + " Ex"; }
   return div.toFixed(3) + " Div";
 }
@@ -221,10 +234,14 @@ function renderAdvice(adv, hist) {
   let rate = "";
   if (ex) {
     const h = (hist || []).slice(-8 * 14).map(x => x.ex);
-    rate = `<div class="card rate"><div><div class="meta">1 Divine =</div><div class="big">${Math.round(ex)} Exalted</div>
-      ${market.chaos_per_divine ? `<div class="meta">= ${market.chaos_per_divine.toFixed(2)} Chaos</div>` : ""}</div>
-      ${h.length > 2 ? `<div><div class="meta">Divine/Exalted 14 ngày qua</div>${spark(h, 220, 50).replace('class="spark"', 'style="width:220px;height:50px"')}</div>` : ""}
-      ${rateNote ? `<p style="flex-basis:100%">${rateNote}</p>` : ""}</div>`;
+    const ch = market.chaos_per_divine;
+    const icon = (id) => { const it = (market.groups[0] && market.groups[0].items || []).find(i => i.id === id); return it && it.icon ? `<img src="${esc(it.icon)}" alt="" onerror="this.remove()">` : ""; };
+    const tile = (cls, id, num, name) => `<div class="cur ${cls}">${icon(id)}<div><div class="num">${num}</div><div class="cn">${name}</div></div></div>`;
+    rate = `<div class="card ratebox">
+      <div class="curs">${tile("dv", "divine", "1", "Divine")}<span class="eq">=</span>${ch ? tile("ch", "chaos", ch.toFixed(2), "Chaos") + '<span class="eq">=</span>' : ""}${tile("ex", "exalted", Math.round(ex), "Exalted")}</div>
+      ${ch ? `<p class="sub">1 Chaos = ${fmtNum(ex / ch)} Exalted</p>` : ""}
+      ${rateNote ? `<p class="rnote">${rateNote}</p>` : ""}
+      ${h.length > 2 ? `<div class="sub">Divine tính bằng Exalted, 14 ngày qua ${spark(h, 220, 40).replace('class="spark"', 'style="width:100%;max-width:320px;height:40px;display:block"')}</div>` : ""}</div>`;
   }
   $("#rateCard").innerHTML = rate;
   const all = (adv && adv.items || []).filter(a => a.kind !== "rate" || !ex);

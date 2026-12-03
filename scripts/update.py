@@ -144,9 +144,15 @@ def fmt_pct(x: float | None) -> str:
     return "?" if x is None else f"{x:+.0f}%"
 
 
+CHAOS_PER_DIV: float | None = None  # đặt khi lấy giá, để ghi giá theo thứ tự Divine > Chaos > Exalted
+
+
 def fmt_price(div: float, ex_per_div: float | None) -> str:
     if div >= 1:
         return f"{div:.1f} Divine"
+    if CHAOS_PER_DIV and div * CHAOS_PER_DIV >= 1:
+        c = div * CHAOS_PER_DIV
+        return f"{c:.1f} Chaos" if c < 100 else f"{c:.0f} Chaos"
     if ex_per_div:
         ex = div * ex_per_div
         return f"{ex:.0f} Exalted" if ex >= 1 else f"{ex:.2f} Exalted"
@@ -314,9 +320,7 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
             change = (ex / ref["ex"] - 1) * 100
         elif exalted_line and exalted_line.get("change_24h") is not None:
             change = -exalted_line["change_24h"]
-        text = f"1 Divine = {ex:.0f} Exalted"
-        if market.get("chaos_per_divine"):
-            text += f" = {market['chaos_per_divine']:.2f} Chaos"
+        text = f"1 Divine = {market['chaos_per_divine']:.2f} Chaos = {ex:.0f} Exalted" if market.get("chaos_per_divine") else f"1 Divine = {ex:.0f} Exalted"
         if change is not None and abs(change) >= 3:
             if change > 0:
                 note = f"Divine tăng {change:.0f}% so với Exalted trong 24 giờ: nếu cần mua đồ bằng Exalted, đổi Divine lúc này có lợi."
@@ -495,7 +499,7 @@ def build_prompt(market: dict, advice: list, videos: list) -> str:
         f"League: {market['league']} ({market.get('note', '')}). Thời điểm: {now_vn():%d/%m/%Y %H:%M} (giờ Việt Nam).",
     ]
     if ex:
-        lines.append(f"Tỷ giá: 1 Divine = {ex:.0f} Exalted, = {market.get('chaos_per_divine') or 0:.1f} Chaos.")
+        lines.append(f"Tỷ giá: 1 Divine = {market.get('chaos_per_divine') or 0:.2f} Chaos = {ex:.0f} Exalted.")
     for g in market["groups"]:
         top = g["items"][:8]
         if not top:
@@ -539,6 +543,8 @@ def main() -> int:
         try:
             market = fetch_market(src, lg["id"], status, f" [{lg['label']}]")
             market.update({"slug": slug, "note": lg["note"], "updated": now_vn().isoformat(timespec="minutes")})
+            global CHAOS_PER_DIV
+            CHAOS_PER_DIV = market.get("chaos_per_divine")
             hist = update_history(market, slug)
             age = league_age(settings, lg["id"]) if slug == "season" else None
             advice = build_advice(market, hist, settings, age)
