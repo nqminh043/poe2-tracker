@@ -41,5 +41,5 @@ jobs:
           git add docs/data docs/filters
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật dữ liệu $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
-          git pull --rebase --autostash origin main
+          git pull --rebase --autostash -X theirs origin main
           git push

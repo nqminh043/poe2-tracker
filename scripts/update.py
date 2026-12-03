@@ -322,7 +322,7 @@ def scout_meta(src: Source, league: str, status: dict) -> dict:
         cats = src.json(f"{SCOUT}/Leagues/{q}/Items/Categories").get("CurrencyCategories") or []
         n = 0
         for c in cats:
-            d = src.json(f"{SCOUT}/Leagues/{q}/Currencies/ByCategory?category={urllib.parse.quote(c.get('ApiId') or '')}&perPage=200&dataPoints=1&frequencyHours=24")
+            d = src.json(f"{SCOUT}/Leagues/{q}/Currencies/ByCategory?category={urllib.parse.quote(c.get('ApiId') or '')}&perPage=200&dataPoints=8&frequencyHours=24")
             for it in d.get("Items") or []:
                 if it.get("ApiId"):
                     cache[it["ApiId"]] = {"name": it.get("Text"), "icon": (it.get("IconUrl") or "").replace("com//", "com/")}
