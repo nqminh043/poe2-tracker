@@ -1,6 +1,7 @@
 {
- "updated": "2026-12-03T22:35+07:00",
+ "updated": "2026-12-03T22:40+07:00",
  "sources": {
+  "poe2scout (tên + icon)": "lỗi: https://api.poe2scout.com/poe2/Leagues/Forbidden%20Rites/Currencies/ByCategory?category=currency&perPage=200&dataPoints=1&frequencyHours=24: HTTP Error 400: Bad Request (dùng bản lưu)",
   "poe.ninja [Forbidden Rites] Currency": "ok (50 món)",
   "poe.ninja [Forbidden Rites] Omen": "ok (39 món)",
   "poe.ninja [Forbidden Rites] Essence": "ok (54 món)",
@@ -39,6 +40,6 @@
   "YouTube @Ventrua": "ok (2 video PoE 2 mới)",
   "Tin: Reddit r/PathOfExile2 (nổi bật trong tuần)": "lỗi: https://www.reddit.com/r/PathOfExile2/top/.rss?t=week: HTTP Error 429: Too Many Requests",
   "Tin: Tin chính thức GGG (cả PoE 1 và PoE 2)": "ok (15 tin)",
-  "Thông báo Discord": "ok (đã gửi 1 mục)"
+  "Thông báo Discord": "ok (không có gì mới)"
  }
 }
