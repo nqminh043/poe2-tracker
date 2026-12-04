@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:34+07:00",
+ "updated": "2026-12-04T11:36+07:00",
  "items": [
   {
    "icon": "🚀",
@@ -14,14 +14,14 @@
    "text": "Xesht's Reliquary Key tăng 205% trong 24 giờ, giờ khoảng 149.5 Divine."
   },
   {
-   "icon": "👥",
-   "text": "Nhóm Facebook: PoE 2 bản 1.0 mở lúc 3h sáng 12/12 (giờ VN). Patch notes dự kiến ra khoảng 1 tuần trước ngày mở (theo bình luận trong nhóm, chưa có nguồn chính thức).",
-   "url": "#news"
-  },
-  {
    "icon": "📰",
    "text": "Tin chính thức mới nhất: Path of Exile 2 Full Release - Hotswapping and Improvements to Pause",
    "url": "https://store.steampowered.com/news/app/2694490/view/698783137904198435"
+  },
+  {
+   "icon": "▶️",
+   "text": "Video nên xem: Save money in POE2 with this guide! (Zizaran)",
+   "url": "https://www.youtube.com/watch?v=Uw7D54ez4yc"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:34+07:00",
+ "updated": "2026-12-04T11:36+07:00",
  "sources": {
   "poe2scout (tên + icon)": "ok (638 món)",
   "poe.ninja [Forbidden Rites] Currency": "ok (52 món)",
@@ -40,12 +40,8 @@
   "YouTube @Ventrua": "ok (2 video PoE 2 mới)",
   "Tin: Tin chính thức PoE 2 trên Steam (patch notes, thông báo)": "ok (9 tin PoE 2)",
   "Tin: Tin chính thức GGG": "ok (0 tin PoE 2)",
-  "Tin: Reddit r/PathOfExile2 (nổi bật hôm nay)": "lỗi: not well-formed (invalid token): line 25, column 150",
-  "Tin: Reddit r/PathOfExile2 (nổi bật trong tuần)": "lỗi: not well-formed (invalid token): line 25, column 150",
-  "Tin: Reddit r/pathofexile2builds (build nổi bật)": "lỗi: not well-formed (invalid token): line 25, column 150",
   "Tin: Báo game (Google News)": "ok (13 tin PoE 2)",
   "Tin: Báo game tiếng Việt (Google News)": "ok (1 tin PoE 2)",
-  "Tin: Maxroll (guide PoE 2)": "lỗi: https://maxroll.gg/poe2/feed: HTTP Error 404: Not Found",
-  "Thông báo Discord": "ok (đã gửi 2 mục)"
+  "Thông báo Discord": "ok (không có gì mới)"
  }
 }
