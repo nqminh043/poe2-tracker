@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import email.utils
 import json
 import os
 import re
@@ -597,7 +598,13 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
         name, url = parts[0], parts[1] if len(parts) > 1 else ""
         only2 = len(parts) > 2 and "poe2" in parts[2].lower()
         try:
-            root = ET.fromstring(src.text(url))
+            try:
+                raw = src.text(url)
+            except Exception:  # noqa: BLE001 - Reddit hay chặn máy GitHub: thử old.reddit.com
+                if "www.reddit.com" not in url:
+                    raise
+                raw = src.text(url.replace("www.reddit.com", "old.reddit.com"))
+            root = ET.fromstring(raw)
             n = 0
             entries = root.findall(".//item") or root.findall("a:entry", ATOM)
             for e in entries[:15]:
@@ -614,10 +621,22 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                 items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip(),
                               "points": points_of(desc), "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
                 n += 1
-            status[f"Tin: {name}"] = f"ok ({n} tin)"
+            status[f"Tin: {name}"] = f"ok ({n} tin PoE 2)"
         except Exception as e:  # noqa: BLE001
             status[f"Tin: {name}"] = f"lỗi: {e}"
-    return items
+    for it in items:  # chuẩn hoá ngày về giờ VN để xếp tin mới lên đầu
+        d = it.get("date", "")
+        try:
+            t = email.utils.parsedate_to_datetime(d) if "," in d[:5] or re.match(r"\w{3}, ", d) else dt.datetime.fromisoformat(d.replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            it["date"] = t.astimezone(VN_TZ).isoformat(timespec="minutes")
+        except (TypeError, ValueError, IndexError):
+            it["date"] = ""
+    seen = set()
+    items = [i for i in items if not (i["url"] in seen or seen.add(i["url"]))]
+    items.sort(key=lambda i: i["date"], reverse=True)
+    return items[:60]
 
 
 # ---------------------------------------------------------------- hôm nay nên biết
