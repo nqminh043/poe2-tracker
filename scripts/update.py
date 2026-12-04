@@ -51,7 +51,7 @@ STASH_TYPES = [
 
 # Từ khoá phân loại video
 VIDEO_TAGS = [
-    ("build", "Build", r"build|starter|league start|guide|tier list|class|ascendan|bossing|mapper"),
+    ("build", "Build", r"build|starter|league start|build guide|tier list|ascendan|bossing|mapper"),
     ("farm", "Farm", r"farm|atlas|strateg|tablet|waystone|currency|profit|div(ine)?s? ?(/|per) ?h|money|juice|mapping"),
     ("craft", "Craft", r"craft|omen|essence|recomb|fractur|corrupt"),
     ("news", "Tin tức", r"patch|notes|news|reveal|announce|nerf|buff|hotfix|1\.0|0\.\d"),
@@ -59,7 +59,7 @@ VIDEO_TAGS = [
 VIDEO_TAGS.append(("market", "Thị trường", r"price|econom|market|trade|trading|flip|divine orb|exalted orb"))
 LV_BEGIN = re.compile(r"beginner|new player|starter|league start|for new|easy|simple|budget|cheap|ssf|step by step|how to|explained|basics|tips|người mới|cơ bản", re.I)
 LV_ADV = re.compile(r"advanced|min.?max|mirror|juic|pinnacle|uber|deep dive|math|endgame|100\+? ?div|optimi|theorycraft|nâng cao", re.I)
-SKIP_LINE = re.compile(r"https?://|www\.|subscribe|patreon|discord|twitch|twitter|instagram|tiktok|merch|sponsor|affiliate|code |^#|^\d{1,2}:\d{2}|follow me|join the|membership|music|epidemic|♬|song:|credits|gear i use|my pc|my setup|channel member|^chapters|^timestamps|^-+$|^\W*$", re.I)
+SKIP_LINE = re.compile(r"https?://|www\.|subscribe|patreon|discord|twitch|twitter|instagram|tiktok|merch|sponsor|affiliate|code |^#|^\d{1,2}:\d{2}|follow me|join the|membership|music|epidemic|♬|song:|credits|gear i use|my pc|my setup|channel member|^chapters|^timestamps|^-+$|^\W*$|e-?mail|business|inquir|contact|►|_{3,}|@\w+\.\w", re.I)
 
 
 def level_of(text: str) -> str:
@@ -198,6 +198,14 @@ def pick_leagues(src: Source, settings: dict) -> list[dict]:
     hc = bool(settings.get("hardcore"))
     perm = "Hardcore" if hc else "Standard"
     season = settings.get("league") if settings.get("league") in ids else None
+    if not season:  # league mới nhất đã mở (theo league_start) mà poe.ninja đã có, ví dụ league của bản 1.0
+        today = now_vn().date().isoformat()
+        started = sorted(((d, n) for n, d in (settings.get("league_start") or {}).items() if str(d) <= today), reverse=True)
+        for _, name in started:
+            lid = ("HC " + name) if hc else name
+            if lid in ids:
+                season = lid
+                break
     if not season:
         for lid in ids:  # poe.ninja đặt league mùa hiện tại lên đầu
             is_hc = lid.startswith("HC ") or lid == "Hardcore"
@@ -390,6 +398,29 @@ def update_history(market: dict, slug: str) -> list:
 
 # ---------------------------------------------------------------- lời khuyên theo quy tắc
 
+def divine_change_24h(market: dict, hist: list) -> float | None:
+    """% thay đổi giá Divine tính bằng Exalted trong 24 giờ (dương = Divine đắt lên).
+    Dùng chung cho "Hôm nay nên biết" và thẻ tỷ giá để hai chỗ không bao giờ ghi ngược nhau."""
+    ex = market.get("exalted_per_divine")
+    if not ex:
+        return None
+    cutoff = now_vn() - dt.timedelta(days=1)
+    ref = None
+    for h in hist:
+        try:
+            if h.get("ex") and dt.datetime.fromisoformat(h["t"]) <= cutoff:
+                ref = h
+        except (KeyError, ValueError):
+            continue
+    # chỉ dùng lịch sử của trang khi mốc so sánh không quá cũ (≤ 30 giờ trước)
+    if ref and now_vn() - dt.datetime.fromisoformat(ref["t"]) <= dt.timedelta(hours=30):
+        return round((ex / ref["ex"] - 1) * 100, 1)
+    line = next((i for g in market.get("groups", []) if g["type"] == "Currency" for i in g["items"] if i["id"] == "exalted"), None)
+    if line and line.get("change_24h") is not None:
+        return round(-line["change_24h"], 1)  # Exalted rẻ đi = Divine đắt lên
+    return None
+
+
 def league_age(settings: dict, league: str) -> int | None:
     base = league.removeprefix("HC ").strip()
     start = (settings.get("league_start") or {}).get(base)
@@ -422,6 +453,16 @@ def phase_advice(age: int | None) -> dict | None:
     return {"title": f"Ngày thứ {age + 1} của league", "text": t + " (kinh nghiệm chung, không phải số liệu)"}
 
 
+def move_dir(it: dict, a24: float, a7: float) -> str | None:
+    """Hướng biến động mạnh của một món: ưu tiên 24 giờ, rồi mới tới 7 ngày (giống badge trên trang)."""
+    c24, c7 = it.get("change_24h"), it.get("change_7d")
+    if c24 is not None and abs(c24) >= a24:
+        return "up" if c24 > 0 else "down"
+    if c7 is not None and abs(c7) >= a7:
+        return "up" if c7 > 0 else "down"
+    return None
+
+
 def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> list[dict]:
     adv: list[dict] = []
     ex = market.get("exalted_per_divine")
@@ -435,17 +476,7 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
 
     # 1. Tỷ giá Divine ↔ Exalted
     if ex:
-        ref = None
-        cutoff = now_vn() - dt.timedelta(days=1)
-        for h in hist:
-            if dt.datetime.fromisoformat(h["t"]) <= cutoff:
-                ref = h
-        exalted_line = next((i for g in market["groups"] if g["type"] == "Currency" for i in g["items"] if i["id"] == "exalted"), None)
-        change = None
-        if ref and ref.get("ex"):
-            change = (ex / ref["ex"] - 1) * 100
-        elif exalted_line and exalted_line.get("change_24h") is not None:
-            change = -exalted_line["change_24h"]
+        change = market.get("divine_change_24h")
         text = f"1 Divine = {market['chaos_per_divine']:.2f} Chaos = {ex:.0f} Exalted" if market.get("chaos_per_divine") else f"1 Divine = {ex:.0f} Exalted"
         if change is not None and abs(change) >= 3:
             if change > 0:
@@ -464,11 +495,11 @@ def build_advice(market: dict, hist: list, settings: dict, age: int | None) -> l
         for it in g["items"]:
             if it["volume"] < min_vol or it["divine"] <= 0 or it["id"] == market.get("primary"):
                 continue
-            c24, c7 = it.get("change_24h"), it.get("change_7d")
-            if (c24 is not None and c24 >= a24) or (c7 is not None and c7 >= a7):
-                risers.append((max(c24 or 0, (c7 or 0) / 2), it, g))
-            if (c24 is not None and c24 <= -a24) or (c7 is not None and c7 <= -a7):
-                fallers.append((min(c24 or 0, (c7 or 0) / 2), it, g))
+            d = move_dir(it, a24, a7)
+            if d == "up":
+                risers.append((max(it.get("change_24h") or 0, (it.get("change_7d") or 0) / 2), it, g))
+            elif d == "down":
+                fallers.append((min(it.get("change_24h") or 0, (it.get("change_7d") or 0) / 2), it, g))
     risers.sort(key=lambda x: -x[0])
     fallers.sort(key=lambda x: x[0])
     def line(it):
@@ -588,6 +619,8 @@ def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
     seen = set()
     videos = [v for v in videos if not (v["id"] in seen or seen.add(v["id"]))]
     videos.sort(key=lambda v: v["published"], reverse=True)
+    seen_t = set()  # cùng kênh đăng lại cùng tiêu đề (stream hằng ngày): chỉ giữ bản mới nhất
+    videos = [v for v in videos if not ((v["channel"], v["title"].lower()) in seen_t or seen_t.add((v["channel"], v["title"].lower())))]
     return videos
 
 
@@ -615,10 +648,15 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                     link = le.get("href") if le is not None else ""
                 date = e.findtext("pubDate") or e.findtext("a:updated", namespaces=ATOM) or e.findtext("a:published", namespaces=ATOM) or ""
                 desc = e.findtext("description") or e.findtext("a:summary", namespaces=ATOM) or e.findtext("a:content", namespaces=ATOM) or ""
+                source = name
+                if "news.google.com" in url:  # tiêu đề dạng "… - Polygon.com": tách tên báo ra
+                    m = re.match(r"(.+?)\s+-\s+([^-]{2,40})$", title)
+                    if m:
+                        title, source = m.group(1).strip(), re.sub(r"\.(com|net|org)$", "", m.group(2).strip())
                 both = title + " " + desc[:600]
                 if (POE1_RE.search(both) and not POE2_RE.search(title)) or (only2 and not POE2_RE.search(both)):
                     continue  # bỏ tin chỉ về PoE 1
-                items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip(),
+                items.append({"source": source, "title": title, "url": link.strip(), "date": date.strip(),
                               "points": [x for x in points_of(desc) if title[:35].lower() not in x.lower()],
                               "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
                 n += 1
@@ -640,6 +678,56 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
     return items[:60]
 
 
+# ---------------------------------------------------------------- Reddit (lấy sẵn, vì trình duyệt hay bị Reddit chặn)
+
+REDDIT_LISTS = [  # (mã, subreddit, khoảng thời gian, điểm tối thiểu) — khớp RD_SUBS trong index.html
+    ("day", "PathOfExile2", "day", 100),
+    ("week", "PathOfExile2", "week", 500),
+    ("builds", "pathofexile2builds", "week", 50),
+]
+REDDIT_P1 = re.compile(r"path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b", re.I)
+
+
+def reddit_posts(sub: str, t: str) -> list[dict]:
+    """Thử lần lượt vài địa chỉ của Reddit; địa chỉ nào trả lời được thì dùng."""
+    last = None
+    for host in ("www.reddit.com", "old.reddit.com", "api.reddit.com"):
+        url = f"https://{host}/r/{sub}/top.json?t={t}&limit=25&raw_json=1" if host != "api.reddit.com" else f"https://{host}/r/{sub}/top?t={t}&limit=25&raw_json=1"
+        try:
+            d = json.loads(http_get(url, "application/json", tries=1))
+            return [c["data"] for c in d["data"]["children"]]
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(str(last)[:120])
+
+
+def fetch_reddit(status: dict) -> None:
+    """Ghi docs/data/reddit.json. Lỗi thì giữ bản cũ để trang vẫn có bài để đọc."""
+    path = OUT / "reddit.json"
+    data = load_json(path, {"lists": {}})
+    ok = 0
+    for key, sub, t, min_score in REDDIT_LISTS:
+        try:
+            posts = reddit_posts(sub, t)
+        except Exception as e:  # noqa: BLE001
+            status[f"Reddit r/{sub} ({t})"] = f"lỗi: {e} (trang dùng bản lấy trước đó, nếu có)"
+            continue
+        keep = []
+        for d in posts:
+            if d.get("stickied") or d.get("over_18") or REDDIT_P1.search(d.get("title", "")) or (d.get("score") or 0) < min_score:
+                continue
+            thumb = d.get("thumbnail") or ""
+            keep.append({"title": d.get("title", ""), "url": "https://www.reddit.com" + d.get("permalink", ""),
+                         "score": d.get("score", 0), "comments": d.get("num_comments", 0),
+                         "flair": d.get("link_flair_text") or "", "thumb": thumb if thumb.startswith("https") else ""})
+        data["lists"][key] = {"updated": now_vn().isoformat(timespec="minutes"), "items": keep[:12]}
+        status[f"Reddit r/{sub} ({t})"] = f"ok ({len(keep)} bài)"
+        ok += 1
+    if ok:
+        data["updated"] = now_vn().isoformat(timespec="minutes")
+    save_json(path, data)
+
+
 # ---------------------------------------------------------------- hôm nay nên biết
 
 def build_today(results: dict, videos: list, news: list, settings: dict) -> list[dict]:
@@ -652,15 +740,16 @@ def build_today(results: dict, videos: list, news: list, settings: dict) -> list
         if dt.timedelta(0) < left < dt.timedelta(days=30):
             d, h = left.days, left.seconds // 3600
             items.append({"icon": "🚀", "text": f"{nl.get('name', 'Mùa mới')} mở lúc {t.astimezone(VN_TZ):%H:%M %d/%m} (giờ VN), còn {d} ngày {h} giờ. Chờ patch notes rồi hãy chốt build."})
+        elif dt.timedelta(days=-3) < left <= dt.timedelta(0):
+            items.append({"icon": "🚀", "text": f"{nl.get('name', 'Mùa mới')} đã mở lúc {t.astimezone(VN_TZ):%H:%M %d/%m}. Giá mấy ngày đầu thay đổi rất nhanh: bán sớm đồ nhặt được, đừng tích trữ."})
     except (KeyError, ValueError, TypeError):
         pass
     market = (results.get("season") or (None, None))[0]
     if market and market.get("groups"):
         ex = market.get("exalted_per_divine")
-        div = next((i for g in market["groups"] for i in g["items"] if i["id"] == market.get("primary")), None)
         if ex:
-            c = div.get("change_24h") if div else None
-            trend = "" if c is None else f", {'tăng' if c > 0 else 'giảm'} {abs(c):.0f}% trong 24 giờ" if abs(c) >= 1 else ", gần như không đổi trong 24 giờ"
+            c = market.get("divine_change_24h")
+            trend = "" if c is None else f", {'tăng' if c > 0 else 'giảm'} {abs(c):.0f}% so với 24 giờ trước" if abs(c) >= 3 else ", ổn định trong 24 giờ qua"
             items.append({"icon": "💱", "text": f"1 Divine = {ex:.0f} Exalted{trend} ({market['league']})."})
         min_vol = float(settings.get("min_volume_divine", 10))
         movers = [i for g in market["groups"] if not g.get("listing") for i in g["items"]
@@ -849,6 +938,7 @@ def main() -> int:
             global CHAOS_PER_DIV
             CHAOS_PER_DIV = market.get("chaos_per_divine")
             hist = update_history(market, slug)
+            market["divine_change_24h"] = divine_change_24h(market, hist)
             age = league_age(settings, lg["id"]) if slug == "season" else None
             advice = build_advice(market, hist, settings, age)
             save_json(OUT / f"market-{slug}.json", market)
@@ -867,6 +957,8 @@ def main() -> int:
             videos = old  # giữ danh sách cũ nếu YouTube lỗi
         save_json(OUT / "videos.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": videos})
     news = fetch_news(src, status) if not args.fixture else []
+    if not args.fixture:
+        fetch_reddit(status)
     if not args.fixture:
         old = load_json(OUT / "news.json", {}).get("items", [])
         save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old})

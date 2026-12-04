@@ -125,6 +125,7 @@ tr.hot-down td:first-child{box-shadow:inset 3px 0 0 var(--down)}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .badge.up{background:color-mix(in srgb,var(--up) 18%,transparent)}
 .badge.down{background:color-mix(in srgb,var(--down) 18%,transparent)}
+.lowv{opacity:.4}
 tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 .chart{width:100%;height:auto;display:block}
 .chart text{font-size:11px;fill:var(--muted)}
@@ -233,7 +234,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <div class="card today" id="todayBox" hidden></div>
   <p class="lgnote" id="advNote"></p>
   <div id="rateCard"></div>
-  <div id="adviceList"></div>
+  <div id="adviceList"><p class="empty">Đang tải lời khuyên…</p></div>
   <h2>Hỏi AI miễn phí</h2>
   <div class="card">
     <p>Muốn phân tích kỹ hơn? Bấm sao chép, rồi dán vào một AI chat miễn phí. Câu hỏi đã viết sẵn bằng tiếng Việt, kèm số liệu giá mới nhất.</p>
@@ -248,7 +249,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 </section>
 
 <section id="market">
-  <p class="lgnote" id="mktNote"></p>
+  <div class="lgnote" id="mktNote"></div>
   <div class="chips" id="groupChips"></div>
   <input type="search" id="q" placeholder="Tìm món, ví dụ: omen, essence, chaos">
   <table>
@@ -384,7 +385,7 @@ const TOOLS = [
 const TAGS = {all:"Tất cả", build:"Build", farm:"Farm", craft:"Craft", market:"Thị trường", news:"Tin tức"};
 const LV = {new: "🟢 Người mới", mid: "🟡 Trung bình", adv: "🔴 Nâng cao"};
 let vlv = "all";
-const lvBadge = (l) => l && LV[l] ? `<span class="tag lv-${l}">${LV[l]}</span>` : "";
+const lvBadge = (l) => l && l !== "mid" && LV[l] ? `<span class="tag lv-${l}">${LV[l]}</span>` : "";
 const ptsHtml = (pts, n = 3) => pts && pts.length ? `<ul class="pts">${pts.slice(0, n).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -440,7 +441,9 @@ function renderAdvice(adv, hist) {
 const TH = () => (market && market.thresholds) || {min_volume: 10, h24: 20, d7: 40};
 // bỏ qua món giao dịch quá ít (tính bằng Divine) để tránh % ảo
 const isHot = (it) => { const t = TH(); return (it.volume ?? 0) >= t.min_volume && ((it.change_24h != null && Math.abs(it.change_24h) >= t.h24) || (it.change_7d != null && Math.abs(it.change_7d) >= t.d7)); };
-const hotDir = (it) => ((it.change_24h ?? 0) + (it.change_7d ?? 0) / 2) >= 0 ? "up" : "down";
+const hotBy24 = (it) => it.change_24h != null && Math.abs(it.change_24h) >= TH().h24;
+const hotDir = (it) => (hotBy24(it) ? it.change_24h : (it.change_7d ?? 0)) >= 0 ? "up" : "down";
+const lowVol = (it, g) => !(g && g.listing) && (it.volume ?? 0) < TH().min_volume;
 let openRow = null;
 
 function bigChart(it) {
@@ -481,10 +484,11 @@ function renderMarket() {
     .sort((a, b) => Math.abs(b.change_24h ?? b.change_7d / 2) - Math.abs(a.change_24h ?? a.change_7d / 2));
   else pool = market.groups[group].items;
   const rows = pool.filter(it => !q || it.name.toLowerCase().includes(q)).slice(0, 150);
+  const gOf = new Map(); market.groups.forEach(g => g.items.forEach(i => gOf.set(i, g)));
   $("#rows").innerHTML = rows.map((it, k) => {
-    const hot = isHot(it), dir = hotDir(it);
-    return `<tr class="row ${hot ? "hot-" + dir : ""}" data-k="${k}"><td><span class="nm">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(it.name)}${hot ? `<span class="badge ${dir}">${dir === "up" ? "▲ tăng mạnh" : "▼ giảm mạnh"}</span>` : ""}</span></span></td>
-    <td>${price(it.divine)}</td><td>${pct(it.change_24h)}</td><td>${pct(it.change_7d)}</td><td class="hide-sm">${spark(it.spark)}</td></tr>`;
+    const hot = isHot(it), dir = hotDir(it), low = lowVol(it, gOf.get(it));
+    return `<tr class="row ${hot ? "hot-" + dir : ""}" data-k="${k}"><td><span class="nm">${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(it.name)}${hot ? `<span class="badge ${dir}">${dir === "up" ? "▲ tăng mạnh" : "▼ giảm mạnh"}${hotBy24(it) ? "" : " (7 ngày)"}</span>` : ""}</span></span></td>
+    <td>${price(it.divine)}</td>${low ? `<td class="lowv" title="Ít người giao dịch, % dễ nhảy ảo">${pct(it.change_24h)}</td><td class="lowv" title="Ít người giao dịch, % dễ nhảy ảo">${pct(it.change_7d)}</td>` : `<td>${pct(it.change_24h)}</td><td>${pct(it.change_7d)}</td>`}<td class="hide-sm">${spark(it.spark)}</td></tr>`;
   }).join("") || `<tr><td colspan="5" class="empty">${group === -1 ? "Không có món nào biến động mạnh." : "Không tìm thấy."}</td></tr>`;
   $("#rows")._items = rows; openRow = null;
 }
@@ -498,7 +502,7 @@ $("#rows").addEventListener("click", e => {
   openRow = tr;
 });
 
-const TR_STOP = new Set(("a an and are as at be by for from i in is it its me my of on or so the this to was with you your we our us vs not no yes how what why when who which all any just more most new best top get got make makes making made use using vs versus can will do does did am im ive dont doesnt cant wont now here there that these those than then out up down over into about after before one two very really still even also only much many some every first last day days week weeks ever never again way ways thing things lot lots time times part ft feat looks look looking full need needs want feature features " +
+const TR_STOP = new Set(("a an and are as at be by for from i in is it its me my of on or so the this to was with you your we our us vs not no yes how what why when who which all any just more most new best top get got make makes making made use using vs versus can will do does did am im ive dont doesnt cant wont now here there that these those than then out up down over into about after before one two very really still even also only much many some every first last day days week weeks ever never again way ways thing things lot lots time times part ft feat looks look looking full need needs want feature features practice prep campaign playthrough act lore revealed class gameplay live run runs day1 " +
   "poe poe2 path exile exile2 2 build builds guide guides gameplay video videos live stream streams streamer patch league leagues season update showcase tier list tierlist game games player players play playing played ggg path_of_exile").split(" "));
 let trWin = 7;
 function trTokens(title) {
@@ -510,9 +514,9 @@ function trTokens(title) {
 }
 function trTop() {
   const now = Date.now(), cnt = new Map();
-  for (const v of videos) { const t = Date.parse(v.published); if (!(now - t <= trWin * 86400000)) continue;
+  for (const v of videos) { const t = Date.parse(v.published); if (!(now - t <= trWin * 86400000) || /\blive\b|🔴/i.test(v.title)) continue;
     for (const k of trTokens(v.title)) cnt.set(k, (cnt.get(k) || 0) + 1); }
-  let arr = [...cnt].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || b[0].split(" ").length - a[0].split(" ").length);
+  let arr = [...cnt].filter(([, n]) => n >= (trWin === 1 ? 2 : 3)).sort((a, b) => b[1] - a[1] || b[0].split(" ").length - a[0].split(" ").length);
   const bis = arr.filter(([k]) => k.includes(" "));
   arr = arr.filter(([k, n]) => k.includes(" ") || !bis.some(([b, m]) => m >= n && b.split(" ").includes(k)));
   return arr.slice(0, 12);
@@ -523,29 +527,47 @@ function renderVideos() {
   $("#trendChips").innerHTML = top.length ? top.map(([k, n]) => `<button class="chip" data-tr="${esc(k)}" aria-pressed="${vq === k}">${esc(k)} <span style="opacity:.6">${n}</span></button>`).join("") : `<span class="meta" style="font-size:13px">Chưa có từ nào lặp lại trong ${trWin === 1 ? "hôm nay" : "tuần này"}.</span>`;
   $("#videoChips").innerHTML = Object.entries(TAGS).map(([k, v]) => `<button class="chip" aria-pressed="${k === vtag}" data-v="${k}">${v}</button>`).join("");
   $("#lvChipsV").innerHTML = lvChips();
-  const list = videos.filter(v => (vtag === "all" || (v.tags || []).includes(vtag)) && (vlv === "all" || v.level === vlv) && (!vq || (v.title + " " + v.channel).toLowerCase().includes(vq)));
+  const listAll = videos.filter(v => (vtag === "all" || (v.tags || []).includes(vtag)) && (vlv === "all" || v.level === vlv) && (!vq || (v.title + " " + v.channel).toLowerCase().includes(vq)));
+  const list = listAll.slice(0, vShow);
   $("#videoList").innerHTML = list.map(v => `<a class="video" href="${esc(v.url)}" target="_blank" rel="noopener">
     <img src="${esc(v.thumb)}" alt="" loading="lazy"><div><b>${esc(v.title)}</b>
     <span class="meta">${esc(v.channel)} · ${fmtTime(v.published)}</span>${ptsHtml(v.points, 2)}${lvBadge(v.level)}${(v.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></a>`).join("")
     || `<p class="empty">Chưa có video PoE 2 mới trong các kênh đang theo dõi.</p>`;
+  $("#videoList").insertAdjacentHTML("beforeend", listAll.length > vShow ? `<p style="text-align:center"><button class="btn ghost" id="vMore">Xem thêm ${listAll.length - vShow} video</button></p>` : "");
 }
+let vShow = 20;
+document.addEventListener("click", e => { if (e.target.id === "vMore") { vShow += 20; renderVideos(); } });
 
 let newsData = null;
-const RD_SUBS = [["PathOfExile2", "top", "day", "r/PathOfExile2 hôm nay", 100], ["PathOfExile2", "top", "week", "r/PathOfExile2 tuần", 500], ["pathofexile2builds", "top", "week", "Build nổi bật", 50]];
-let rdSel = 0; const rdCache = {};
+// [sub, sort, t, nhãn, điểm tối thiểu, mã trong data/reddit.json do máy chủ lấy sẵn mỗi 3 giờ]
+const RD_SUBS = [["PathOfExile2", "top", "day", "r/PathOfExile2 hôm nay", 100, "day"], ["PathOfExile2", "top", "week", "r/PathOfExile2 tuần", 500, "week"], ["pathofexile2builds", "top", "week", "Build nổi bật", 50, "builds"]];
+let rdSel = 0; const rdCache = {}; let rdSaved = null;
+const rdCard = (p) => `<a class="ncard" href="${esc(p.url)}" target="_blank" rel="noopener" style="display:flex;gap:10px">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()" style="width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none">` : ""}<span><b style="font-size:14px">${esc(p.title)}</b><br><small class="meta">▲ ${p.score} · 💬 ${p.comments}${p.flair ? " · " + esc(p.flair) : ""}</small></span></a>`;
 async function renderReddit() {
   $("#rdSub").innerHTML = RD_SUBS.map((r, i) => `<button data-rd="${i}" aria-pressed="${i === rdSel}">${r[3]}</button>`).join("");
-  const [sub, sort, t] = RD_SUBS[rdSel], web = `https://www.reddit.com/r/${sub}/${sort}/?t=${t}`;
-  let data = rdCache[rdSel];
-  if (!data) {
-    $("#rdList").innerHTML = `<p class="meta">Đang tải từ Reddit…</p>`;
-    try { const r = await fetch(`https://www.reddit.com/r/${sub}/${sort}.json?t=${t}&limit=12&raw_json=1`); if (!r.ok) throw new Error(r.status); data = rdCache[rdSel] = (await r.json()).data.children.map(c => c.data); }
-    catch { $("#rdList").innerHTML = `<p class="meta">Không tải được Reddit trên trình duyệt này (có thể do chặn quảng cáo hoặc mạng). <a href="${web}" target="_blank" rel="noopener">Mở Reddit ↗</a></p>`; return; }
-  }
-  const P1 = /path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b/i;
-  const list = data.filter(d => !d.stickied && !d.over_18 && !P1.test(d.title) && d.score >= RD_SUBS[rdSel][4]);
-  $("#rdList").innerHTML = list.map(d => { const img = d.thumbnail && /^https/.test(d.thumbnail) ? d.thumbnail : "";
-    return `<a class="ncard" href="https://www.reddit.com${esc(d.permalink)}" target="_blank" rel="noopener" style="display:flex;gap:10px">${img ? `<img src="${esc(img)}" alt="" loading="lazy" style="width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none">` : ""}<span><b style="font-size:14px">${esc(d.title)}</b><br><small class="meta">▲ ${d.score} · 💬 ${d.num_comments}${d.link_flair_text ? " · " + esc(d.link_flair_text) : ""}</small></span></a>`; }).join("") + `<p class="meta" style="font-size:12.5px">Chỉ hiện bài từ ${RD_SUBS[rdSel][4]} điểm trở lên. <a href="${web}" target="_blank" rel="noopener">Xem thêm trên Reddit ↗</a></p>`;
+  const [sub, sort, t, , minScore, key] = RD_SUBS[rdSel], web = `https://www.reddit.com/r/${sub}/${sort}/?t=${t}`;
+  const more = (extra) => `<p class="meta" style="font-size:12.5px">Chỉ hiện bài từ ${minScore} điểm trở lên${extra}. <a href="${web}" target="_blank" rel="noopener">Xem thêm trên Reddit ↗</a></p>`;
+  let posts = rdCache[rdSel], when = "";
+  if (!posts) {
+    // 1) bài máy chủ đã lấy sẵn (không phụ thuộc trình duyệt)
+    if (rdSaved === null) rdSaved = (await get("reddit")) || {};
+    const saved = rdSaved.lists && rdSaved.lists[key];
+    if (saved && saved.items && Date.now() - Date.parse(saved.updated) < 36 * 3600e3) { posts = saved.items; when = saved.updated; }
+    else {
+      // 2) tự tải từ Reddit (một số trình duyệt/mạng bị chặn)
+      $("#rdList").innerHTML = `<p class="meta">Đang tải từ Reddit…</p>`;
+      try {
+        const r = await fetch(`https://www.reddit.com/r/${sub}/${sort}.json?t=${t}&limit=25&raw_json=1`); if (!r.ok) throw new Error(r.status);
+        const P1 = /path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b/i;
+        posts = (await r.json()).data.children.map(c => c.data).filter(d => !d.stickied && !d.over_18 && !P1.test(d.title) && d.score >= minScore)
+          .map(d => ({title: d.title, url: "https://www.reddit.com" + d.permalink, score: d.score, comments: d.num_comments, flair: d.link_flair_text || "", thumb: /^https/.test(d.thumbnail || "") ? d.thumbnail : ""})).slice(0, 12);
+      } catch {
+        $("#rdList").innerHTML = `<p class="meta">Chưa lấy được bài Reddit lúc này (Reddit hay chặn truy cập tự động). <a href="${web}" target="_blank" rel="noopener">Mở thẳng Reddit ↗</a></p>`; return;
+      }
+    }
+    rdCache[rdSel] = posts; rdCache["w" + rdSel] = when;
+  } else when = rdCache["w" + rdSel];
+  $("#rdList").innerHTML = (posts.length ? posts.map(rdCard).join("") : `<p class="meta">Chưa có bài nào đủ điểm.</p>`) + more(when ? `, lấy lúc ${fmtTime(when)}` : "");
 }
 function lvChips() { return Object.entries({all: "Mọi trình độ", ...LV}).map(([k, v]) => `<button class="chip" data-lv="${k}" aria-pressed="${k === vlv}">${v}</button>`).join(""); }
 function renderToday(t) {
@@ -560,7 +582,7 @@ function renderNews(news) {
   $("#lvChipsN").innerHTML = lvChips();
   const sh = items.filter(n => vlv === "all" || n.level === vlv);
   $("#vstrip").innerHTML = videos.slice().sort((a, b) => (b.short ? 1 : 0) - (a.short ? 1 : 0) || 0).filter(v => vlv === "all" || v.level === vlv).slice(0, 3).map(v => `<a href="${esc(v.url)}" target="_blank" rel="noopener"><img src="${esc(v.thumb)}" alt="" loading="lazy">${esc(v.title.length > 60 ? v.title.slice(0, 58) + "…" : v.title)}</a>`).join("");
-  $("#newsList").innerHTML = sh.map(n => `<a class="ncard" href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b>${ptsHtml(n.points)}<div>${lvBadge(n.level)}${(n.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div><small class="meta">${esc(n.source)}${n.date ? " · " + esc(n.date.slice(0, 16)) : ""}</small></a>`).join("")
+  $("#newsList").innerHTML = sh.map(n => `<a class="ncard" href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b>${ptsHtml(n.points)}<div>${lvBadge(n.level)}${(n.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div><small class="meta">${esc(n.source)}${n.date ? " · " + fmtTime(n.date) : ""}</small></a>`).join("")
     || `<p class="empty">Chưa có tin. Xem tab Công cụ để biết nguồn nào đang lỗi.</p>`;
 }
 
@@ -571,6 +593,10 @@ function renderTools(status) {
 }
 
 let leagues = null, slug = "season", cache = {};
+function unitHtml(m) {
+  const ex = m && m.exalted_per_divine, ch = m && m.chaos_per_divine;
+  return ex ? `<p class="meta" style="font-size:12.5px;margin:2px 0 8px">Div = Divine, Ex = Exalted. 1 Div${ch ? ` = ${ch.toFixed(2)} Chaos` : ""} = ${Math.round(ex)} Ex. Số % màu nhạt: món ít người mua bán, % dễ nhảy ảo, đừng dựa vào.</p>` : "";
+}
 function noteHtml(m) {
   if (!m) return "";
   return `Đang xem giá league <b>${esc(m.league)}</b> (${esc(m.note || "")}) · nguồn ${esc(m.source || "poe.ninja")} · cập nhật ${fmtTime(m.updated)}`;
@@ -582,7 +608,7 @@ async function loadLeague(sl) {
   const [m, adv, hist] = cache[sl];
   market = m; group = 0;
   document.querySelectorAll("#leagueSeg button").forEach(b => b.setAttribute("aria-checked", b.dataset.l === sl));
-  $("#advNote").innerHTML = noteHtml(m); $("#mktNote").innerHTML = noteHtml(m);
+  $("#advNote").innerHTML = noteHtml(m); $("#mktNote").innerHTML = noteHtml(m) + unitHtml(m);
   renderAdvice(adv, hist); renderMarket();
 }
 async function main() {

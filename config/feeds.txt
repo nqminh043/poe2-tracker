@@ -1,7 +1,7 @@
 # Nguồn tin (RSS). Mỗi dòng: tên hiển thị | link RSS | poe2 (tuỳ chọn)
 # Chỉ giữ nguồn uy tín. Thêm "| poe2" ở cuối nếu nguồn có cả PoE 1 hay game khác: trang chỉ giữ tin nhắc tới PoE 2.
 # Tin chỉ về PoE 1 luôn bị bỏ. Dòng bắt đầu bằng # là ghi chú. Tab Công cụ cho biết nguồn nào đang lỗi.
-# Reddit chặn máy chủ GitHub, nên bài Reddit do trình duyệt của bạn tự tải khi mở tab Tin tức (không cần dòng ở đây).
+# Bài Reddit do scripts/update.py lấy sẵn (docs/data/reddit.json); nếu Reddit chặn thì trình duyệt tự tải. Không cần dòng ở đây.
 
 Tin chính thức PoE 2 (Steam) | https://store.steampowered.com/feeds/news/app/2694490/
 Tin chính thức GGG | https://www.pathofexile.com/news/rss | poe2
