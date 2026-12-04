@@ -619,7 +619,8 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                 if (POE1_RE.search(both) and not POE2_RE.search(title)) or (only2 and not POE2_RE.search(both)):
                     continue  # bỏ tin chỉ về PoE 1
                 items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip(),
-                              "points": points_of(desc), "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
+                              "points": [x for x in points_of(desc) if title[:35].lower() not in x.lower()],
+                              "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
                 n += 1
             status[f"Tin: {name}"] = f"ok ({n} tin PoE 2)"
         except Exception as e:  # noqa: BLE001
@@ -669,15 +670,6 @@ def build_today(results: dict, videos: list, news: list, settings: dict) -> list
             if abs(m["change_24h"]) >= 10:
                 items.append({"icon": "📈" if m["change_24h"] > 0 else "📉",
                               "text": f"{m['name']} {'tăng' if m['change_24h'] > 0 else 'giảm'} {abs(m['change_24h']):.0f}% trong 24 giờ, giờ khoảng {fmt_price(m['divine'], ex)}."})
-    fb = load_json(OUT / "fb_digest.json", {})
-    if fb.get("posts"):
-        p0 = fb["posts"][0]
-        try:
-            fresh = (now.date() - dt.date.fromisoformat(fb.get("date", "")[:10])).days <= 7
-        except ValueError:
-            fresh = False
-        if fresh and p0.get("points"):
-            items.append({"icon": "👥", "text": f"Nhóm Facebook: {p0['title']}. {p0['points'][0]}", "url": "#news"})
     off = [n for n in news if ("GGG" in n.get("source", "") or "Steam" in n.get("source", "")) and n.get("title")]
     if off:
         items.append({"icon": "📰", "text": f"Tin chính thức mới nhất: {off[0]['title']}", "url": off[0]["url"]})
@@ -877,8 +869,7 @@ def main() -> int:
     news = fetch_news(src, status) if not args.fixture else []
     if not args.fixture:
         old = load_json(OUT / "news.json", {}).get("items", [])
-        fb = [{"name": n.strip(), "url": u.strip()} for n, _, u in (x.partition("|") for x in read_lines(CONFIG / "facebook.txt")) if u.strip().startswith("https://")]
-        save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old, "links": fb})
+        save_json(OUT / "news.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": news or old})
 
     for slug, (market, advice) in results.items():
         save_json(OUT / f"advice-{slug}.json", {"updated": now_vn().isoformat(timespec="minutes"), "league": market.get("league"),

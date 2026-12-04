@@ -1,8 +1,0 @@
-# Trang và nhóm Facebook hiện ở đầu tab Tin tức (bấm để mở Facebook).
-# Mỗi dòng: Tên hiển thị | link. Thêm nhóm bạn đang tham gia: mở nhóm trên Facebook, sao chép link trên thanh địa chỉ.
-# Muốn bỏ dòng nào thì xoá dòng đó hoặc thêm # ở đầu dòng.
-⭐ Cộng Đồng PoE 2 Việt Nam | https://www.facebook.com/groups/pathofexile2vietnam/
-Path of Exile VN | https://www.facebook.com/groups/PathOfExileVN
-POE2 VN Community | https://www.facebook.com/groups/799454751658600/
-POE 2 Dads Group (tiếng Anh) | https://www.facebook.com/groups/1488432198522280/
-Path of Exile (trang chính thức của GGG) | https://www.facebook.com/pathofexile

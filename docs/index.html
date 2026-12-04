@@ -87,8 +87,6 @@ th:first-child,td:first-child{text-align:left}
 .today li a{color:inherit}
 .pts{margin:6px 0 2px;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.4}
 .pts li{margin:2px 0}
-.fbpost{border-left:4px solid #4a78d8}
-.fbpost h3{font-size:15.5px;margin:0 0 2px}
 .vstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .vstrip a{text-decoration:none;color:var(--text);font-size:12.5px;line-height:1.3}
 .vstrip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--surface2);display:block;margin-bottom:4px}
@@ -271,16 +269,11 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 </section>
 
 <section id="news">
-  <div class="card" id="fbBox" style="display:none">
-    <h3>Facebook</h3>
-    <p class="meta" style="margin:2px 0 8px">Facebook không cho trang ngoài tự đọc bài viết, nên đây là lối tắt: bấm để mở ngay trong app Facebook. Thêm nhóm bạn hay đọc bằng cách sửa file <code>config/facebook.txt</code> trên GitHub.</p>
-    <div class="chips" id="fbLinks" style="flex-wrap:wrap"></div>
-  </div>
-  <h2 id="fbH" hidden>Tóm tắt từ nhóm Facebook</h2>
-  <p class="meta" id="fbNote" hidden></p>
-  <div id="fbDigest"></div>
   <h2>Video mới nhất</h2>
   <div class="vstrip" id="vstrip"></div>
+  <h2>Reddit hôm nay</h2>
+  <div class="seg sm" id="rdSub" style="margin-bottom:8px;flex-wrap:wrap"></div>
+  <div id="rdList"><p class="meta">Đang tải từ Reddit…</p></div>
   <h2>Tin tức</h2>
   <div class="chips" id="lvChipsN"></div>
   <div id="newsList"></div>
@@ -537,23 +530,32 @@ function renderVideos() {
     || `<p class="empty">Chưa có video PoE 2 mới trong các kênh đang theo dõi.</p>`;
 }
 
-let newsData = null, fbData = null;
-function lvChips() { return Object.entries({all: "Mọi trình độ", ...LV}).map(([k, v]) => `<button class="chip" data-lv="${k}" aria-pressed="${k === vlv}">${v}</button>`).join(""); }
-function renderFb(fb) {
-  const posts = (fb && fb.posts) || [];
-  $("#fbH").hidden = $("#fbNote").hidden = !posts.length;
-  $("#fbNote").textContent = fb && fb.note ? `${fb.note} Ngày tóm tắt: ${fb.date.split("-").reverse().join("/")}.` : "";
-  $("#fbDigest").innerHTML = posts.filter(p => vlv === "all" || p.level === vlv).map(p => `<div class="card fbpost"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.group)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">${p.link === "search" ? `tìm bài trong nhóm (từ khoá “${esc(p.kw || "")}”)` : "mở bài gốc"} ↗</a>` : ""}</span>${ptsHtml(p.points)}<div>${lvBadge(p.level)}${(p.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></div>`).join("");
+let newsData = null;
+const RD_SUBS = [["PathOfExile2", "top", "day", "r/PathOfExile2 hôm nay"], ["PathOfExile2", "top", "week", "r/PathOfExile2 tuần"], ["pathofexile2builds", "top", "week", "Build nổi bật"]];
+let rdSel = 0; const rdCache = {};
+async function renderReddit() {
+  $("#rdSub").innerHTML = RD_SUBS.map((r, i) => `<button data-rd="${i}" aria-pressed="${i === rdSel}">${r[3]}</button>`).join("");
+  const [sub, sort, t] = RD_SUBS[rdSel], web = `https://www.reddit.com/r/${sub}/${sort}/?t=${t}`;
+  let data = rdCache[rdSel];
+  if (!data) {
+    $("#rdList").innerHTML = `<p class="meta">Đang tải từ Reddit…</p>`;
+    try { const r = await fetch(`https://www.reddit.com/r/${sub}/${sort}.json?t=${t}&limit=12&raw_json=1`); if (!r.ok) throw new Error(r.status); data = rdCache[rdSel] = (await r.json()).data.children.map(c => c.data); }
+    catch { $("#rdList").innerHTML = `<p class="meta">Không tải được Reddit trên trình duyệt này (có thể do chặn quảng cáo hoặc mạng). <a href="${web}" target="_blank" rel="noopener">Mở Reddit ↗</a></p>`; return; }
+  }
+  const P1 = /path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b/i;
+  const list = data.filter(d => !d.stickied && !d.over_18 && !P1.test(d.title));
+  $("#rdList").innerHTML = list.map(d => { const img = d.thumbnail && /^https/.test(d.thumbnail) ? d.thumbnail : "";
+    return `<a class="ncard" href="https://www.reddit.com${esc(d.permalink)}" target="_blank" rel="noopener" style="display:flex;gap:10px">${img ? `<img src="${esc(img)}" alt="" loading="lazy" style="width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none">` : ""}<span><b style="font-size:14px">${esc(d.title)}</b><br><small class="meta">▲ ${d.score} · 💬 ${d.num_comments}${d.link_flair_text ? " · " + esc(d.link_flair_text) : ""}</small></span></a>`; }).join("") + `<p><a href="${web}" target="_blank" rel="noopener">Xem thêm trên Reddit ↗</a></p>`;
 }
+function lvChips() { return Object.entries({all: "Mọi trình độ", ...LV}).map(([k, v]) => `<button class="chip" data-lv="${k}" aria-pressed="${k === vlv}">${v}</button>`).join(""); }
 function renderToday(t) {
   const it = (t && t.items) || [];
   $("#todayBox").hidden = !it.length;
   $("#todayBox").innerHTML = `<h3>📌 Hôm nay nên biết</h3><ol>${it.map(i => `<li><span class="ic">${esc(i.icon)}</span><span>${i.url ? `<a href="${esc(i.url)}" ${i.url.startsWith("http") ? 'target="_blank" rel="noopener"' : 'data-go="' + esc(i.url.slice(1)) + '"'}>${esc(i.text)}</a>` : esc(i.text)}</span></li>`).join("")}</ol><p class="meta" style="font-size:12px;margin-top:6px">Trang tự chọn từ số liệu giá, tin và video mới nhất (cập nhật mỗi 3 giờ).</p>`;
 }
 function renderNews(news) {
-  const items = (news && news.items) || [], fb = (news && news.links) || [];
-  $("#fbBox").style.display = fb.length ? "" : "none";
-  $("#fbLinks").innerHTML = fb.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(l.name)} ↗</a>`).join("");
+  const items = (news && news.items) || [];
+
   newsData = news;
   $("#lvChipsN").innerHTML = lvChips();
   const sh = items.filter(n => vlv === "all" || n.level === vlv);
@@ -584,7 +586,7 @@ async function loadLeague(sl) {
   renderAdvice(adv, hist); renderMarket();
 }
 async function main() {
-  const [lgs, vids, news, status, today, fb] = await Promise.all(["leagues", "videos", "news", "status", "today", "fb_digest"].map(get));
+  const [lgs, vids, news, status, today] = await Promise.all(["leagues", "videos", "news", "status", "today"].map(get));
   leagues = lgs; videos = (vids && vids.items) || [];
   const list = (lgs && lgs.list) || [];
   if (list.length) {
@@ -601,7 +603,7 @@ async function main() {
   }
   const errs = Object.values((status && status.sources) || {}).filter(v => String(v).startsWith("lỗi")).length;
   if (errs) $("#meta").textContent += ` · ${errs} nguồn lỗi (xem tab Công cụ)`;
-  fbData = fb; renderToday(today); renderFb(fb); renderVideos(); renderNews(news); renderTools(status);
+  renderReddit(); renderToday(today); renderVideos(); renderNews(news); renderTools(status);
   await loadLeague(start);
 }
 
@@ -616,7 +618,8 @@ document.querySelector("nav").addEventListener("click", e => {
 });
 $("#groupChips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { group = +b.dataset.g; $("#q").value = ""; renderMarket(); } });
 $("#vq").addEventListener("input", renderVideos);
-document.addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (b) { vlv = b.dataset.lv; renderVideos(); renderNews(newsData); renderFb(fbData); } });
+$("#rdSub").addEventListener("click", e => { const b = e.target.closest("[data-rd]"); if (b) { rdSel = +b.dataset.rd; renderReddit(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (b) { vlv = b.dataset.lv; renderVideos(); renderNews(newsData); } });
 $("#todayBox").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); document.querySelector(`nav [data-tab="${a.dataset.go}"]`)?.click(); } });
 $("#trendChips").addEventListener("click", e => { const b = e.target.closest("[data-tr]"); if (b) { $("#vq").value = $("#vq").value.trim().toLowerCase() === b.dataset.tr ? "" : b.dataset.tr; renderVideos(); } });
 $("#trWin").addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) { trWin = +b.dataset.w; renderVideos(); } });

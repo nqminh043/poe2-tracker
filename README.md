@@ -14,14 +14,14 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
 | Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. Bấm một món để xem biểu đồ 7 ngày; nút ⚡ lọc các món đang biến động mạnh. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn: ô tìm kiếm, từ khoá nổi bật hôm nay hoặc tuần này (bấm để lọc), lọc theo Build / Farm / Craft / Tin tức. |
-| Tin tức | Tin chính thức và bài nổi bật trên Reddit. |
+| Tin tức | Bài nổi bật trên Reddit (r/PathOfExile2, r/pathofexile2builds; trình duyệt của bạn tự tải), 3 video mới nhất, tin chính thức PoE 2 (Steam, GGG) và báo game (Google News). Chỉ giữ nội dung PoE 2. |
 | Filter | Tạo loot filter theo giai đoạn chơi (Leveling, Đầu map, Endgame, Farm giàu), nền là filter NeverSink, đồ đắt theo giá hiện tại được làm nổi bật. |
 | Craft | Tập craft: chọn đồ gốc và item level, bấm Transmute, Augment, Alchemy, Regal, Exalted, Chaos, Annul, Essence như trong game. Đếm currency đã tiêu theo giá hiện tại, đánh dấu ★ mod đáng tiền theo meta, nút mở trang trade với sẵn đồ vừa craft. Tỉ lệ ra mod là ước lượng. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
 
-Đầu tab Lời khuyên có khối **Hôm nay nên biết**: tối đa 5 ý do trang tự chọn từ giá, tin và video (đếm ngược mùa mới lấy từ `next_launch` trong `config/settings.json`), mỗi sáng gửi luôn vào Discord (tắt bằng `"daily": false` trong phần `notify`). Tin và video có 3 ý tóm tắt tự lấy từ phần mô tả, nhãn chủ đề và nhãn độ khó (🟢 Người mới, 🟡 Trung bình, 🔴 Nâng cao) đoán theo tiêu đề; bấm nhãn để lọc. Mục **Tóm tắt từ nhóm Facebook** trong tab Tin tức do Claude viết khi được nhờ (file `docs/data/fb_digest.json`), không tự cập nhật.
+Đầu tab Lời khuyên có khối **Hôm nay nên biết**: tối đa 5 ý do trang tự chọn từ giá, tin và video (đếm ngược mùa mới lấy từ `next_launch` trong `config/settings.json`), mỗi sáng gửi luôn vào Discord (tắt bằng `"daily": false` trong phần `notify`). Tin và video có 3 ý tóm tắt tự lấy từ phần mô tả, nhãn chủ đề và nhãn độ khó (🟢 Người mới, 🟡 Trung bình, 🔴 Nâng cao) đoán theo tiêu đề; bấm nhãn để lọc.
 
 ## Tự chỉnh (không cần biết code)
 
@@ -48,10 +48,6 @@ Sửa file [`config/settings.json`](config/settings.json):
 | `"alert_change_7d": 40` | Như trên, cho 7 ngày. |
 
 Giữ nguyên dấu ngoặc kép, dấu phẩy. Nếu sửa sai, trang báo lỗi; chỉ cần sửa lại cho đúng.
-
-### Thêm trang, nhóm Facebook
-
-Sửa file [`config/facebook.txt`](config/facebook.txt). Mỗi dòng: `Tên hiển thị | link nhóm hoặc trang`. Các link hiện ở đầu tab **Tin tức**, bấm là mở Facebook. Facebook không cho trang ngoài tự đọc bài viết (cả nhóm lẫn trang), nên trang chỉ làm lối tắt, không tự tóm tắt bài được.
 
 ### Thêm nguồn tin
 
