@@ -1,16 +1,85 @@
 {
-  "date": "2026-12-04",
-  "note": "Claude đọc các nhóm Facebook theo yêu cầu (03/12/2026, khoảng 55 bài trong 2 ngày) và viết lại ngắn gọn. Không cập nhật tự động.",
-  "posts": [
-    {"title": "PoE 2 bản 1.0 mở lúc 3h sáng 12/12 (giờ VN)", "group": "Path of Exile VN", "url": "https://www.facebook.com/groups/PathOfExileVN/", "tags": ["news"], "level": "new",
-     "points": ["Patch notes dự kiến ra khoảng 1 tuần trước ngày mở.", "Nhiều build hiện tại (minion, Gemling) có thể bị nerf: chờ patch notes rồi hãy chọn build mở mùa.", "2 class mới: Duelist (kiếm, tư thế, chảy máu) và Shadow (tàng hình, bẫy, phân thân); Ritualist có thêm ô nhẫn thứ 3."]},
-    {"title": "Mẹo Trial of the Sekhemas", "group": "Path of Exile VN", "url": "https://www.facebook.com/groups/PathOfExileVN/permalink/4572599599719544", "tags": ["farm"], "level": "mid",
-     "points": ["Chọn phòng Chalice và Ritual; tránh Gauntlet và Escape. Phòng Hourglass tầng 2 đang lỗi dễ kẹt.", "Ghé shop thường xuyên để săn Enchanted Urn, luôn giữ khoảng 400 nước để mua.", "Boon nên mua: Silver Tongue, Flooding Rivers, Scrying Crystal. Affliction lớn chỉ nên nhận Death Toll."]},
-    {"title": "Kiếm currency đầu mùa (hợp người mới)", "group": "Cộng Đồng PoE 2 Việt Nam", "url": "https://www.facebook.com/groups/pathofexile2vietnam/", "tags": ["farm"], "level": "new",
-     "points": ["Đủ 75% cả 4 kháng, chạy waystone trắng thẳng tới boss để mở atlas nhanh; đánh boss Tháp Trung Tâm 2 lần (lần 2 dùng Origin Core).", "Farm map boss có cột sáng (Patriarch/Matriarch Halls, Citadel) lấy fragment đổi div.", "Gắn tablet Temple gom đủ 60 Crystal rồi đánh Atziri lấy Atziri's Communion (bán được giá)."]},
-    {"title": "Mẹo thị trường đầu mùa", "group": "Cộng Đồng PoE 2 Việt Nam", "url": "https://www.facebook.com/groups/pathofexile2vietnam/", "tags": ["market"], "level": "new",
-     "points": ["Omen và Abyssal Bones thường rất rẻ trong 3 ngày đầu khi mọi người còn lên cấp.", "Giá tăng mạnh vào tuần 2–3 khi mọi người bắt đầu craft.", "Gom sớm, bán vào tuần 2."]},
-    {"title": "Craft \"sửa đồ đem bán\"", "group": "Cộng Đồng PoE 2 Việt Nam", "url": "https://www.facebook.com/groups/pathofexile2vietnam/", "tags": ["craft"], "level": "adv",
-     "points": ["Ngày 2 mua đồ trên trade tối đa khoảng 20 Exalted, đã có sẵn 2 dòng tốt mỗi bên.", "Dùng Perfect Essence hoặc Alloy kèm Omen Crystallisation để thay dòng rác.", "Preserved Rib/Jawbone kèm Omen Necromancy để thêm dòng Desecrated; đồ bán được vài đến vài chục div."]}
-  ]
+ "date": "2026-12-04",
+ "note": "Claude đọc các nhóm Facebook theo yêu cầu (03/12/2026, khoảng 55 bài trong 2 ngày) và viết lại ngắn gọn. Không cập nhật tự động.",
+ "posts": [
+  {
+   "title": "PoE 2 bản 1.0 mở lúc 3h sáng 12/12 (giờ VN)",
+   "group": "Path of Exile VN",
+   "url": "https://www.facebook.com/groups/PathOfExileVN/search/?q=patch%20notes%201.0",
+   "tags": [
+    "news"
+   ],
+   "level": "new",
+   "points": [
+    "Patch notes dự kiến ra khoảng 1 tuần trước ngày mở.",
+    "Nhiều build hiện tại (minion, Gemling) có thể bị nerf: chờ patch notes rồi hãy chọn build mở mùa.",
+    "2 class mới: Duelist (kiếm, tư thế, chảy máu) và Shadow (tàng hình, bẫy, phân thân); Ritualist có thêm ô nhẫn thứ 3."
+   ],
+   "link": "search",
+   "kw": "patch notes 1.0"
+  },
+  {
+   "title": "Mẹo Trial of the Sekhemas",
+   "group": "Path of Exile VN",
+   "url": "https://www.facebook.com/groups/PathOfExileVN/permalink/4572599599719544",
+   "tags": [
+    "farm"
+   ],
+   "level": "mid",
+   "points": [
+    "Chọn phòng Chalice và Ritual; tránh Gauntlet và Escape. Phòng Hourglass tầng 2 đang lỗi dễ kẹt.",
+    "Ghé shop thường xuyên để săn Enchanted Urn, luôn giữ khoảng 400 nước để mua.",
+    "Boon nên mua: Silver Tongue, Flooding Rivers, Scrying Crystal. Affliction lớn chỉ nên nhận Death Toll."
+   ],
+   "link": "post"
+  },
+  {
+   "title": "Kiếm currency đầu mùa (hợp người mới)",
+   "group": "Cộng Đồng PoE 2 Việt Nam",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Atziri",
+   "tags": [
+    "farm"
+   ],
+   "level": "new",
+   "points": [
+    "Đủ 75% cả 4 kháng, chạy waystone trắng thẳng tới boss để mở atlas nhanh; đánh boss Tháp Trung Tâm 2 lần (lần 2 dùng Origin Core).",
+    "Farm map boss có cột sáng (Patriarch/Matriarch Halls, Citadel) lấy fragment đổi div.",
+    "Gắn tablet Temple gom đủ 60 Crystal rồi đánh Atziri lấy Atziri's Communion (bán được giá)."
+   ],
+   "link": "search",
+   "kw": "Atziri"
+  },
+  {
+   "title": "Mẹo thị trường đầu mùa",
+   "group": "Cộng Đồng PoE 2 Việt Nam",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Abyssal%20Bones",
+   "tags": [
+    "market"
+   ],
+   "level": "new",
+   "points": [
+    "Omen và Abyssal Bones thường rất rẻ trong 3 ngày đầu khi mọi người còn lên cấp.",
+    "Giá tăng mạnh vào tuần 2–3 khi mọi người bắt đầu craft.",
+    "Gom sớm, bán vào tuần 2."
+   ],
+   "link": "search",
+   "kw": "Abyssal Bones"
+  },
+  {
+   "title": "Craft \"sửa đồ đem bán\"",
+   "group": "Cộng Đồng PoE 2 Việt Nam",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Omen%20Necromancy",
+   "tags": [
+    "craft"
+   ],
+   "level": "adv",
+   "points": [
+    "Ngày 2 mua đồ trên trade tối đa khoảng 20 Exalted, đã có sẵn 2 dòng tốt mỗi bên.",
+    "Dùng Perfect Essence hoặc Alloy kèm Omen Crystallisation để thay dòng rác.",
+    "Preserved Rib/Jawbone kèm Omen Necromancy để thêm dòng Desecrated; đồ bán được vài đến vài chục div."
+   ],
+   "link": "search",
+   "kw": "Omen Necromancy"
+  }
+ ]
 }

@@ -543,7 +543,7 @@ function renderFb(fb) {
   const posts = (fb && fb.posts) || [];
   $("#fbH").hidden = $("#fbNote").hidden = !posts.length;
   $("#fbNote").textContent = fb && fb.note ? `${fb.note} Ngày tóm tắt: ${fb.date.split("-").reverse().join("/")}.` : "";
-  $("#fbDigest").innerHTML = posts.filter(p => vlv === "all" || p.level === vlv).map(p => `<div class="card fbpost"><h3>${esc(p.title)}</h3><span class="meta">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.group)} ↗</a>` : esc(p.group)}</span>${ptsHtml(p.points)}<div>${lvBadge(p.level)}${(p.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></div>`).join("");
+  $("#fbDigest").innerHTML = posts.filter(p => vlv === "all" || p.level === vlv).map(p => `<div class="card fbpost"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.group)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">${p.link === "search" ? `tìm bài trong nhóm (từ khoá “${esc(p.kw || "")}”)` : "mở bài gốc"} ↗</a>` : ""}</span>${ptsHtml(p.points)}<div>${lvBadge(p.level)}${(p.tags || []).map(t => `<span class="tag">${TAGS[t] || t}</span>`).join("")}</div></div>`).join("");
 }
 function renderToday(t) {
   const it = (t && t.items) || [];
