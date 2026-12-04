@@ -1,8 +1,8 @@
 {
  "league": "Standard",
  "primary": "divine",
- "exalted_per_divine": 495.0,
- "chaos_per_divine": 2.23,
+ "exalted_per_divine": 449.5,
+ "chaos_per_divine": 2.41,
  "groups": [
   {
    "type": "Currency",
@@ -14,144 +14,162 @@
      "id": "mirror",
      "name": "Mirror of Kalandra",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lEdXBsaWNhdGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/26bc31680e/CurrencyDuplicate.png",
-     "divine": 9646.0,
-     "volume": 6431.0,
-     "change_7d": -0.74,
-     "change_24h": -0.9,
+     "divine": 9661.0,
+     "volume": 9661.0,
+     "change_7d": -0.77,
+     "change_24h": -0.7,
      "spark": [
-      0.28,
-      -1.46,
-      -0.79,
-      -0.41,
-      -0.8,
-      0.19,
-      -0.74
+      0.1,
+      -1.8,
+      -1.16,
+      -0.51,
+      -1.07,
+      -0.09,
+      -0.77
+     ]
+    },
+    {
+     "id": "hinekoras-lock",
+     "name": "Hinekora's Lock",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSGluZWtvcmFzTG9jayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab2163ae06/HinekorasLock.png",
+     "divine": 5990.0,
+     "volume": 998.3,
+     "change_7d": 7.57,
+     "change_24h": 6.5,
+     "spark": [
+      1.43,
+      -0.54,
+      4.35,
+      4.52,
+      3.69,
+      1.02,
+      7.57
      ]
     },
     {
      "id": "vaal-catalysing-infuser",
      "name": "Vaal Catalysing Infuser",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxDYXRhbHlzdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c9f7be28c/VaalCatalyst.png",
-     "divine": 85.5,
-     "volume": 57.0,
-     "change_7d": -19.3,
-     "change_24h": 22.8,
+     "divine": 99.0,
+     "volume": 49.5,
+     "change_7d": 8.39,
+     "change_24h": 37.0,
      "spark": [
-      -2.28,
-      7.2,
-      -37.98,
-      -39.23,
-      -47.38,
-      -34.26,
-      -19.3
+      1.52,
+      21.76,
+      -28.96,
+      -6.31,
+      -35.68,
+      -20.91,
+      8.39
      ]
     },
     {
      "id": "fracturing-orb",
      "name": "Fracturing Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRnJhY3R1cmluZ09yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8b85ed1dc2/FracturingOrb.png",
-     "divine": 38.56,
-     "volume": 334.2,
-     "change_7d": 6.46,
-     "change_24h": -4.1,
+     "divine": 37.3,
+     "volume": 273.5,
+     "change_7d": -0.37,
+     "change_24h": -6.4,
      "spark": [
-      -3.96,
-      -5.68,
-      4.3,
-      -0.97,
-      -0.09,
-      11.0,
-      6.46
+      -6.94,
+      -8.51,
+      1.0,
+      -0.6,
+      -8.2,
+      6.45,
+      -0.37
      ]
     },
     {
      "id": "vaal-blacksmiths-infuser",
      "name": "Vaal Blacksmith's Infuser",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxCbGFja3NtaXRoc1doZXRzdG9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/193a2f8085/VaalBlacksmithsWhetstone.png",
-     "divine": 17.44,
-     "volume": 46.5,
-     "change_7d": 197.7,
-     "change_24h": 76.1,
+     "divine": 17.63,
+     "volume": 79.33,
+     "change_7d": 194.8,
+     "change_24h": 66.0,
      "spark": [
-      45.61,
-      48.43,
-      30.74,
-      22.1,
-      36.44,
-      69.07,
-      197.7
-     ]
-    },
-    {
-     "id": "kamasas-orb-of-sacrifice",
-     "name": "Kamasa's Orb of Sacrifice",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNvcnJ1cHRpb25PcmIzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/00e0cd1060/IncursionCorruptionOrb3.png",
-     "divine": 11.0,
-     "volume": 1.83,
-     "change_7d": 10,
-     "change_24h": -71.1,
-     "spark": [
-      0,
-      0,
-      423.3,
-      495.0,
-      267.5,
-      280,
-      10
-     ]
-    },
-    {
-     "id": "orb-of-extraction",
-     "name": "Orb of Extraction",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblNvY2tldGFibGVFeHRyYWN0b3JDdXJyZW5jeSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dae9dfbb5e/IncursionSocketableExtractorCurrency.png",
-     "divine": 9.25,
-     "volume": 6.17,
-     "change_7d": -31.99,
-     "change_24h": -42.2,
-     "spark": [
-      -31.85,
-      -36.08,
-      -10.98,
-      17.03,
-      19.18,
-      17.65,
-      -31.99
-     ]
-    },
-    {
-     "id": "crystallised-corruption",
-     "name": "Crystallised Corruption",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNyeXN0YWxsaXNlZENvcnJ1cHRpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7bb759396f/IncursionCrystallisedCorruption.png",
-     "divine": 7.1,
-     "volume": 105.3,
-     "change_7d": -27.96,
-     "change_24h": -2.8,
-     "spark": [
-      -12.09,
-      11.26,
-      27.61,
-      -25.39,
-      -28.03,
-      -25.89,
-      -27.96
+      43.08,
+      26.02,
+      16.35,
+      10.83,
+      36.69,
+      77.54,
+      194.8
      ]
     },
     {
      "id": "ancient-infuser",
      "name": "Ancient Infuser",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkFuY2llbnRJbmZ1c2lvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7d23730590/IncursionAncientInfusion.png",
-     "divine": 5.82,
-     "volume": 10.67,
-     "change_7d": -54.37,
-     "change_24h": 46.1,
+     "divine": 8.73,
+     "volume": 32.0,
+     "change_7d": -12.73,
+     "change_24h": 184.6,
      "spark": [
-      38.03,
-      -13.96,
-      -58.21,
-      -46.26,
-      -49.72,
-      -68.77,
-      -54.37
+      31.23,
+      -4.65,
+      -47.19,
+      -40,
+      -48.32,
+      -69.34,
+      -12.73
+     ]
+    },
+    {
+     "id": "crystallised-corruption",
+     "name": "Crystallised Corruption",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNyeXN0YWxsaXNlZENvcnJ1cHRpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7bb759396f/IncursionCrystallisedCorruption.png",
+     "divine": 7.71,
+     "volume": 141.3,
+     "change_7d": -0.77,
+     "change_24h": 22.3,
+     "spark": [
+      20.47,
+      39.27,
+      57.11,
+      -10.19,
+      -9.75,
+      -18.88,
+      -0.77
+     ]
+    },
+    {
+     "id": "architects-orb",
+     "name": "Architect's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png",
+     "divine": 6.0,
+     "volume": 92.0,
+     "change_7d": -23.27,
+     "change_24h": 8.5,
+     "spark": [
+      1.14,
+      -9.65,
+      -4.88,
+      -27.23,
+      -9.0,
+      -29.29,
+      -23.27
+     ]
+    },
+    {
+     "id": "vaal-arcanists-infuser",
+     "name": "Vaal Arcanist's Infuser",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWxBcmNhbmlzdHNFdGNoZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3eb344ecc5/VaalArcanistsEtcher.png",
+     "divine": 5.0,
+     "volume": 0.83,
+     "change_7d": 3.45,
+     "change_24h": 11.1,
+     "spark": [
+      0,
+      -13.36,
+      2.87,
+      -6.9,
+      3.45,
+      -6.9,
+      3.45
      ]
     },
     {
@@ -160,178 +178,160 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNvcnJ1cHRpb25PcmI0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5102a7c2f5/IncursionCorruptionOrb4.png",
      "divine": 5.0,
      "volume": 0.83,
-     "change_7d": -83.33,
+     "change_7d": -79.87,
      "change_24h": -50.0,
      "spark": [
-      -31.67,
       0,
-      -66.67,
-      -66.67,
-      30,
-      -66.67,
-      -83.33
-     ]
-    },
-    {
-     "id": "perfect-chaos-orb",
-     "name": "Perfect Chaos Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
-     "divine": 3.81,
-     "volume": 633.7,
-     "change_7d": 27.99,
-     "change_24h": 5.1,
-     "spark": [
-      7.69,
-      13.84,
-      29.95,
-      28.83,
-      28.69,
-      21.73,
-      27.99
-     ]
-    },
-    {
-     "id": "architects-orb",
-     "name": "Architect's Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkdyZWF0ZXJWYWFsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7ba6f79f63/IncursionGreaterVaalOrb.png",
-     "divine": 3.7,
-     "volume": 62.83,
-     "change_7d": -48.87,
-     "change_24h": -32.6,
-     "spark": [
-      6.46,
-      -2.6,
-      2.3,
-      -22.58,
-      1.85,
-      -24.15,
-      -48.87
+      20.81,
+      -59.73,
+      -59.73,
+      57.05,
+      -59.73,
+      -79.87
      ]
     },
     {
      "id": "cryptic-key",
      "name": "Cryptic Key",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU3Ryb25nYm94U2tlbGV0b25LZXkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ae08d02326/StrongboxSkeletonKey.png",
-     "divine": 2.68,
-     "volume": 53.5,
-     "change_7d": 167.5,
-     "change_24h": 3.8,
+     "divine": 4.92,
+     "volume": 21.33,
+     "change_7d": 392.3,
+     "change_24h": 34.2,
      "spark": [
-      2.5,
-      63.07,
-      89.81,
-      68.42,
-      0,
-      157.6,
-      167.5
+      31.61,
+      36.91,
+      95.15,
+      68.97,
+      0.46,
+      266.9,
+      392.3
      ]
     },
     {
-     "id": "vaal-cultivation-orb",
-     "name": "Vaal Cultivation Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkhpc3RvcmljVmFhbE9yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/07d4d75931/IncursionHistoricVaalOrb.png",
-     "divine": 2.07,
-     "volume": 28.33,
-     "change_7d": -4.32,
-     "change_24h": 2.5,
+     "id": "perfect-chaos-orb",
+     "name": "Perfect Chaos Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
+     "divine": 3.8,
+     "volume": 475.7,
+     "change_7d": 30.14,
+     "change_24h": 4.1,
      "spark": [
-      -13.39,
-      10.08,
-      -3.93,
-      -6.77,
-      9.11,
-      -6.68,
-      -4.32
+      9.26,
+      15.75,
+      34.83,
+      29.94,
+      29.87,
+      24.98,
+      30.14
      ]
     },
     {
      "id": "vaal-armourers-infuser",
      "name": "Vaal Armourer's Infuser",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL1ZhYWtBcm1vdXJlcnNTY3JhcCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f9e1c7e389/VaakArmourersScrap.png",
-     "divine": 1.94,
-     "volume": 52.33,
-     "change_7d": 20.34,
-     "change_24h": 10.5,
+     "divine": 2.41,
+     "volume": 44.5,
+     "change_7d": 55.72,
+     "change_24h": 57.9,
      "spark": [
-      16.63,
-      30.55,
-      49.32,
-      4.03,
-      42.31,
-      8.86,
-      20.34
+      26.53,
+      34.62,
+      45.33,
+      5.23,
+      39.53,
+      -1.35,
+      55.72
      ]
     },
     {
-     "id": "greater-chaos-orb",
-     "name": "Greater Chaos Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
-     "divine": 1.54,
-     "volume": 506.7,
-     "change_7d": -8.96,
-     "change_24h": 17.9,
+     "id": "vaal-cultivation-orb",
+     "name": "Vaal Cultivation Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkhpc3RvcmljVmFhbE9yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/07d4d75931/IncursionHistoricVaalOrb.png",
+     "divine": 2.17,
+     "volume": 25.33,
+     "change_7d": 32.4,
+     "change_24h": 4.4,
      "spark": [
-      -10.15,
-      -33.42,
-      -17.31,
-      -37.85,
-      -6.1,
-      -22.8,
-      -8.96
+      20.84,
+      43.97,
+      33.19,
+      23.69,
+      43.88,
+      26.84,
+      32.4
      ]
     },
     {
      "id": "perfect-jewellers-orb",
      "name": "Perfect Jeweller's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
-     "divine": 1.52,
-     "volume": 72.83,
-     "change_7d": 29.98,
-     "change_24h": 0.6,
+     "divine": 1.7,
+     "volume": 87.5,
+     "change_7d": 0.63,
+     "change_24h": 10.1,
      "spark": [
-      13.57,
-      55.57,
-      45.58,
-      46.5,
-      41.39,
-      29.25,
-      29.98
+      -16.08,
+      3.33,
+      4.62,
+      -2.18,
+      0.15,
+      -8.64,
+      0.63
+     ]
+    },
+    {
+     "id": "greater-chaos-orb",
+     "name": "Greater Chaos Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
+     "divine": 1.41,
+     "volume": 346.3,
+     "change_7d": 32.88,
+     "change_24h": -5.2,
+     "spark": [
+      38.03,
+      9.76,
+      28.05,
+      3.43,
+      42.2,
+      40.17,
+      32.88
      ]
     },
     {
      "id": "core-destabiliser",
      "name": "Core Destabiliser",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvbkNvcmVEZXN0YWJsaXNlciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e613c14ed7/IncursionCoreDestabliser.png",
-     "divine": 1.1,
-     "volume": 1.83,
-     "change_7d": 10.0,
-     "change_24h": 9.6,
+     "divine": 1.13,
+     "volume": 4.33,
+     "change_7d": -44.4,
+     "change_24h": 12.5,
      "spark": [
-      54.63,
-      8.65,
-      83.74,
-      15.87,
-      67.82,
-      0.33,
-      10.0
+      -43.29,
+      -46.54,
+      2.69,
+      -29.64,
+      -25.56,
+      -50.59,
+      -44.4
      ]
     },
     {
      "id": "perfect-exalted-orb",
      "name": "Perfect Exalted Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-     "divine": 1.04,
-     "volume": 419.5,
-     "change_7d": -9.37,
-     "change_24h": -3.6,
+     "divine": 1.03,
+     "volume": 310.3,
+     "change_7d": -8.84,
+     "change_24h": -5.4,
      "spark": [
-      0.47,
-      1.23,
-      -2.44,
-      1.26,
-      -1.83,
-      -5.97,
-      -9.37
+      1.73,
+      0.13,
+      -3.21,
+      3.35,
+      -4.26,
+      -3.63,
+      -8.84
      ]
     },
     {
@@ -339,53 +339,53 @@
      "name": "Divine Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2986e220b3/CurrencyModValues.png",
      "divine": 1.0,
-     "volume": 1172.0,
-     "change_7d": -11.43,
-     "change_24h": 2.4,
+     "volume": 2641.0,
+     "change_7d": -4.17,
+     "change_24h": 11.6,
      "spark": [
-      -2.93,
-      -1.31,
-      -8.03,
-      -11.03,
-      -16.04,
-      -13.5,
-      -11.43
+      -2.65,
+      -2.26,
+      -8.52,
+      -9.5,
+      -15.78,
+      -14.11,
+      -4.17
      ]
     },
     {
      "id": "perfect-regal-orb",
      "name": "Perfect Regal Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
-     "divine": 0.5676,
-     "volume": 7.0,
-     "change_7d": 16.35,
-     "change_24h": 35.7,
+     "divine": 0.4972,
+     "volume": 14.67,
+     "change_7d": 380.6,
+     "change_24h": 53.3,
      "spark": [
-      -14.12,
-      32.72,
-      38.08,
-      5.28,
-      -11.23,
-      -14.23,
-      16.35
+      351.7,
+      541.5,
+      527.1,
+      321.8,
+      399.7,
+      213.5,
+      380.6
      ]
     },
     {
      "id": "chaos",
      "name": "Chaos Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c0ca392a78/CurrencyRerollRare.png",
-     "divine": 0.4477,
-     "volume": 1172.0,
-     "change_7d": 12.9,
-     "change_24h": -2.5,
+     "divine": 0.4145,
+     "volume": 2641.0,
+     "change_7d": 4.28,
+     "change_24h": -10.5,
      "spark": [
-      3.12,
-      1.5,
-      8.93,
-      12.53,
-      19.12,
-      15.79,
-      12.9
+      2.71,
+      2.33,
+      9.41,
+      10.88,
+      18.7,
+      16.45,
+      4.28
      ]
     },
     {
@@ -394,113 +394,131 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
      "divine": 0.3333,
      "volume": 4.17,
-     "change_7d": 98.87,
-     "change_24h": 43.1,
+     "change_7d": 0,
+     "change_24h": 114.7,
      "spark": [
       0,
-      147.7,
-      198.3,
-      198.3,
-      60.2,
-      38.99,
-      98.87
-     ]
-    },
-    {
-     "id": "gcp",
-     "name": "Gemcutter's Prism",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
-     "divine": 0.3061,
-     "volume": 10.0,
-     "change_7d": -46.17,
-     "change_24h": 68.5,
-     "spark": [
-      -68.68,
-      -51.26,
-      -68.6,
-      -79.84,
-      -58.35,
-      -68.05,
-      -46.17
+      -6.43,
+      50.0,
+      50.0,
+      -19.44,
+      -53.42,
+      0
      ]
     },
     {
      "id": "annul",
      "name": "Orb of Annulment",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
-     "divine": 0.2656,
-     "volume": 153.8,
-     "change_7d": -30.26,
-     "change_24h": -8.3,
+     "divine": 0.2569,
+     "volume": 101.2,
+     "change_7d": -28.18,
+     "change_24h": -13.6,
      "spark": [
-      -7.4,
-      -14.31,
-      -18.71,
-      -20.04,
-      -16.8,
-      -23.94,
-      -30.26
+      -0.79,
+      -9.65,
+      -13.5,
+      -15.2,
+      -10.68,
+      -16.87,
+      -28.18
+     ]
+    },
+    {
+     "id": "gcp",
+     "name": "Gemcutter's Prism",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
+     "divine": 0.25,
+     "volume": 68.67,
+     "change_7d": -35.18,
+     "change_24h": 10.3,
+     "spark": [
+      -58.51,
+      -38.14,
+      -54.7,
+      -72.24,
+      -39.26,
+      -41.22,
+      -35.18
+     ]
+    },
+    {
+     "id": "greater-exalted-orb",
+     "name": "Greater Exalted Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
+     "divine": 0.209,
+     "volume": 8.5,
+     "change_7d": -5.94,
+     "change_24h": 75.2,
+     "spark": [
+      -39.8,
+      -8.47,
+      -20.61,
+      -39.34,
+      -8.53,
+      -46.32,
+      -5.94
      ]
     },
     {
      "id": "greater-jewellers-orb",
      "name": "Greater Jeweller's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
-     "divine": 0.1656,
-     "volume": 4.17,
-     "change_7d": 1819,
+     "divine": 0.1667,
+     "volume": 0.67,
+     "change_7d": 199.1,
      "change_24h": 1.1,
      "spark": [
-      2352,
-      2218,
-      2180,
-      2218,
-      2154,
-      1798,
-      1819
+      262.6,
+      248.6,
+      263.2,
+      258.9,
+      240.4,
+      195.9,
+      199.1
      ]
     },
     {
      "id": "perfect-orb-of-augmentation",
      "name": "Perfect Orb of Augmentation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-     "divine": 0.156,
-     "volume": 22.67,
-     "change_7d": 40.58,
-     "change_24h": -24.2,
+     "divine": 0.1372,
+     "volume": 22.33,
+     "change_7d": 16.94,
+     "change_24h": -43.5,
      "spark": [
-      122.3,
-      97.15,
-      168.9,
-      109.0,
-      128.4,
-      85.35,
-      40.58
+      119.0,
+      90.43,
+      158.3,
+      124.4,
+      97.9,
+      106.8,
+      16.94
      ]
     },
     {
      "id": "chance",
      "name": "Orb of Chance",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-     "divine": 0.1281,
-     "volume": 20.0,
-     "change_7d": -48.66,
-     "change_24h": 48.6,
+     "divine": 0.1192,
+     "volume": 6.83,
+     "change_7d": -60.21,
+     "change_24h": 54.8,
      "spark": [
-      13.76,
-      5.42,
-      -61.53,
-      -37.22,
-      -45.2,
-      -65.46,
-      -48.66
+      -2.87,
+      -34.3,
+      -65.32,
+      -51.13,
+      -52.69,
+      -74.29,
+      -60.21
      ]
     },
     {
      "id": "vaal-siphoner",
      "name": "Vaal Siphoner",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvSW5jdXJzaW9uQ3JhZnRpbmdPcmJzL0luY3Vyc2lvblZhYWxTaXBob25lciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/070fd020d7/IncursionVaalSiphoner.png",
-     "divine": 0.07879,
+     "divine": 0.08677,
      "volume": 0.01,
      "change_7d": 0,
      "change_24h": null,
@@ -515,111 +533,111 @@
      ]
     },
     {
+     "id": "vaal",
+     "name": "Vaal Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
+     "divine": 0.08541,
+     "volume": 33.17,
+     "change_7d": 209.4,
+     "change_24h": 50.7,
+     "spark": [
+      188.6,
+      138.8,
+      90.97,
+      38.96,
+      67.32,
+      105.3,
+      209.4
+     ]
+    },
+    {
      "id": "perfect-orb-of-transmutation",
      "name": "Perfect Orb of Transmutation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
      "divine": 0.07143,
-     "volume": 0.17,
-     "change_7d": -14.95,
-     "change_24h": 0.7,
+     "volume": 1.83,
+     "change_7d": -16.94,
+     "change_24h": 0.0,
      "spark": [
-      8.25,
-      8.25,
-      -10.6,
-      -2.21,
-      -3.32,
-      -15.51,
-      -14.95
-     ]
-    },
-    {
-     "id": "greater-exalted-orb",
-     "name": "Greater Exalted Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-     "divine": 0.04745,
-     "volume": 2.17,
-     "change_7d": -70.55,
-     "change_24h": -61.4,
-     "spark": [
-      -33.91,
-      28.76,
-      5.2,
-      -9.78,
-      6.6,
-      -23.69,
-      -70.55
+      5.71,
+      5.71,
+      -8.62,
+      -4.89,
+      -8.82,
+      -16.94,
+      -16.94
      ]
     },
     {
      "id": "etcher",
      "name": "Arcanist's Etcher",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png",
-     "divine": 0.02778,
-     "volume": 2.5,
-     "change_7d": 34.1,
-     "change_24h": -59.4,
+     "divine": 0.06977,
+     "volume": 1.5,
+     "change_7d": -0.95,
+     "change_24h": -3.5,
      "spark": [
-      208.6,
-      505.4,
-      530.3,
-      424.5,
-      689.6,
-      230.6,
-      34.1
-     ]
-    },
-    {
-     "id": "vaal",
-     "name": "Vaal Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
-     "divine": 0.02573,
-     "volume": 12.5,
-     "change_7d": 12.27,
-     "change_24h": -37.5,
-     "spark": [
-      164.0,
-      270.0,
-      129.3,
-      55.9,
-      118.4,
-      79.67,
-      12.27
+      18.15,
+      69.11,
+      104.8,
+      -32.65,
+      87.46,
+      2.68,
+      -0.95
      ]
     },
     {
      "id": "scrap",
      "name": "Armourer's Scrap",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
-     "divine": 0.0255,
-     "volume": 15.0,
-     "change_7d": -42.37,
-     "change_24h": -23.2,
+     "divine": 0.03997,
+     "volume": 8.33,
+     "change_7d": 213.3,
+     "change_24h": 11.7,
      "spark": [
-      5.49,
-      147.0,
-      63.98,
-      -14.54,
-      19.49,
-      -24.99,
-      -42.37
+      243.0,
+      588.2,
+      471.6,
+      152.0,
+      316.9,
+      180.5,
+      213.3
      ]
     },
     {
      "id": "bauble",
      "name": "Glassblower's Bauble",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lGbGFza1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1cec279e01/CurrencyFlaskQuality.png",
-     "divine": 0.02317,
-     "volume": 2.0,
-     "change_7d": -4.09,
-     "change_24h": -74.7,
+     "divine": 0.02857,
+     "volume": 0.33,
+     "change_7d": 42.86,
+     "change_24h": -66.2,
      "spark": [
-      197.2,
-      364.5,
-      346.9,
-      302.1,
-      289.4,
-      278.5,
-      -4.09
+      255.8,
+      521.5,
+      431.3,
+      220.2,
+      390.9,
+      322.4,
+      42.86
+     ]
+    },
+    {
+     "id": "whetstone",
+     "name": "Blacksmith's Whetstone",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
+     "divine": 0.02817,
+     "volume": 1.67,
+     "change_7d": -7.69,
+     "change_24h": 50.7,
+     "spark": [
+      -23.84,
+      4.61,
+      -11.33,
+      5.71,
+      -20.2,
+      -38.76,
+      -7.69
      ]
     },
     {
@@ -627,35 +645,35 @@
      "name": "Artificer's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
      "divine": 0.01961,
-     "volume": 0.33,
-     "change_7d": -97.22,
-     "change_24h": 3.3,
+     "volume": 0.5,
+     "change_7d": -97.65,
+     "change_24h": 2.2,
      "spark": [
-      0,
-      -95.14,
-      -97.22,
-      -97.25,
-      -97.31,
-      -97.31,
-      -97.22
+      -96.02,
+      -95.63,
+      -97.65,
+      -97.68,
+      -97.65,
+      -97.7,
+      -97.65
      ]
     },
     {
-     "id": "whetstone",
-     "name": "Blacksmith's Whetstone",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
-     "divine": 0.01044,
-     "volume": 2.17,
-     "change_7d": -66.59,
-     "change_24h": -40.8,
+     "id": "aug",
+     "name": "Orb of Augmentation",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
+     "divine": 0.01961,
+     "volume": 0.17,
+     "change_7d": 0,
+     "change_24h": 67.6,
      "spark": [
-      -24.64,
-      -12.79,
-      -13.78,
-      2.7,
-      -26.44,
-      -43.61,
-      -66.59
+      -2.48,
+      null,
+      -47.45,
+      -36.25,
+      -59.61,
+      -40.33,
+      0
      ]
     },
     {
@@ -663,29 +681,29 @@
      "name": "Orb of Alchemy",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9SYXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b80b44821/CurrencyUpgradeToRare.png",
      "divine": 0.01,
-     "volume": 1.0,
-     "change_7d": -5.26,
-     "change_24h": -44.9,
+     "volume": 1.5,
+     "change_7d": -9.62,
+     "change_24h": -52.7,
      "spark": [
-      46.6,
-      98.52,
-      34.17,
-      33.85,
-      2.63,
-      71.8,
-      -5.26
+      84.19,
+      58.89,
+      31.1,
+      27.7,
+      25.34,
+      90.96,
+      -9.62
      ]
     },
     {
      "id": "chance-shard",
      "name": "Chance Shard",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWVTaGFyZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9828a70270/CurrencyUpgradeToUniqueShard.png",
-     "divine": 0.00808,
+     "divine": 0.0089,
      "volume": 0.0,
      "change_7d": 100,
      "change_24h": 100.0,
      "spark": [
-      null,
+      0,
       0,
       0,
       0,
@@ -698,72 +716,72 @@
      "id": "regal",
      "name": "Regal Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
-     "divine": 0.00667,
-     "volume": 1.17,
-     "change_7d": -28.67,
-     "change_24h": -31.8,
+     "divine": 0.00286,
+     "volume": 0.07,
+     "change_7d": 36.5,
+     "change_24h": 323.9,
      "spark": [
-      325.5,
-      1401,
-      69.19,
-      825.4,
-      24.04,
-      4.58,
-      -28.67
+      0,
+      32.45,
+      82.25,
+      -30.88,
+      -29.68,
+      -67.8,
+      36.5
      ]
     },
     {
      "id": "exalted",
      "name": "Exalted Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad7c366789/CurrencyAddModToRare.png",
-     "divine": 0.00202,
-     "volume": 22.67,
-     "change_7d": -46.68,
-     "change_24h": -34.5,
+     "divine": 0.00222,
+     "volume": 23.5,
+     "change_7d": -37.6,
+     "change_24h": -23.5,
      "spark": [
-      3.62,
-      6.77,
-      4.75,
-      0.99,
-      0.17,
-      -18.64,
-      -46.68
-     ]
-    },
-    {
-     "id": "lesser-jewellers-orb",
-     "name": "Lesser Jeweller's Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
-     "divine": 0.00018,
-     "volume": 0.0,
-     "change_7d": 9.09,
-     "change_24h": 0.0,
-     "spark": [
-      -95.31,
-      101.4,
-      6.36,
-      39.68,
-      6.87,
-      9.09,
-      9.09
+      7.4,
+      9.18,
+      11.05,
+      5.04,
+      5.8,
+      -18.43,
+      -37.6
      ]
     },
     {
      "id": "transmute",
      "name": "Orb of Transmutation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
-     "divine": 0.0001,
+     "divine": 0.00011,
      "volume": 0.0,
-     "change_7d": -33.66,
+     "change_7d": -31.16,
      "change_24h": -52.4,
      "spark": [
       0,
-      -53.56,
-      85.11,
-      84.75,
+      40.9,
+      92.07,
+      91.71,
       null,
-      39.32,
-      -33.66
+      44.56,
+      -31.16
+     ]
+    },
+    {
+     "id": "wisdom",
+     "name": "Scroll of Wisdom",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lJZGVudGlmaWNhdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/884f7bc58b/CurrencyIdentification.png",
+     "divine": 1e-05,
+     "volume": 0.0,
+     "change_7d": -97.5,
+     "change_24h": -96.7,
+     "spark": [
+      0,
+      0,
+      0,
+      -31.88,
+      -34.16,
+      -23.97,
+      -97.5
      ]
     }
    ]
@@ -778,90 +796,90 @@
      "id": "omen-of-sinistral-annulment",
      "name": "Omen of Sinistral Annulment",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyUHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b9eaf38592/VoodooOmens2Purple.png",
-     "divine": 176.1,
-     "volume": 910.0,
-     "change_7d": -6.0,
-     "change_24h": -0.9,
+     "divine": 176.0,
+     "volume": 938.8,
+     "change_7d": 0.76,
+     "change_24h": -1.2,
      "spark": [
-      -6.58,
-      -5.76,
-      -5.15,
-      -3.58,
-      -3.29,
-      -5.1,
-      -6.0
+      -0.52,
+      1.43,
+      2.21,
+      3.15,
+      3.63,
+      2.03,
+      0.76
      ]
     },
     {
      "id": "omen-of-sinistral-erasure",
      "name": "Omen of Sinistral Erasure",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0cfa6959be/VoodooOmens2Dark.png",
-     "divine": 130.0,
-     "volume": 43.33,
-     "change_7d": -30.13,
-     "change_24h": -38.8,
+     "divine": 131.0,
+     "volume": 43.67,
+     "change_7d": -29.75,
+     "change_24h": -32.9,
      "spark": [
-      -3.98,
-      -2.81,
-      5.15,
-      6.63,
-      15.14,
-      14.21,
-      -30.13
+      -3.68,
+      -1.31,
+      8.47,
+      3.55,
+      19.05,
+      4.76,
+      -29.75
      ]
     },
     {
      "id": "omen-of-dextral-erasure",
      "name": "Omen of Dextral Erasure",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6e2bb52963/VoodooOmens3Dark.png",
-     "divine": 125.7,
-     "volume": 335.2,
-     "change_7d": -1.3,
-     "change_24h": -5.9,
+     "divine": 128.5,
+     "volume": 257.0,
+     "change_7d": 7.06,
+     "change_24h": 3.8,
      "spark": [
-      -7.33,
-      -1.56,
-      6.75,
-      -8.27,
-      1.11,
-      4.84,
-      -1.3
+      -3.97,
+      -7.94,
+      12.65,
+      2.24,
+      9.31,
+      3.13,
+      7.06
      ]
     },
     {
      "id": "omen-of-dextral-annulment",
      "name": "Omen of Dextral Annulment",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzUHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d901658529/VoodooOmens3Purple.png",
-     "divine": 106.5,
-     "volume": 337.2,
-     "change_7d": -17.52,
-     "change_24h": -7.3,
+     "divine": 106.1,
+     "volume": 530.7,
+     "change_7d": -27.35,
+     "change_24h": -7.2,
      "spark": [
-      10.08,
-      18.15,
-      -0.36,
-      -10.41,
-      -4.99,
-      -10.98,
-      -17.52
+      -2.96,
+      0.42,
+      -13.83,
+      -18.96,
+      -15.58,
+      -21.69,
+      -27.35
      ]
     },
     {
      "id": "omen-of-whittling",
      "name": "Omen of Whittling",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxRGFyayIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2dea0999d5/VoodooOmens1Dark.png",
-     "divine": 84.82,
-     "volume": 1428.0,
-     "change_7d": 5.0,
+     "divine": 83.32,
+     "volume": 1597.0,
+     "change_7d": -0.13,
      "change_24h": 7.3,
      "spark": [
-      0.91,
-      3.66,
-      -5.02,
-      -1.75,
-      5.67,
-      -2.12,
-      5.0
+      -2.16,
+      -0.36,
+      -8.92,
+      -4.92,
+      1.63,
+      -6.96,
+      -0.13
      ]
     },
     {
@@ -871,14 +889,14 @@
      "divine": 72.0,
      "volume": 12.0,
      "change_7d": 60,
-     "change_24h": 182.3,
+     "change_24h": 242.8,
      "spark": [
       -26.67,
-      -28.57,
-      -3.33,
-      -20.28,
-      28.89,
-      -43.33,
+      -24.48,
+      -10.0,
+      -5.0,
+      27.41,
+      -53.33,
       60
      ]
     },
@@ -886,36 +904,36 @@
      "id": "omen-of-light",
      "name": "Omen of Light",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQW5udWxSZW1vdmVBYnlzc01vZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/eb39bcb3d7/OmenOnAnnulRemoveAbyssMod.png",
-     "divine": 60.42,
-     "volume": 4220.0,
-     "change_7d": -11.06,
-     "change_24h": 0.3,
+     "divine": 56.49,
+     "volume": 2486.0,
+     "change_7d": -16.71,
+     "change_24h": -5.4,
      "spark": [
-      -3.29,
-      -3.02,
-      -1.49,
-      -5.65,
-      -7.93,
-      -11.3,
-      -11.06
+      -3.78,
+      -1.17,
+      -2.43,
+      -5.79,
+      -7.88,
+      -11.92,
+      -16.71
      ]
     },
     {
      "id": "head-of-the-king",
      "name": "Head of the King",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9LaW5nb2Z0aGVNaXN0SGVhZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/254e341ba3/KingoftheMistHead.png",
-     "divine": 25.39,
-     "volume": 97.33,
-     "change_7d": -39.7,
-     "change_24h": 1.2,
+     "divine": 30.5,
+     "volume": 30.5,
+     "change_7d": -21.6,
+     "change_24h": 5.3,
      "spark": [
-      -12.91,
-      -25.37,
-      -18.4,
-      -16.51,
-      -17.74,
-      -40.39,
-      -39.7
+      -6.69,
+      -20.81,
+      -8.34,
+      -4.28,
+      -14.36,
+      -25.58,
+      -21.6
      ]
     },
     {
@@ -923,14 +941,14 @@
      "name": "Omen of the Hunt",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnM0R3JlZW4iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4800eedd0e/VoodooOmens4Green.png",
      "divine": 24.0,
-     "volume": 8.0,
+     "volume": 20.0,
      "change_7d": 60,
      "change_24h": 60.0,
      "spark": [
       null,
       0,
-      null,
-      93.33,
+      90.0,
+      96.67,
       0,
       null,
       60
@@ -940,54 +958,54 @@
      "id": "omen-of-sanctification",
      "name": "Omen of Sanctification",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uRGl2aW5lU2FuY3RpZnkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/895416b2b9/OmenOnDivineSanctify.png",
-     "divine": 15.0,
-     "volume": 22.5,
-     "change_7d": 20.97,
-     "change_24h": -14.0,
+     "divine": 15.58,
+     "volume": 31.17,
+     "change_7d": 17.61,
+     "change_24h": -8.9,
      "spark": [
-      25.68,
-      26.61,
-      22.73,
-      62.3,
-      42.14,
-      40.67,
-      20.97
+      31.0,
+      9.08,
+      25.66,
+      49.69,
+      29.82,
+      29.12,
+      17.61
      ]
     },
     {
-     "id": "omen-of-the-blessed",
-     "name": "Omen of the Blessed",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uRGl2aW5lUmVyb2xsSW1wbGljaXRzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d910191d85/OmenOnDivineRerollImplicits.png",
-     "divine": 6.87,
-     "volume": 17.17,
-     "change_7d": 11.78,
-     "change_24h": 35.0,
+     "id": "omen-of-reinforcements",
+     "name": "Omen of Reinforcements",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnM0UHVycGxlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bed352248c/VoodooOmens4Purple.png",
+     "divine": 9.0,
+     "volume": 1.5,
+     "change_7d": 0,
+     "change_24h": null,
      "spark": [
-      -7.15,
-      -44.9,
-      -26.6,
-      8.92,
-      18.6,
-      -17.22,
-      11.78
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
      ]
     },
     {
      "id": "omen-of-amelioration",
      "name": "Omen of Amelioration",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b5ee965352/VoodooOmens3Blue.png",
-     "divine": 2.21,
-     "volume": 24.33,
-     "change_7d": -49.86,
-     "change_24h": -14.2,
+     "divine": 2.82,
+     "volume": 31.5,
+     "change_7d": -17.97,
+     "change_24h": -15.5,
      "spark": [
-      1.58,
-      -22.16,
-      -41.61,
-      -41.4,
-      -42.14,
-      -41.57,
-      -49.86
+      18.74,
+      -20.93,
+      -14.35,
+      -18.44,
+      -38.54,
+      -2.91,
+      -17.97
      ]
     },
     {
@@ -997,141 +1015,105 @@
      "divine": 2.08,
      "volume": 4.17,
      "change_7d": 108.3,
-     "change_24h": -79.2,
+     "change_24h": -87.6,
      "spark": [
-      0,
+      null,
       null,
       0,
-      1680,
+      1800,
       1250,
-      900,
+      1586,
       108.3
-     ]
-    },
-    {
-     "id": "omen-of-catalysing-exaltation",
-     "name": "Omen of Catalysing Exaltation",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uRXhhbHRDb25zdW1lUXVhbGl0eSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ca4d0db767/OmenOnExaltConsumeQuality.png",
-     "divine": 2.0,
-     "volume": 0.33,
-     "change_7d": 159.7,
-     "change_24h": 321.1,
-     "spark": [
-      0,
-      38.52,
-      -29.43,
-      -47.5,
-      -39.41,
-      -38.33,
-      159.7
-     ]
-    },
-    {
-     "id": "omen-of-chaotic-effectiveness",
-     "name": "Omen of Chaotic Effectiveness",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png",
-     "divine": 1.92,
-     "volume": 58.83,
-     "change_7d": 47.46,
-     "change_24h": 41.2,
-     "spark": [
-      14.15,
-      1.21,
-      23.62,
-      17.88,
-      5.12,
-      4.44,
-      47.46
      ]
     },
     {
      "id": "omen-of-chaotic-quantity",
      "name": "Omen of Chaotic Quantity",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBQYWNrU2l6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9ea6c86009/OmenOnChaosMapPackSize.png",
-     "divine": 1.78,
-     "volume": 44.0,
-     "change_7d": -34.5,
-     "change_24h": 68.0,
+     "divine": 1.74,
+     "volume": 82.83,
+     "change_7d": -30.13,
+     "change_24h": 68.1,
      "spark": [
-      -17.34,
-      -32.6,
-      -29.31,
-      -36.68,
-      -42.83,
-      -61.01,
-      -34.5
-     ]
-    },
-    {
-     "id": "omen-of-sinistral-exaltation",
-     "name": "Omen of Sinistral Exaltation",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png",
-     "divine": 1.72,
-     "volume": 30.67,
-     "change_7d": -36.01,
-     "change_24h": 20.1,
-     "spark": [
-      -49.94,
-      -38.43,
-      -44.92,
-      -34.01,
-      -41.11,
-      -46.72,
-      -36.01
+      -12.44,
+      -27.76,
+      -25.31,
+      -24.92,
+      -39.9,
+      -58.43,
+      -30.13
      ]
     },
     {
      "id": "omen-of-sinistral-crystallisation",
      "name": "Omen of Sinistral Crystallisation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VQcmVmaXgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/75263d6201/OmenOnPerfectEssencePrefix.png",
-     "divine": 1.68,
-     "volume": 9.5,
-     "change_7d": 36.99,
-     "change_24h": 23.4,
+     "divine": 1.67,
+     "volume": 0.83,
+     "change_7d": 80.87,
+     "change_24h": 29.2,
      "spark": [
-      48.8,
-      51.61,
-      42.11,
-      28.62,
-      25.82,
-      10.97,
-      36.99
+      108.9,
+      73.29,
+      95.79,
+      88.6,
+      63.07,
+      40.0,
+      80.87
      ]
     },
     {
-     "id": "omen-of-chaotic-rarity",
-     "name": "Omen of Chaotic Rarity",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUmFyaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e7d9f8657d/OmenOnChaosMapItemRarity.png",
-     "divine": 1.15,
-     "volume": 18.67,
-     "change_7d": 53.95,
-     "change_24h": 16.1,
+     "id": "omen-of-chaotic-effectiveness",
+     "name": "Omen of Chaotic Effectiveness",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBNb25zdGVyRWZmZWN0aXZlbmVzcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1dc9f3dea9/OmenOnChaosMapMonsterEffectiveness.png",
+     "divine": 1.67,
+     "volume": 46.67,
+     "change_7d": 1.43,
+     "change_24h": 33.8,
      "spark": [
-      34.77,
-      35.46,
-      7.94,
-      39.36,
-      38.55,
-      32.59,
-      53.95
+      -10.47,
+      -15.01,
+      -3.06,
+      -4.06,
+      -12.17,
+      -24.22,
+      1.43
      ]
     },
     {
-     "id": "an-audience-with-the-king",
-     "name": "An Audience with the King",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1Zvb2Rvb0tpbmdFZmZpZ3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0b02c113cc/VoodooKingEffigy.png",
-     "divine": 1.0,
-     "volume": 0.5,
-     "change_7d": 33.33,
-     "change_24h": 7.8,
+     "id": "omen-of-sinistral-exaltation",
+     "name": "Omen of Sinistral Exaltation",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6d316b47ee/VoodooOmens2Yellow.png",
+     "divine": 1.58,
+     "volume": 44.17,
+     "change_7d": -29.21,
+     "change_24h": 4.0,
      "spark": [
-      25.76,
-      -0.63,
-      10.13,
-      24.12,
-      9.33,
-      23.67,
-      33.33
+      -51.07,
+      -38.25,
+      -43.67,
+      -38.3,
+      -29.45,
+      -31.94,
+      -29.21
+     ]
+    },
+    {
+     "id": "omen-of-dextral-exaltation",
+     "name": "Omen of Dextral Exaltation",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ed7cf06fa4/VoodooOmens3Yellow.png",
+     "divine": 1.29,
+     "volume": 3.67,
+     "change_7d": 25.83,
+     "change_24h": 58.0,
+     "spark": [
+      -43.34,
+      -32.53,
+      -3.94,
+      20.66,
+      24.39,
+      -20.36,
+      25.83
      ]
     },
     {
@@ -1139,215 +1121,251 @@
      "name": "Omen of Dextral Crystallisation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uUGVyZmVjdEVzc2VuY2VTdWZmaXgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7ec019819e/OmenOnPerfectEssenceSuffix.png",
      "divine": 1.0,
-     "volume": 8.33,
-     "change_7d": 64.29,
-     "change_24h": 14.9,
+     "volume": 2.0,
+     "change_7d": 21.53,
+     "change_24h": 57.9,
      "spark": [
-      34.82,
-      42.06,
-      56.84,
-      36.47,
-      26.1,
-      43.02,
-      64.29
+      12.71,
+      2.96,
+      1.33,
+      9.37,
+      -2.9,
+      -23.05,
+      21.53
      ]
     },
     {
-     "id": "omen-of-dextral-exaltation",
-     "name": "Omen of Dextral Exaltation",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMzWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ed7cf06fa4/VoodooOmens3Yellow.png",
-     "divine": 0.8,
-     "volume": 4.67,
-     "change_7d": 72.31,
-     "change_24h": -32.5,
+     "id": "omen-of-the-blessed",
+     "name": "Omen of the Blessed",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uRGl2aW5lUmVyb2xsSW1wbGljaXRzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d910191d85/OmenOnDivineRerollImplicits.png",
+     "divine": 1.0,
+     "volume": 0.67,
+     "change_7d": -86.44,
+     "change_24h": -73.3,
      "spark": [
-      43.33,
-      125.8,
-      84.69,
-      55.97,
-      268.8,
-      155.4,
-      72.31
-     ]
-    },
-    {
-     "id": "omen-of-the-ancients",
-     "name": "Omen of the Ancients",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhbmNlQW5jaWVudE9yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6392c12c6d/OmenOnChanceAncientOrb.png",
-     "divine": 0.75,
-     "volume": 1.0,
-     "change_7d": 350.0,
-     "change_24h": 95.0,
-     "spark": [
-      184.9,
-      169.8,
-      161.5,
-      129.2,
-      81.02,
-      130.8,
-      350.0
+      -10.41,
+      -61.13,
+      -48.85,
+      8.52,
+      -38.45,
+      -49.26,
+      -86.44
      ]
     },
     {
      "id": "omen-of-bartering",
      "name": "Omen of Bartering",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lblNlbGxWZW5kb3JSYW5kb21pc2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12ef99da8b/OmenSellVendorRandomise.png",
-     "divine": 0.7263,
-     "volume": 11.5,
-     "change_7d": -41.73,
-     "change_24h": 5.4,
+     "divine": 0.9765,
+     "volume": 13.83,
+     "change_7d": -22.27,
+     "change_24h": 101.1,
      "spark": [
-      -19.84,
-      6.05,
-      -10.3,
-      -34.09,
-      -5.3,
-      -44.69,
-      -41.73
+      -16.32,
+      -28.21,
+      -7.98,
+      -17.14,
+      -11.84,
+      -61.34,
+      -22.27
      ]
     },
     {
-     "id": "omen-of-sinistral-necromancy",
-     "name": "Omen of Sinistral Necromancy",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png",
-     "divine": 0.514,
-     "volume": 9.17,
-     "change_7d": 7.76,
-     "change_24h": 62.3,
+     "id": "omen-of-chaotic-rarity",
+     "name": "Omen of Chaotic Rarity",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUmFyaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e7d9f8657d/OmenOnChaosMapItemRarity.png",
+     "divine": 0.9515,
+     "volume": 42.5,
+     "change_7d": 0.91,
+     "change_24h": -4.2,
      "spark": [
-      -58.36,
-      -36.24,
-      -74.13,
-      -68.04,
-      25.79,
-      -33.61,
-      7.76
+      10.14,
+      -19.21,
+      -0.78,
+      14.23,
+      10.12,
+      5.3,
+      0.91
      ]
     },
     {
-     "id": "omen-of-abyssal-echoes",
-     "name": "Omen of Abyssal Echoes",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png",
-     "divine": 0.4457,
-     "volume": 39.0,
-     "change_7d": 27.71,
-     "change_24h": 40.9,
+     "id": "an-audience-with-the-king",
+     "name": "An Audience with the King",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1Zvb2Rvb0tpbmdFZmZpZ3kiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0b02c113cc/VoodooKingEffigy.png",
+     "divine": 0.8889,
+     "volume": 2.67,
+     "change_7d": -1.45,
+     "change_24h": -11.1,
      "spark": [
-      9.74,
-      23.75,
-      -6.51,
-      16.1,
-      28.49,
-      -9.33,
-      27.71
+      -9.46,
+      -2.99,
+      -15.98,
+      0.31,
+      -1.37,
+      10.87,
+      -1.45
+     ]
+    },
+    {
+     "id": "omen-of-the-ancients",
+     "name": "Omen of the Ancients",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhbmNlQW5jaWVudE9yYiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6392c12c6d/OmenOnChanceAncientOrb.png",
+     "divine": 0.8,
+     "volume": 0.67,
+     "change_7d": 380.0,
+     "change_24h": 95.0,
+     "spark": [
+      130.0,
+      177.6,
+      174.7,
+      143.6,
+      68.42,
+      146.2,
+      380.0
      ]
     },
     {
      "id": "omen-of-chaotic-monsters",
      "name": "Omen of Chaotic Monsters",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQ2hhb3NNYXBJdGVtUXVhbnRpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/dcd21d0252/OmenOnChaosMapItemQuantity.png",
-     "divine": 0.3846,
-     "volume": 0.83,
-     "change_7d": -51.92,
-     "change_24h": -20.4,
+     "divine": 0.583,
+     "volume": 25.17,
+     "change_7d": -13.87,
+     "change_24h": 21.5,
      "spark": [
-      -24.37,
-      -36.29,
-      -24.39,
-      -29.38,
-      -45.85,
-      -39.59,
-      -51.92
+      -18.34,
+      -18.65,
+      -11.07,
+      -12.39,
+      -36.21,
+      -29.09,
+      -13.87
      ]
     },
     {
-     "id": "omen-of-greater-exaltation",
-     "name": "Omen of Greater Exaltation",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png",
-     "divine": 0.35,
+     "id": "omen-of-sinistral-necromancy",
+     "name": "Omen of Sinistral Necromancy",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRQcmVmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c0a646414/OmenOnAbyssAddPrefixes.png",
+     "divine": 0.5526,
      "volume": 3.5,
-     "change_7d": -5.85,
-     "change_24h": -7.4,
+     "change_7d": 39.05,
+     "change_24h": 85.0,
      "spark": [
-      -6.91,
-      24.62,
-      27.97,
-      -2.14,
-      8.78,
-      1.69,
-      -5.85
+      -27.13,
+      -63.2,
+      -71.62,
+      -40.96,
+      57.26,
+      -24.84,
+      39.05
+     ]
+    },
+    {
+     "id": "omen-of-abyssal-echoes",
+     "name": "Omen of Abyssal Echoes",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NSZXJvbGxPcHRpb25zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9690f99016/OmenOnAbyssRerollOptions.png",
+     "divine": 0.4754,
+     "volume": 54.67,
+     "change_7d": 99.05,
+     "change_24h": 60.1,
+     "spark": [
+      59.23,
+      74.28,
+      33.53,
+      85.87,
+      81.69,
+      24.35,
+      99.05
+     ]
+    },
+    {
+     "id": "omen-of-refreshment",
+     "name": "Omen of Refreshment",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/213474d1d5/VoodooOmens1Blue.png",
+     "divine": 0.4145,
+     "volume": 0.21,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      0,
+      0,
+      null,
+      null,
+      null,
+      0
      ]
     },
     {
      "id": "omen-of-resurgence",
      "name": "Omen of Resurgence",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMyQmx1ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/044d5086da/VoodooOmens2Blue.png",
-     "divine": 0.3333,
-     "volume": 0.83,
-     "change_7d": -7.65,
-     "change_24h": 28.8,
+     "divine": 0.36,
+     "volume": 1.5,
+     "change_7d": -1.0,
+     "change_24h": 30.3,
      "spark": [
-      0,
-      -7.65,
-      -11.74,
-      -15.3,
-      -6.77,
-      -28.28,
-      -7.65
+      -2.46,
+      -8.33,
+      -24.38,
+      -12.87,
+      -14.51,
+      -24.01,
+      -1.0
      ]
     },
     {
-     "id": "omen-of-putrefaction",
-     "name": "Omen of Putrefaction",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NWZWlsQWxsQW5kQ29ycnVwdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c706ec466/OmenOnAbyssVeilAllAndCorrupt.png",
-     "divine": 0.05,
-     "volume": 0.17,
-     "change_7d": -35.0,
-     "change_24h": -11.4,
+     "id": "omen-of-greater-exaltation",
+     "name": "Omen of Greater Exaltation",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvVm9vZG9vT21lbnMxWWVsbG93Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/22d9b6478d/VoodooOmens1Yellow.png",
+     "divine": 0.3391,
+     "volume": 13.17,
+     "change_7d": -11.32,
+     "change_24h": -6.9,
      "spark": [
-      -7.14,
-      null,
-      -13.33,
-      -9.25,
-      -7.14,
-      -26.6,
-      -35.0
+      -11.03,
+      35.81,
+      12.42,
+      -3.53,
+      5.96,
+      -4.73,
+      -11.32
      ]
     },
     {
      "id": "omen-of-dextral-necromancy",
      "name": "Omen of Dextral Necromancy",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NBZGRTdWZmaXhlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/93e1dd20ce/OmenOnAbyssAddSuffixes.png",
-     "divine": 0.04,
-     "volume": 0.33,
-     "change_7d": -90.2,
-     "change_24h": -87.2,
+     "divine": 0.08389,
+     "volume": 4.17,
+     "change_7d": -79.54,
+     "change_24h": -68.8,
      "spark": [
-      2.3,
-      -16.86,
-      -0.62,
-      -15.21,
-      -13.62,
-      -23.19,
-      -90.2
+      -9.16,
+      -10.11,
+      3.21,
+      -29.42,
+      -9.61,
+      -34.47,
+      -79.54
      ]
     },
     {
-     "id": "omen-of-the-blackblooded",
-     "name": "Omen of the Blackblooded",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NHdWFyZW50ZWVkTGljaFR5cGVNb2QzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7fe7335409/OmenOnAbyssGuarenteedLichTypeMod3.png",
-     "divine": 0.00058,
-     "volume": 0.0,
-     "change_7d": -97.28,
-     "change_24h": -42.9,
+     "id": "omen-of-putrefaction",
+     "name": "Omen of Putrefaction",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT21lbnMvT21lbk9uQWJ5c3NWZWlsQWxsQW5kQ29ycnVwdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c706ec466/OmenOnAbyssVeilAllAndCorrupt.png",
+     "divine": 0.0445,
+     "volume": 0.02,
+     "change_7d": 33.33,
+     "change_24h": 0.1,
      "spark": [
       0,
-      null,
-      null,
-      null,
-      -95.24,
-      null,
-      -97.28
+      0,
+      0,
+      0,
+      20.94,
+      33.22,
+      33.33
      ]
     }
    ]
@@ -1362,36 +1380,18 @@
      "id": "essence-of-the-breach",
      "name": "Essence of the Breach",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9CcmVhY2hFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/60e81fa5eb/BreachEssence.png",
-     "divine": 11.67,
-     "volume": 5.83,
-     "change_7d": 105.2,
-     "change_24h": 9.2,
+     "divine": 14.42,
+     "volume": 45.67,
+     "change_7d": 94.88,
+     "change_24h": 68.2,
      "spark": [
-      78.24,
-      44.48,
-      65.08,
-      63.83,
-      75.46,
-      87.93,
-      105.2
-     ]
-    },
-    {
-     "id": "essence-of-hysteria",
-     "name": "Essence of Hysteria",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db3JydXB0ZWRFc3NlbmNlSHlzdGVyaWEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/91e94f1413/CorruptedEssenceHysteria.png",
-     "divine": 8.0,
-     "volume": 1.33,
-     "change_7d": -11.11,
-     "change_24h": 25.0,
-     "spark": [
-      -3.7,
-      -2.78,
-      -27.88,
-      -8.64,
-      -21.11,
-      -28.89,
-      -11.11
+      30.65,
+      30.03,
+      0.36,
+      47.38,
+      39.14,
+      15.84,
+      94.88
      ]
     },
     {
@@ -1399,17 +1399,17 @@
      "name": "Essence of Delirium",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Db3JydXB0ZWRFc3NlbmNlRGVsaXJpdW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d67329e6ed/CorruptedEssenceDelirium.png",
      "divine": 4.0,
-     "volume": 2.67,
-     "change_7d": -4.76,
-     "change_24h": -56.7,
+     "volume": 0.67,
+     "change_7d": -51.52,
+     "change_24h": -59.0,
      "spark": [
-      13.1,
-      138.6,
-      19.05,
-      37.76,
-      57.74,
-      120.2,
-      -4.76
+      0,
+      -35.08,
+      -39.39,
+      -21.21,
+      -16.67,
+      18.38,
+      -51.52
      ]
     },
     {
@@ -1417,15 +1417,15 @@
      "name": "Greater Essence of Seeking",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ3JpdGljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/db4eadee00/GreaterCriticalEssence.png",
      "divine": 3.0,
-     "volume": 0.5,
+     "volume": 1.0,
      "change_7d": 200,
      "change_24h": -70.0,
      "spark": [
       null,
       0,
       0,
-      0,
-      608.3,
+      400,
+      650.0,
       900,
       200
      ]
@@ -1435,17 +1435,17 @@
      "name": "Perfect Essence of Battle",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BdHRhY2tFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e86ee5d8d/AttackEssencePerfect.png",
      "divine": 2.0,
-     "volume": 1.33,
-     "change_7d": -50,
-     "change_24h": -11.1,
+     "volume": 1.67,
+     "change_7d": -36.84,
+     "change_24h": 0.0,
      "spark": [
-      -12.5,
-      -19.32,
-      -0.76,
-      -2.38,
-      -8.57,
-      -43.75,
-      -50
+      19.3,
+      -9.93,
+      25.26,
+      19.47,
+      5.79,
+      -36.84,
+      -36.84
      ]
     },
     {
@@ -1485,39 +1485,21 @@
      ]
     },
     {
-     "id": "essence-of-the-abyss",
-     "name": "Essence of the Abyss",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BYnlzc2FsRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3a286394d4/AbyssalEssence.png",
+     "id": "perfect-essence-of-seeking",
+     "name": "Perfect Essence of Seeking",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9Dcml0aWNhbEVzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3d5125e9d6/CriticalEssencePerfect.png",
      "divine": 1.0,
      "volume": 0.17,
-     "change_7d": -46.15,
-     "change_24h": 28.5,
+     "change_7d": -75,
+     "change_24h": -66.7,
      "spark": [
-      -46.15,
-      -76.54,
-      -62.58,
-      -29.26,
-      -61.3,
-      -58.09,
-      -46.15
-     ]
-    },
-    {
-     "id": "perfect-essence-of-command",
-     "name": "Perfect Essence of Command",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9BbGx5RXNzZW5jZVBlcmZlY3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0e06dceedc/AllyEssencePerfect.png",
-     "divine": 0.8571,
-     "volume": 1.0,
-     "change_7d": 0,
-     "change_24h": null,
-     "spark": [
+      0,
       null,
       null,
+      31.25,
       null,
-      null,
-      null,
-      null,
-      0
+      -25,
+      -75
      ]
     },
     {
@@ -1526,16 +1508,16 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9NYW5hRXNzZW5jZVBlcmZlY3QiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/84410174b2/ManaEssencePerfect.png",
      "divine": 0.6667,
      "volume": 0.33,
-     "change_7d": 566.7,
+     "change_7d": 300.0,
      "change_24h": 33.3,
      "spark": [
-      321.9,
-      566.7,
-      566.7,
-      511.1,
-      42.86,
-      400,
-      566.7
+      143.6,
+      300.0,
+      300.0,
+      280.0,
+      -14.29,
+      200.0,
+      300.0
      ]
     },
     {
@@ -1554,24 +1536,6 @@
       80.0,
       80.0,
       80.0
-     ]
-    },
-    {
-     "id": "greater-essence-of-sorcery",
-     "name": "Greater Essence of Sorcery",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ2FzdGVyRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14b7e4c8ef/GreaterCasterEssence.png",
-     "divine": 0.4477,
-     "volume": 1.42,
-     "change_7d": 0,
-     "change_24h": null,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0
      ]
     },
     {
@@ -1596,69 +1560,51 @@
      "id": "greater-essence-of-abrasion",
      "name": "Greater Essence of Abrasion",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUGh5c2ljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a28c932def/GreaterPhysicalEssence.png",
-     "divine": 0.25,
-     "volume": 0.5,
-     "change_7d": -25.0,
-     "change_24h": -25.0,
-     "spark": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      -25.0
-     ]
-    },
-    {
-     "id": "greater-essence-of-command",
-     "name": "Greater Essence of Command",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQWxseUVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/55b6ba3361/GreaterAllyEssence.png",
-     "divine": 0.1739,
-     "volume": 0.67,
-     "change_7d": 4.35,
-     "change_24h": 4.4,
-     "spark": [
-      null,
-      null,
-      0,
-      null,
-      0,
-      null,
-      4.35
-     ]
-    },
-    {
-     "id": "greater-essence-of-ice",
-     "name": "Greater Essence of Ice",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyQ29sZEVzc2VuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e5224bace0/GreaterColdEssence.png",
-     "divine": 0.0505,
-     "volume": 0.01,
+     "divine": 0.3333,
+     "volume": 0.17,
      "change_7d": 0,
      "change_24h": 0.0,
      "spark": [
       0,
       0,
-      null,
-      null,
-      null,
+      0,
+      0,
+      0,
       0,
       0
      ]
     },
     {
-     "id": "essence-of-the-mind",
-     "name": "Essence of the Mind",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9NYW5hRXNzZW5jZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c881e6273c/ManaEssence.png",
-     "divine": 0.00901,
-     "volume": 0.17,
+     "id": "perfect-essence-of-sorcery",
+     "name": "Perfect Essence of Sorcery",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9DYXN0ZXJFc3NlbmNlUGVyZmVjdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5aa3698010/CasterEssencePerfect.png",
+     "divine": 0.2,
+     "volume": 0.33,
+     "change_7d": -80.0,
+     "change_24h": -60.0,
+     "spark": [
+      0,
+      -8.33,
+      0,
+      0,
+      -10.0,
+      -50.0,
+      -80.0
+     ]
+    },
+    {
+     "id": "perfect-essence-of-enhancement",
+     "name": "Perfect Essence of Enhancement",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9EZWZlbmNlc0Vzc2VuY2VQZXJmZWN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dd5b00f215/DefencesEssencePerfect.png",
+     "divine": 0.02225,
+     "volume": 0.01,
      "change_7d": 0,
-     "change_24h": null,
+     "change_24h": 0.0,
      "spark": [
       null,
       null,
       null,
-      null,
+      0,
       null,
       null,
       0
@@ -1676,36 +1622,36 @@
      "id": "refined-reaver-catalyst",
      "name": "Refined Reaver Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RBdHRhY2siLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9c13494ea8/JewelCatalystAttack.png",
-     "divine": 81.0,
-     "volume": 135.0,
-     "change_7d": -8.14,
-     "change_24h": 9.2,
+     "divine": 83.32,
+     "volume": 388.8,
+     "change_7d": 51.49,
+     "change_24h": 10.7,
      "spark": [
-      -9.37,
-      -13.21,
-      -25.44,
-      -22.72,
-      -20.22,
-      -15.89,
-      -8.14
+      47.72,
+      45.1,
+      17.87,
+      24.67,
+      29.83,
+      36.84,
+      51.49
      ]
     },
     {
      "id": "refined-carapace-catalyst",
      "name": "Refined Carapace Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3REZWZlbmNlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a4d02de8e3/JewelCatalystDefences.png",
-     "divine": 11.68,
-     "volume": 200.5,
-     "change_7d": 1068,
-     "change_24h": 33.5,
+     "divine": 11.89,
+     "volume": 122.8,
+     "change_7d": 1089,
+     "change_24h": 67.9,
      "spark": [
-      126.4,
-      80.56,
-      165.4,
-      594.1,
-      522.6,
-      774.6,
-      1068
+      120.4,
+      60.87,
+      162.0,
+      751.8,
+      476.8,
+      608.0,
+      1089
      ]
     },
     {
@@ -1713,17 +1659,35 @@
      "name": "Refined Necrotic Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3ROZWNyb3RpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e691d8472/JewelCatalystNecrotic.png",
      "divine": 11.0,
-     "volume": 106.3,
-     "change_7d": 1.76,
-     "change_24h": 35.6,
+     "volume": 139.3,
+     "change_7d": 3.12,
+     "change_24h": 40.9,
      "spark": [
-      -19.36,
-      -8.69,
-      -8.3,
-      -0.84,
-      -24.45,
-      -24.96,
-      1.76
+      -22.18,
+      -2.67,
+      -5.78,
+      -17.19,
+      -25.0,
+      -26.82,
+      3.12
+     ]
+    },
+    {
+     "id": "refined-eshs-catalyst",
+     "name": "Refined Esh's Catalyst",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RMaWdodG5pbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/55ca761293/JewelCatalystLightning.png",
+     "divine": 10.2,
+     "volume": 17.0,
+     "change_7d": 335.7,
+     "change_24h": 65.4,
+     "spark": [
+      13.92,
+      463.1,
+      232.2,
+      14.67,
+      102.3,
+      163.4,
+      335.7
      ]
     },
     {
@@ -1731,89 +1695,89 @@
      "name": "Refined Chayula's Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RDaGFvcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/162124aa67/JewelCatalystChaos.png",
      "divine": 7.0,
-     "volume": 37.33,
-     "change_7d": 55.56,
+     "volume": 14.0,
+     "change_7d": 40,
      "change_24h": 16.7,
      "spark": [
-      11.11,
-      56.93,
-      11.11,
-      92.27,
-      33.33,
-      33.33,
-      55.56
+      0,
+      45.56,
+      0,
+      73.04,
+      20,
+      20,
+      40
      ]
     },
     {
      "id": "refined-neural-catalyst",
      "name": "Refined Neural Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RNYW5hIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/141d460ed9/JewelCatalystMana.png",
-     "divine": 4.54,
-     "volume": 18.17,
-     "change_7d": 96.99,
-     "change_24h": 87.0,
+     "divine": 4.48,
+     "volume": 18.67,
+     "change_7d": 39.84,
+     "change_24h": 49.3,
      "spark": [
       0,
-      15.66,
-      -38.96,
-      -0.7,
-      43.96,
-      5.34,
-      96.99
+      -53.18,
+      -45.38,
+      -11.43,
+      -3.24,
+      -6.36,
+      39.84
      ]
     },
     {
      "id": "refined-flesh-catalyst",
      "name": "Refined Flesh Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RMaWZlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b210729498/JewelCatalystLife.png",
-     "divine": 4.0,
-     "volume": 20.0,
-     "change_7d": 300,
-     "change_24h": 46.4,
+     "divine": 4.31,
+     "volume": 18.67,
+     "change_7d": 115.4,
+     "change_24h": 115.4,
      "spark": [
-      138.3,
+      44.56,
+      0,
+      -27.5,
       100,
-      40.0,
-      238.6,
-      90.0,
-      173.2,
-      300
+      24.11,
+      0,
+      115.4
      ]
     },
     {
      "id": "breachstone",
      "name": "Breachstone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaHN0b25lIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d60587d724/Breachstone.png",
-     "divine": 3.62,
-     "volume": 4.83,
-     "change_7d": -25.79,
-     "change_24h": -12.0,
+     "divine": 4.0,
+     "volume": 8.67,
+     "change_7d": -13.51,
+     "change_24h": 21.1,
      "spark": [
-      -14.02,
-      -24.68,
-      -20.01,
-      -37.19,
-      -22.35,
-      -15.67,
-      -25.79
+      -24.32,
+      -22.15,
+      -8.21,
+      -31.92,
+      -18.36,
+      -28.58,
+      -13.51
      ]
     },
     {
      "id": "refined-adaptive-catalyst",
      "name": "Refined Adaptive Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RBdHRyaWJ1dGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6fba81f1c7/JewelCatalystAttribute.png",
-     "divine": 2.5,
-     "volume": 0.83,
-     "change_7d": -34.21,
-     "change_24h": -16.7,
+     "divine": 3.0,
+     "volume": 4.0,
+     "change_7d": -29.82,
+     "change_24h": 5.3,
      "spark": [
-      -73.68,
-      -54.57,
-      -22.81,
-      -27.11,
-      -25.11,
-      -21.05,
-      -34.21
+      -76.61,
+      -53.22,
+      -37.24,
+      -51.59,
+      -32.83,
+      -33.38,
+      -29.82
      ]
     },
     {
@@ -1823,33 +1787,15 @@
      "divine": 2.0,
      "volume": 0.33,
      "change_7d": -60,
-     "change_24h": -67.3,
+     "change_24h": -61.0,
      "spark": [
-      319.2,
-      -20.83,
-      15.24,
-      -4.05,
-      38.28,
-      22.5,
+      163.1,
+      13.33,
+      9.02,
+      16.36,
+      41.75,
+      2.5,
       -60
-     ]
-    },
-    {
-     "id": "refined-eshs-catalyst",
-     "name": "Refined Esh's Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RMaWdodG5pbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/55ca761293/JewelCatalystLightning.png",
-     "divine": 2.0,
-     "volume": 0.33,
-     "change_7d": -88.88,
-     "change_24h": -76.5,
-     "spark": [
-      -85.4,
-      -49.7,
-      -58.92,
-      -82.85,
-      -73.88,
-      -52.73,
-      -88.88
      ]
     },
     {
@@ -1857,15 +1803,15 @@
      "name": "Refined Uul-Netol's Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RQaHlzaWNhbCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/af62c7f7d8/JewelCatalystPhysical.png",
      "divine": 2.0,
-     "volume": 1.67,
+     "volume": 0.67,
      "change_7d": 33.33,
      "change_24h": 0.0,
      "spark": [
       21.78,
-      83.29,
-      21.89,
-      178.3,
-      36.51,
+      96.38,
+      -22.22,
+      107.8,
+      37.78,
       33.33,
       33.33
      ]
@@ -1876,16 +1822,34 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RGaXJlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d584c5922b/JewelCatalystFire.png",
      "divine": 2.0,
      "volume": 0.33,
-     "change_7d": 0,
-     "change_24h": -74.1,
+     "change_7d": -2.22,
+     "change_24h": -71.7,
      "spark": [
-      4.17,
-      150,
-      162.6,
-      240.1,
-      15.0,
-      286.1,
-      0
+      0,
+      157.2,
+      195.5,
+      158.3,
+      46.67,
+      245.9,
+      -2.22
+     ]
+    },
+    {
+     "id": "chayulas-catalyst",
+     "name": "Chayula's Catalyst",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2hhb3MiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c80d8d7b1b/BreachCatalystChaos.png",
+     "divine": 1.92,
+     "volume": 28.17,
+     "change_7d": 476.1,
+     "change_24h": 92.0,
+     "spark": [
+      162.3,
+      0,
+      270.0,
+      723.0,
+      761.5,
+      200.0,
+      476.1
      ]
     },
     {
@@ -1894,88 +1858,88 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0pld2VsQ2F0YWx5c3RTcGVlZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/680cbc13b1/JewelCatalystSpeed.png",
      "divine": 1.25,
      "volume": 0.83,
-     "change_7d": -37.5,
-     "change_24h": -93.7,
+     "change_7d": -73.9,
+     "change_24h": -92.4,
      "spark": [
+      null,
       0,
-      234.2,
-      40.48,
-      640.6,
-      -50,
-      886.1,
-      -37.5
-     ]
-    },
-    {
-     "id": "sibilant-catalyst",
-     "name": "Sibilant Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png",
-     "divine": 0.6105,
-     "volume": 19.33,
-     "change_7d": -50.25,
-     "change_24h": -55.5,
-     "spark": [
-      -0.01,
-      -17.14,
-      -4.34,
-      -32.03,
-      -39.62,
-      11.77,
-      -50.25
-     ]
-    },
-    {
-     "id": "necrotic-catalyst",
-     "name": "Necrotic Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TmVjcm90aWMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5e20b43820/BreachCatalystNecrotic.png",
-     "divine": 0.4,
-     "volume": 0.33,
-     "change_7d": 24.14,
-     "change_24h": -19.0,
-     "spark": [
-      13.07,
-      44.13,
-      36.74,
-      25.0,
-      54.08,
-      53.23,
-      24.14
-     ]
-    },
-    {
-     "id": "tuls-catalyst",
-     "name": "Tul's Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q29sZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3bc9abf43/BreachCatalystCold.png",
-     "divine": 0.3333,
-     "volume": 1.17,
-     "change_7d": -33.53,
-     "change_24h": 46.8,
-     "spark": [
-      0,
-      -29.38,
-      -56.38,
-      -50.15,
-      -55.69,
-      -54.73,
-      -33.53
+      -22.44,
+      114.9,
+      -79.12,
+      241.7,
+      -73.9
      ]
     },
     {
      "id": "reaver-catalyst",
      "name": "Reaver Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0YWNrIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ccc363f502/BreachCatalystAttack.png",
-     "divine": 0.2643,
-     "volume": 10.0,
-     "change_7d": -53.11,
-     "change_24h": -64.2,
+     "divine": 0.7103,
+     "volume": 17.17,
+     "change_7d": 63.46,
+     "change_24h": -8.3,
      "spark": [
-      -9.73,
-      7.29,
-      -2.62,
-      34.37,
-      8.42,
-      31.13,
-      -53.11
+      32.75,
+      14.86,
+      33.97,
+      46.08,
+      74.17,
+      78.18,
+      63.46
+     ]
+    },
+    {
+     "id": "eshs-catalyst",
+     "name": "Esh's Catalyst",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/299e62fc33/BreachCatalystLightning.png",
+     "divine": 0.6,
+     "volume": 2.0,
+     "change_7d": -66.01,
+     "change_24h": -77.9,
+     "spark": [
+      -69.61,
+      10.35,
+      12.26,
+      -51.68,
+      156.9,
+      53.81,
+      -66.01
+     ]
+    },
+    {
+     "id": "necrotic-catalyst",
+     "name": "Necrotic Catalyst",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TmVjcm90aWMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5e20b43820/BreachCatalystNecrotic.png",
+     "divine": 0.4541,
+     "volume": 14.0,
+     "change_7d": 42.14,
+     "change_24h": -6.9,
+     "spark": [
+      20.88,
+      54.15,
+      41.29,
+      35.85,
+      55.41,
+      52.67,
+      42.14
+     ]
+    },
+    {
+     "id": "sibilant-catalyst",
+     "name": "Sibilant Catalyst",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0Q2FzdGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51dc6bc317/BreachCatalystCaster.png",
+     "divine": 0.4,
+     "volume": 10.0,
+     "change_7d": -74.01,
+     "change_24h": -70.0,
+     "spark": [
+      -27.49,
+      -30.49,
+      -38.63,
+      -60.0,
+      -20.29,
+      -13.44,
+      -74.01
      ]
     },
     {
@@ -1983,79 +1947,25 @@
      "name": "Xoph's Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05b1999374/BreachCatalystFire.png",
      "divine": 0.2,
-     "volume": 0.67,
+     "volume": 0.17,
      "change_7d": -51.79,
-     "change_24h": -69.3,
+     "change_24h": -72.6,
      "spark": [
       221.4,
-      593.8,
-      192.1,
-      96.07,
-      73.78,
-      56.93,
+      340.8,
+      -68.9,
+      25.22,
+      127.1,
+      76.02,
       -51.79
-     ]
-    },
-    {
-     "id": "eshs-catalyst",
-     "name": "Esh's Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlnaHRuaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/299e62fc33/BreachCatalystLightning.png",
-     "divine": 0.1111,
-     "volume": 1.33,
-     "change_7d": -93.48,
-     "change_24h": -97.4,
-     "spark": [
-      0,
-      14.49,
-      17.29,
-      -37.21,
-      -29.02,
-      147.4,
-      -93.48
-     ]
-    },
-    {
-     "id": "carapace-catalyst",
-     "name": "Carapace Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0RGVmZW5jZXMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/568ca70b04/BreachCatalystDefences.png",
-     "divine": 0.09091,
-     "volume": 0.67,
-     "change_7d": -6.25,
-     "change_24h": -0.9,
-     "spark": [
-      0,
-      -5.16,
-      -6.07,
-      2.87,
-      -16.59,
-      -5.38,
-      -6.25
-     ]
-    },
-    {
-     "id": "neural-catalyst",
-     "name": "Neural Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TWFuYSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/61d3a7a832/BreachCatalystMana.png",
-     "divine": 0.08333,
-     "volume": 0.5,
-     "change_7d": 0,
-     "change_24h": 1.9,
-     "spark": [
-      -6.11,
-      -40.0,
-      -1.44,
-      -0.55,
-      -17.11,
-      -1.83,
-      0
      ]
     },
     {
      "id": "flesh-catalyst",
      "name": "Flesh Catalyst",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0TGlmZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/06ec489870/BreachCatalystLife.png",
-     "divine": 0.05596,
-     "volume": 0.37,
+     "divine": 0.05182,
+     "volume": 0.35,
      "change_7d": 0,
      "change_24h": 0.0,
      "spark": [
@@ -2069,39 +1979,21 @@
      ]
     },
     {
-     "id": "adaptive-catalyst",
-     "name": "Adaptive Catalyst",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaENhdGFseXN0QXR0cmlidXRlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/015f6c9ac8/BreachCatalystAttribute.png",
-     "divine": 0.02778,
-     "volume": 0.5,
-     "change_7d": -91.75,
-     "change_24h": -81.6,
-     "spark": [
-      0,
-      -40.57,
-      -59.08,
-      -53.99,
-      -52.96,
-      -55.22,
-      -91.75
-     ]
-    },
-    {
      "id": "breach-splinter",
      "name": "Breach Splinter",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaHN0b25lU3BsaW50ZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4abb17ea8e/BreachstoneSplinter.png",
-     "divine": 0.0025,
-     "volume": 0.33,
-     "change_7d": -84.72,
-     "change_24h": -9.9,
+     "divine": 0.00207,
+     "volume": 0.07,
+     "change_7d": -75.0,
+     "change_24h": -75.0,
      "spark": [
-      6.38,
-      -12.71,
-      -12.71,
-      -21.16,
-      -84.72,
-      -83.05,
-      -84.72
+      0,
+      null,
+      0,
+      -75.0,
+      0,
+      0,
+      -75.0
      ]
     }
    ]
@@ -2116,18 +2008,18 @@
      "id": "potent-liquid-ferocity",
      "name": "Potent Liquid Ferocity",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlQ29uc3RydWN0c0Vtb3Rpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c4ddf1e927/UniqueConstructsEmotion.png",
-     "divine": 187.7,
-     "volume": 813.2,
-     "change_7d": 4.75,
-     "change_24h": 2.6,
+     "divine": 191.4,
+     "volume": 957.0,
+     "change_7d": 2.49,
+     "change_24h": 2.1,
      "spark": [
-      1.3,
-      4.59,
-      12.04,
-      7.78,
-      4.27,
-      2.09,
-      4.75
+      -4.19,
+      6.64,
+      3.36,
+      3.08,
+      -0.95,
+      0.37,
+      2.49
      ]
     },
     {
@@ -2136,34 +2028,34 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxlc3NVbmlxdWVCZWFzdEVtb3Rpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9a1f8acc0e/TimelessUniqueBeastEmotion.png",
      "divine": 183.8,
      "volume": 122.5,
-     "change_7d": -16.16,
-     "change_24h": 14.6,
+     "change_7d": -20.27,
+     "change_24h": 20.2,
      "spark": [
-      -17.3,
-      -21.73,
-      -9.81,
-      -18.42,
-      -19.65,
-      -26.81,
-      -16.16
+      -15.59,
+      -20.9,
+      -16.01,
+      -20.54,
+      -23.72,
+      -33.69,
+      -20.27
      ]
     },
     {
      "id": "potent-liquid-contempt",
      "name": "Potent Liquid Contempt",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlQmVhc3RFbW90aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d126680055/UniqueBeastEmotion.png",
-     "divine": 64.29,
-     "volume": 225.0,
-     "change_7d": -26.39,
-     "change_24h": -10.4,
+     "divine": 67.1,
+     "volume": 234.8,
+     "change_7d": -26.29,
+     "change_24h": -6.8,
      "spark": [
-      -1.67,
-      -0.27,
-      -9.73,
-      -12.16,
-      -18.94,
-      -17.88,
-      -26.39
+      -3.7,
+      -5.5,
+      -16.98,
+      -13.39,
+      -24.79,
+      -20.95,
+      -26.29
      ]
     },
     {
@@ -2171,16 +2063,16 @@
      "name": "Ancient Concentrated Liquid Isolation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3RDb25jZW50cmF0ZWREaXN0aWxsZWRJc29sYXRpb24iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa4fd8531b/TimelostConcentratedDistilledIsolation.png",
      "divine": 15.0,
-     "volume": 5.0,
+     "volume": 2.5,
      "change_7d": 400,
-     "change_24h": 190.3,
+     "change_24h": 81.2,
      "spark": [
-      358.3,
-      1000,
-      194.4,
-      322.2,
+      1004,
+      1300,
+      116.7,
+      600,
       0,
-      72.22,
+      175.9,
       400
      ]
     },
@@ -2188,54 +2080,54 @@
      "id": "concentrated-liquid-isolation",
      "name": "Concentrated Liquid Isolation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkSXNvbGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/44ca2d19b9/ConcentratedDistilledIsolation.png",
-     "divine": 4.46,
-     "volume": 9.67,
-     "change_7d": -54.81,
-     "change_24h": -38.8,
+     "divine": 7.1,
+     "volume": 11.83,
+     "change_7d": -27.01,
+     "change_24h": -4.1,
      "spark": [
-      -25.84,
-      -20.04,
-      -48.06,
-      -36.0,
-      -42.25,
-      -26.15,
-      -54.81
+      -20.54,
+      -18.48,
+      -45.06,
+      -45.66,
+      -37.87,
+      -23.85,
+      -27.01
      ]
     },
     {
      "id": "ancient-potent-liquid-melancholy",
      "name": "Ancient Potent Liquid Melancholy",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxlc3NVbmlxdWVIdW1hbnNFbW90aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/34b9461ae7/TimelessUniqueHumansEmotion.png",
-     "divine": 3.4,
-     "volume": 2.83,
-     "change_7d": -77.19,
-     "change_24h": -60.0,
+     "divine": 6.77,
+     "volume": 48.5,
+     "change_7d": -54.63,
+     "change_24h": -20.4,
      "spark": [
-      -26.0,
-      -41.86,
-      -45.64,
-      -44.1,
-      -36.64,
-      -42.98,
-      -77.19
+      -23.16,
+      -38.63,
+      -49.72,
+      -46.37,
+      -39.91,
+      -43.02,
+      -54.63
      ]
     },
     {
-     "id": "ancient-concentrated-liquid-suffering",
-     "name": "Ancient Concentrated Liquid Suffering",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3RDb25jZW50cmF0ZWREaXN0aWxsZWRTdWZmZXJpbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/14e097ad2a/TimelostConcentratedDistilledSuffering.png",
-     "divine": 2.0,
-     "volume": 0.33,
-     "change_7d": 100,
-     "change_24h": 100.0,
+     "id": "ancient-concentrated-liquid-fear",
+     "name": "Ancient Concentrated Liquid Fear",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3RDb25jZW50cmF0ZWREaXN0aWxsZWRGZWFyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5beedf767c/TimelostConcentratedDistilledFear.png",
+     "divine": 5.0,
+     "volume": 0.83,
+     "change_7d": 36.36,
+     "change_24h": -16.7,
      "spark": [
       0,
-      0,
-      100,
-      100,
+      104.6,
+      63.64,
       null,
-      0,
-      100
+      9.09,
+      63.64,
+      36.36
      ]
     },
     {
@@ -2243,17 +2135,17 @@
      "name": "Concentrated Liquid Suffering",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkU3VmZmVyaW5nIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10b12c3875/ConcentratedDistilledSuffering.png",
      "divine": 2.0,
-     "volume": 1.0,
-     "change_7d": 0,
-     "change_24h": 47.7,
+     "volume": 0.33,
+     "change_7d": 100,
+     "change_24h": 27.3,
      "spark": [
-      9.91,
-      15.53,
-      -40.11,
-      -4.05,
-      -17.13,
-      -32.29,
-      0
+      72.12,
+      178.7,
+      41.76,
+      32.54,
+      71.25,
+      57.14,
+      100
      ]
     },
     {
@@ -2261,12 +2153,12 @@
      "name": "Ancient Liquid Disgust",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3REaXN0aWxsZWREaXNndXN0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/692d116504/TimelostDistilledDisgust.png",
      "divine": 1.0,
-     "volume": 0.17,
+     "volume": 0.33,
      "change_7d": 200.0,
-     "change_24h": -22.4,
+     "change_24h": -31.8,
      "spark": [
-      0,
-      286.7,
+      null,
+      340.0,
       null,
       null,
       null,
@@ -2278,25 +2170,43 @@
      "id": "potent-liquid-melancholy",
      "name": "Potent Liquid Melancholy",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVW5pcXVlSHVtYW5zRW1vdGlvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/68f4574c82/UniqueHumansEmotion.png",
+     "divine": 0.8,
+     "volume": 0.67,
+     "change_7d": 60,
+     "change_24h": 10.8,
+     "spark": [
+      100,
+      100,
+      97.71,
+      0,
+      5.0,
+      44.44,
+      60
+     ]
+    },
+    {
+     "id": "concentrated-liquid-fear",
+     "name": "Concentrated Liquid Fear",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png",
      "divine": 0.75,
      "volume": 0.5,
-     "change_7d": 73.08,
-     "change_24h": 50.0,
+     "change_7d": -8.7,
+     "change_24h": -29.7,
      "spark": [
-      130.8,
-      130.8,
-      130.8,
-      63.72,
-      25.0,
-      15.38,
-      73.08
+      125.4,
+      94.37,
+      61.56,
+      0.25,
+      0.79,
+      29.86,
+      -8.7
      ]
     },
     {
      "id": "liquid-despair",
      "name": "Liquid Despair",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkRGVzcGFpciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c676bf7dae/DistilledDespair.png",
-     "divine": 0.4477,
+     "divine": 0.4145,
      "volume": 0.07,
      "change_7d": 0,
      "change_24h": null,
@@ -2311,93 +2221,39 @@
      ]
     },
     {
-     "id": "concentrated-liquid-fear",
-     "name": "Concentrated Liquid Fear",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvQ29uY2VudHJhdGVkRGlzdGlsbGVkRmVhciIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c3300fcdf/ConcentratedDistilledFear.png",
-     "divine": 0.4444,
-     "volume": 0.67,
-     "change_7d": -46.67,
-     "change_24h": -53.2,
-     "spark": [
-      75.83,
-      96.67,
-      92.27,
-      -12.05,
-      -14.9,
-      14,
-      -46.67
-     ]
-    },
-    {
-     "id": "liquid-disgust",
-     "name": "Liquid Disgust",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkRGlzZ3VzdCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f462426de0/DistilledDisgust.png",
-     "divine": 0.3333,
-     "volume": 0.17,
-     "change_7d": 0,
-     "change_24h": 52.8,
-     "spark": [
-      0,
-      -1.33,
-      0,
-      0,
-      -40.0,
-      -34.55,
-      0
-     ]
-    },
-    {
-     "id": "ancient-liquid-paranoia",
-     "name": "Ancient Liquid Paranoia",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvVGltZWxvc3REaXN0aWxsZWRQYXJhbm9pYSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ad46b5868c/TimelostDistilledParanoia.png",
-     "divine": 0.1667,
-     "volume": 0.17,
-     "change_7d": 0,
-     "change_24h": 0.0,
-     "spark": [
-      0,
-      0,
-      null,
-      null,
-      null,
-      null,
-      0
-     ]
-    },
-    {
      "id": "liquid-paranoia",
      "name": "Liquid Paranoia",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlzdGlsbGVkUGFyYW5vaWEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/279e807e8f/DistilledParanoia.png",
      "divine": 0.08333,
-     "volume": 0.33,
-     "change_7d": 25.0,
+     "volume": 0.17,
+     "change_7d": 11.11,
      "change_24h": 0.0,
      "spark": [
       null,
       0,
-      25.0,
-      25.0,
+      11.11,
+      11.11,
       null,
       null,
-      25.0
+      11.11
      ]
     },
     {
      "id": "diluted-liquid-ire",
      "name": "Diluted Liquid Ire",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGlzdGlsbGVkRW1vdGlvbnMvRGlsdXRlZERpc3RpbGxlZElyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/623d6e522b/DilutedDistilledIre.png",
-     "divine": 0.00101,
+     "divine": 0.00111,
      "volume": 0.0,
-     "change_7d": -41.39,
-     "change_24h": 2.4,
+     "change_7d": -31.33,
+     "change_24h": -40.0,
      "spark": [
       null,
       0,
-      -50.18,
-      -63.99,
-      -42.78,
+      22.57,
+      -80.01,
+      14.45,
       null,
-      -41.39
+      -31.33
      ]
     }
    ]
@@ -2414,52 +2270,52 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5UG93ZXJmdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/43be23e971/ExpeditionGemCurrencyPowerful.png",
      "divine": 470.0,
      "volume": 78.33,
-     "change_7d": 6.94,
-     "change_24h": 28.2,
+     "change_7d": 4.68,
+     "change_24h": 13.2,
      "spark": [
-      -8.17,
-      -6.75,
-      -0.04,
-      10.81,
-      -6.07,
-      -16.6,
-      6.94
+      -7.42,
+      -10.77,
+      -3.8,
+      8.03,
+      -12.47,
+      -7.51,
+      4.68
      ]
     },
     {
      "id": "uhtreds-saga",
      "name": "Uhtred's Saga",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlNCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0470c24911/SpecialExpeditionPage4.png",
-     "divine": 37.11,
-     "volume": 55.67,
-     "change_7d": 40.71,
-     "change_24h": 7.6,
+     "divine": 41.35,
+     "volume": 137.8,
+     "change_7d": 43.65,
+     "change_24h": 15.7,
      "spark": [
-      19.02,
-      21.69,
-      19.18,
-      36.1,
-      45.01,
-      30.76,
-      40.71
+      5.17,
+      20.19,
+      3.87,
+      33.19,
+      22.14,
+      24.21,
+      43.65
      ]
     },
     {
-     "id": "chilling-flux",
-     "name": "Chilling Flux",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eENvbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8be4ea67ff/ArcaneFluxCold.png",
-     "divine": 9.0,
-     "volume": 1.5,
-     "change_7d": 227.3,
-     "change_24h": 78.2,
+     "id": "medveds-saga",
+     "name": "Medved's Saga",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9eb5b576fc/SpecialExpeditionPage3.png",
+     "divine": 12.0,
+     "volume": 10.0,
+     "change_7d": 212.0,
+     "change_24h": 125.1,
      "spark": [
+      null,
       0,
-      64.65,
-      81.82,
-      27.27,
-      -63.64,
-      83.64,
-      227.3
+      -0.72,
+      -47.5,
+      -18.5,
+      38.62,
+      212.0
      ]
     },
     {
@@ -2467,71 +2323,107 @@
      "name": "Olroth's Saga",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e4b423d772/SpecialExpeditionPage1.png",
      "divine": 9.0,
-     "volume": 3.0,
+     "volume": 1.5,
      "change_7d": -33.33,
-     "change_24h": -20.7,
+     "change_24h": -26.4,
      "spark": [
-      -37.7,
-      -24.68,
-      -40.49,
-      -9.47,
-      22.96,
-      -15.9,
+      -31.39,
+      -38.52,
+      11.23,
+      6.17,
+      18.52,
+      -9.38,
       -33.33
+     ]
+    },
+    {
+     "id": "void-flux",
+     "name": "Void Flux",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/05c5ace7f7/ArcaneFlux.png",
+     "divine": 7.0,
+     "volume": 1.17,
+     "change_7d": -51.72,
+     "change_24h": 16.7,
+     "spark": [
+      43.1,
+      140.3,
+      -93.1,
+      -3.45,
+      -44.83,
+      -58.62,
+      -51.72
      ]
     },
     {
      "id": "blazing-flux",
      "name": "Blazing Flux",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eEZpcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5894d96668/ArcaneFluxFire.png",
-     "divine": 5.8,
-     "volume": 4.83,
-     "change_7d": -65.88,
-     "change_24h": 17.5,
+     "divine": 5.0,
+     "volume": 0.83,
+     "change_7d": -70.59,
+     "change_24h": -10.6,
      "spark": [
-      -27.94,
-      -68.38,
-      -94.61,
-      -76.76,
-      -66.67,
-      -70.97,
-      -65.88
+      -47.06,
+      -82.84,
+      -86.27,
+      -71.57,
+      -71.53,
+      -67.09,
+      -70.59
      ]
     },
     {
      "id": "expedition-logbook",
      "name": "Expedition Logbook",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkxvZ2Jvb2s1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/841a5e9622/ExpeditionLogbook5.png",
-     "divine": 4.82,
-     "volume": 36.17,
-     "change_7d": 6.18,
-     "change_24h": 8.6,
+     "divine": 4.93,
+     "volume": 23.83,
+     "change_7d": 4.02,
+     "change_24h": 13.2,
      "spark": [
-      -26.05,
-      -0.42,
-      -0.57,
-      -8.43,
-      -2.08,
-      -2.25,
-      6.18
+      -31.76,
+      -6.58,
+      -3.36,
+      -7.08,
+      -4.05,
+      -8.15,
+      4.02
      ]
     },
     {
-     "id": "medveds-saga",
-     "name": "Medved's Saga",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9eb5b576fc/SpecialExpeditionPage3.png",
-     "divine": 2.0,
-     "volume": 0.33,
-     "change_7d": -39.34,
-     "change_24h": -54.9,
+     "id": "voranas-saga",
+     "name": "Vorana's Saga",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvU3BlY2lhbEV4cGVkaXRpb25QYWdlMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/057899d625/SpecialExpeditionPage2.png",
+     "divine": 3.0,
+     "volume": 1.5,
+     "change_7d": -25,
+     "change_24h": -40.0,
      "spark": [
+      3.8,
+      250,
+      11.78,
+      -51.17,
+      25,
+      null,
+      -25
+     ]
+    },
+    {
+     "id": "thaumaturgic-flux-19",
+     "name": "Thaumaturgic Flux (Level 19)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvbkdlbUN1cnJlbmN5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/51fec6d0d5/ExpeditionGemCurrency.png",
+     "divine": 1.0,
+     "volume": 0.17,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      0,
+      0,
+      null,
       null,
       0,
-      -39.34,
-      4.96,
-      -12.34,
-      34.56,
-      -39.34
+      null,
+      0
      ]
     }
    ]
@@ -2549,14 +2441,14 @@
      "divine": 88.0,
      "volume": 14.67,
      "change_7d": 17.33,
-     "change_24h": 41.3,
+     "change_24h": 61.0,
      "spark": [
-      -3.18,
-      15.3,
-      21.11,
-      5.83,
-      -14.55,
-      -16.97,
+      0.18,
+      15.7,
+      20.86,
+      9.0,
+      -4.22,
+      -27.11,
       17.33
      ]
     },
@@ -2564,72 +2456,72 @@
      "id": "altered-collarbone",
      "name": "Altered Collarbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQnJlYWNoL0JyZWFjaERlc2VjcmF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7f4a69e367/BreachDesecration.png",
-     "divine": 50.0,
-     "volume": 33.33,
-     "change_7d": 33.33,
-     "change_24h": 18.3,
+     "divine": 57.0,
+     "volume": 9.5,
+     "change_7d": 62.86,
+     "change_24h": 36.2,
      "spark": [
-      0,
-      5.27,
-      24.92,
-      26.88,
-      26.33,
-      12.71,
-      33.33
+      15.78,
+      6.07,
+      11.43,
+      51.55,
+      28.1,
+      19.59,
+      62.86
      ]
     },
     {
      "id": "ancient-collarbone",
      "name": "Ancient Collarbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudENsYXZpY2xlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/86b2c7a29a/AncientClavicle.png",
-     "divine": 49.36,
-     "volume": 1144.0,
-     "change_7d": 100.4,
-     "change_24h": 21.9,
+     "divine": 37.86,
+     "volume": 220.8,
+     "change_7d": 46.73,
+     "change_24h": -3.4,
      "spark": [
-      38.83,
-      48.21,
-      51.95,
-      43.7,
-      55.42,
-      64.36,
-      100.4
+      32.8,
+      39.97,
+      48.37,
+      40.47,
+      44.41,
+      51.9,
+      46.73
      ]
     },
     {
      "id": "preserved-cranium",
      "name": "Preserved Cranium",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ3Jhbml1bSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/791fdae503/PreservedCranium.png",
-     "divine": 36.44,
-     "volume": 850.3,
-     "change_7d": 8.17,
-     "change_24h": -2.0,
+     "divine": 36.19,
+     "volume": 573.0,
+     "change_7d": -1.09,
+     "change_24h": -1.3,
      "spark": [
-      -4.6,
-      -3.76,
-      1.95,
-      8.58,
-      13.51,
-      10.36,
-      8.17
+      -15.07,
+      -10.25,
+      -5.49,
+      -0.14,
+      5.71,
+      0.26,
+      -1.09
      ]
     },
     {
-     "id": "ancient-jawbone",
-     "name": "Ancient Jawbone",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png",
-     "divine": 26.88,
-     "volume": 183.7,
-     "change_7d": 82.02,
-     "change_24h": 21.9,
+     "id": "kurgals-gaze",
+     "name": "Kurgal's Gaze",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0t1cmdhbHNHYXplIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c21eb07bab/KurgalsGaze.png",
+     "divine": 32.0,
+     "volume": 10.67,
+     "change_7d": -36.42,
+     "change_24h": -25.9,
      "spark": [
-      18.29,
-      73.66,
-      103.2,
-      105.5,
-      199.9,
-      49.36,
-      82.02
+      -2.4,
+      4.64,
+      -60.26,
+      -5.63,
+      -6.62,
+      -14.24,
+      -36.42
      ]
     },
     {
@@ -2637,107 +2529,107 @@
      "name": "Amanamu's Gaze",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0FtYW5hbXVzR2F6ZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/53ba66a7d4/AmanamusGaze.png",
      "divine": 25.0,
-     "volume": 4.17,
-     "change_7d": -32.43,
-     "change_24h": 20.9,
+     "volume": 8.33,
+     "change_7d": -5.06,
+     "change_24h": 22.0,
      "spark": [
-      -22.16,
-      -60.02,
-      -11.49,
-      -33.33,
-      -26.41,
-      -44.12,
-      -32.43
+      -2.93,
+      -33.54,
+      3.01,
+      0.32,
+      2.53,
+      -22.15,
+      -5.06
      ]
     },
     {
-     "id": "kurgals-gaze",
-     "name": "Kurgal's Gaze",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3NhbEV5ZVNvY2tldGFibGVzL0t1cmdhbHNHYXplIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c21eb07bab/KurgalsGaze.png",
-     "divine": 15.0,
-     "volume": 2.5,
-     "change_7d": -67.65,
-     "change_24h": -65.9,
+     "id": "ancient-jawbone",
+     "name": "Ancient Jawbone",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudEphd2JvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bff68187a6/AncientJawbone.png",
+     "divine": 23.62,
+     "volume": 102.3,
+     "change_7d": 26.32,
+     "change_24h": 10.8,
      "spark": [
-      0,
-      47.17,
-      -59.03,
-      10.51,
-      -22.37,
-      -5.12,
-      -67.65
+      -1.17,
+      44.22,
+      47.66,
+      79.55,
+      121.1,
+      14.04,
+      26.32
      ]
     },
     {
      "id": "ancient-rib",
      "name": "Ancient Rib",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvQW5jaWVudFJpYnMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/0c779c5d3f/AncientRibs.png",
-     "divine": 10.68,
-     "volume": 44.5,
-     "change_7d": -56.94,
-     "change_24h": -13.5,
+     "divine": 11.32,
+     "volume": 71.67,
+     "change_7d": -34.21,
+     "change_24h": -0.5,
      "spark": [
-      9.32,
-      -21.69,
-      -29.75,
-      -41.9,
-      -28.93,
-      -50.22,
-      -56.94
+      46.83,
+      14.34,
+      0.54,
+      -12.17,
+      2.12,
+      -33.88,
+      -34.21
      ]
     },
     {
      "id": "preserved-vertebrae",
      "name": "Preserved Vertebrae",
      "icon": null,
-     "divine": 3.13,
-     "volume": 87.17,
-     "change_7d": 65.16,
-     "change_24h": -26.6,
+     "divine": 5.0,
+     "volume": 25.0,
+     "change_7d": 77.1,
+     "change_24h": 86.4,
      "spark": [
-      -45.52,
-      -21.48,
-      -33.41,
-      -47.31,
-      -17.35,
-      125.1,
-      65.16
+      -49.94,
+      -57.2,
+      -56.1,
+      -61.16,
+      -8.33,
+      -5.01,
+      77.1
      ]
     },
     {
      "id": "preserved-collarbone",
      "name": "Preserved Collarbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkQ2FsdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6f63f7462d/PreservedCalvicle.png",
-     "divine": 0.125,
-     "volume": 1.83,
-     "change_7d": -39.45,
-     "change_24h": -54.9,
+     "divine": 0.3158,
+     "volume": 1.0,
+     "change_7d": 14.92,
+     "change_24h": 33.2,
      "spark": [
-      34.23,
-      35.95,
-      37.24,
-      24.63,
-      24.85,
-      34.25,
-      -39.45
+      -0.09,
+      -0.16,
+      11.86,
+      -5.31,
+      -13.83,
+      -13.7,
+      14.92
      ]
     },
     {
      "id": "preserved-rib",
      "name": "Preserved Rib",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3676729ba0/PreservedRibs.png",
-     "divine": 0.1053,
-     "volume": 1.0,
-     "change_7d": 93.46,
-     "change_24h": -33.2,
+     "divine": 0.1296,
+     "volume": 3.5,
+     "change_7d": 120.4,
+     "change_24h": -31.2,
      "spark": [
-      718.0,
-      780.6,
-      466.4,
-      341.6,
-      310.8,
-      189.8,
-      93.46
+      722.3,
+      685.6,
+      415.0,
+      325.0,
+      274.8,
+      220.4,
+      120.4
      ]
     },
     {
@@ -2745,16 +2637,16 @@
      "name": "Preserved Jawbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvUHJlc2VydmVkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2bb7939b21/PreservedJawbone.png",
      "divine": 0.04762,
-     "volume": 0.5,
+     "volume": 0.33,
      "change_7d": 0,
-     "change_24h": 7.4,
+     "change_24h": 11.4,
      "spark": [
       0,
       0,
       0,
       -4.55,
       0,
-      -6.85,
+      -10.27,
       0
      ]
     },
@@ -2762,16 +2654,16 @@
      "id": "gnawed-jawbone",
      "name": "Gnawed Jawbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png",
-     "divine": 0.0404,
+     "divine": 0.0445,
      "volume": 0.01,
      "change_7d": 1900,
      "change_24h": 0.0,
      "spark": [
       950.0,
       633.3,
-      1267,
-      475.0,
-      844.4,
+      1029,
+      633.3,
+      950.0,
       1900,
       1900
      ]
@@ -2785,39 +2677,129 @@
    "hint": null,
    "items": [
     {
-     "id": "atziris-soul-core-of-vitality",
-     "name": "Atziris Soul Core of Vitality",
+     "id": "raven-touched-shard",
+     "name": "Raven-Touched Shard",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRGVsaXJpdW0vRGVsaXJpdW1FbmRnYW1lU29ja2V0YWJsZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8ad4972b7b/DeliriumEndgameSocketable.png",
+     "divine": 619.0,
+     "volume": 103.2,
+     "change_7d": 55.27,
+     "change_24h": -0.2,
+     "spark": [
+      1.02,
+      12.35,
+      47.94,
+      29.6,
+      30.25,
+      55.52,
+      55.27
+     ]
+    },
+    {
+     "id": "jiquanis-thesis",
+     "name": "Jiquani's Thesis",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUGVyZmVjdFNvdWxDb3Jlcy9Tb3VsQ29yZVNvdWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a45ab2bca2/SoulCoreSoul.png",
+     "divine": 190.0,
+     "volume": 31.67,
+     "change_7d": 26.67,
+     "change_24h": 54.1,
+     "spark": [
+      11.0,
+      8.33,
+      -11.33,
+      39.33,
+      -3.13,
+      -17.78,
+      26.67
+     ]
+    },
+    {
+     "id": "atziris-soul-core-of-devotion",
+     "name": "Atziris Soul Core of Devotion",
      "icon": null,
-     "divine": 400.0,
-     "volume": 133.3,
-     "change_7d": 6567,
+     "divine": 101.0,
+     "volume": 16.83,
+     "change_7d": -63.27,
+     "change_24h": -62.6,
+     "spark": [
+      -18.36,
+      3.58,
+      11.52,
+      52.12,
+      null,
+      -1.82,
+      -63.27
+     ]
+    },
+    {
+     "id": "opilotis-soul-core-of-assault",
+     "name": "Opiloti's Soul Core of Assault",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlRnJlbnp5Q2hhcmdlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ce5c1bdfdc/NewSoulCoreFrenzyCharge.png",
+     "divine": 65.0,
+     "volume": 10.83,
+     "change_7d": 46.07,
+     "change_24h": 46.1,
+     "spark": [
+      null,
+      null,
+      0,
+      null,
+      null,
+      null,
+      46.07
+     ]
+    },
+    {
+     "id": "quipolatls-thesis",
+     "name": "Quipolatl's Thesis",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUGVyZmVjdFNvdWxDb3Jlcy9Tb3VsQ29yZVNjaWVuY2UiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2ab351d258/SoulCoreScience.png",
+     "divine": 60.0,
+     "volume": 10.0,
+     "change_7d": 0,
      "change_24h": 9.1,
      "spark": [
       0,
-      2572,
-      2407,
-      3215,
-      3650,
-      6011,
-      6567
+      null,
+      -53.33,
+      -8.33,
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "id": "jiquanis-soul-core-of-severing",
+     "name": "Jiquanis Soul Core of Severing",
+     "icon": null,
+     "divine": 48.0,
+     "volume": 16.0,
+     "change_7d": 380,
+     "change_24h": -11.9,
+     "spark": [
+      350,
+      585.0,
+      null,
+      445.0,
+      null,
+      null,
+      380
      ]
     },
     {
      "id": "atziris-soul-core-of-inoculation",
      "name": "Atziris Soul Core of Inoculation",
      "icon": null,
-     "divine": 49.0,
-     "volume": 8.17,
-     "change_7d": 4.26,
-     "change_24h": 0.0,
+     "divine": 45.0,
+     "volume": 15.0,
+     "change_7d": -4.26,
+     "change_24h": -8.2,
      "spark": [
       3.19,
-      -2.84,
+      -2.13,
       4.26,
       4.26,
       4.26,
-      null,
-      4.26
+      4.26,
+      -4.26
      ]
     },
     {
@@ -2826,16 +2808,16 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlVGltZUNvb2xkb3duIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dab6d943f3/NewSoulCoreTimeCooldown.png",
      "divine": 28.0,
      "volume": 9.33,
-     "change_7d": 57.75,
+     "change_7d": 44.83,
      "change_24h": 75.0,
      "spark": [
       0,
-      15.49,
-      56.34,
-      -1.41,
+      18.1,
+      43.1,
+      30.6,
       null,
-      -9.86,
-      57.75
+      -17.24,
+      44.83
      ]
     },
     {
@@ -2847,7 +2829,7 @@
      "change_7d": 38.89,
      "change_24h": 25.0,
      "spark": [
-      -22.22,
+      -44.44,
       -44.44,
       null,
       4.17,
@@ -2862,34 +2844,52 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlVGltZVNsb3ciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c32a5b3a47/NewSoulCoreTimeSlow.png",
      "divine": 12.0,
      "volume": 4.0,
-     "change_7d": 60,
-     "change_24h": 300.0,
+     "change_7d": 42.86,
+     "change_24h": 95.9,
      "spark": [
-      -32.19,
-      36.59,
-      -22.22,
-      60,
-      0,
-      -60,
-      60
+      -46.43,
+      5.56,
+      -45.58,
+      41.87,
+      -4.76,
+      -27.08,
+      42.86
      ]
     },
     {
      "id": "soul-core-of-quipolatl",
      "name": "Soul Core of Quipolatl",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVNwZWVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d4967ad0f1/GreaterSoulCoreSpeed.png",
-     "divine": 10.43,
-     "volume": 12.17,
-     "change_7d": -14.93,
-     "change_24h": -28.1,
+     "divine": 8.75,
+     "volume": 11.67,
+     "change_7d": -34.7,
+     "change_24h": -37.5,
      "spark": [
-      -5.06,
-      -0.53,
-      -10.44,
-      22.36,
-      62.06,
-      18.28,
-      -14.93
+      -1.01,
+      -16.04,
+      5.52,
+      4.06,
+      46.89,
+      4.48,
+      -34.7
+     ]
+    },
+    {
+     "id": "xipocados-soul-core-of-dominion",
+     "name": "Xipocado's Soul Core of Dominion",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlTWluaW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b1e7975db2/NewSoulCoreMinion.png",
+     "divine": 8.0,
+     "volume": 1.33,
+     "change_7d": 100,
+     "change_24h": 14.3,
+     "spark": [
+      0,
+      null,
+      8.33,
+      16.67,
+      25,
+      75,
+      100
      ]
     },
     {
@@ -2898,52 +2898,52 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlRW5lcmd5U2hpZWxkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/10e16bc3ea/NewSoulCoreEnergyShield.png",
      "divine": 7.5,
      "volume": 2.5,
-     "change_7d": 7.14,
-     "change_24h": -3.8,
+     "change_7d": 15.38,
+     "change_24h": -6.3,
      "spark": [
       0,
-      -10.95,
-      7.14,
-      4.76,
-      9.52,
-      11.43,
-      7.14
-     ]
-    },
-    {
-     "id": "soul-core-of-azcapa",
-     "name": "Soul Core of Azcapa",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVdlYWx0aFJhcml0eSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6a69033a04/GreaterSoulCoreWealthRarity.png",
-     "divine": 7.2,
-     "volume": 12.0,
-     "change_7d": 7.46,
-     "change_24h": 55.4,
-     "spark": [
-      -6.34,
-      -19.33,
-      57.59,
-      -5.47,
-      33.26,
-      -30.85,
-      7.46
+      5.77,
+      15.38,
+      12.82,
+      20.34,
+      23.08,
+      15.38
      ]
     },
     {
      "id": "soul-core-of-jiquani",
      "name": "Soul Core of Jiquani",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUxpZmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bb83a9f337/GreaterSoulCoreLife.png",
-     "divine": 6.25,
-     "volume": 4.17,
-     "change_7d": 10.29,
-     "change_24h": 124.3,
+     "divine": 7.17,
+     "volume": 7.17,
+     "change_7d": 21.84,
+     "change_24h": 69.1,
      "spark": [
-      -22.16,
-      15.05,
-      0.62,
-      -21.47,
-      29.93,
-      -50.84,
-      10.29
+      -32.0,
+      20.33,
+      8.0,
+      -6.5,
+      -4.51,
+      -27.95,
+      21.84
+     ]
+    },
+    {
+     "id": "soul-core-of-azcapa",
+     "name": "Soul Core of Azcapa",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVdlYWx0aFJhcml0eSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6a69033a04/GreaterSoulCoreWealthRarity.png",
+     "divine": 6.82,
+     "volume": 12.5,
+     "change_7d": 94.81,
+     "change_24h": 34.1,
+     "spark": [
+      64.37,
+      107.8,
+      212.8,
+      161.9,
+      97.62,
+      45.24,
+      94.81
      ]
     },
     {
@@ -2951,161 +2951,89 @@
      "name": "Soul Core of Citaqualotl",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1NvdWxDb3JlUGh5c2ljYWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f48f9f0c62/SoulCorePhysical.png",
      "divine": 5.67,
-     "volume": 11.33,
+     "volume": 2.83,
      "change_7d": -5.56,
-     "change_24h": -6.9,
+     "change_24h": -2.0,
      "spark": [
-      6.44,
-      2.89,
-      13.31,
-      10.42,
-      10.6,
-      1.44,
+      4.55,
+      2.2,
+      14.11,
+      12.37,
+      9.57,
+      -3.65,
       -5.56
-     ]
-    },
-    {
-     "id": "xipocados-soul-core-of-dominion",
-     "name": "Xipocado's Soul Core of Dominion",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlTWluaW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b1e7975db2/NewSoulCoreMinion.png",
-     "divine": 5.0,
-     "volume": 0.83,
-     "change_7d": 25,
-     "change_24h": -28.6,
-     "spark": [
-      null,
-      0,
-      0,
-      16.67,
-      25,
-      75,
-      25
-     ]
-    },
-    {
-     "id": "soul-core-of-tzamoto",
-     "name": "Soul Core of Tzamoto",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNvbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d437c04d5e/GreaterSoulCoreCold.png",
-     "divine": 4.0,
-     "volume": 0.67,
-     "change_7d": 33.33,
-     "change_24h": 0.0,
-     "spark": [
-      0,
-      33.33,
-      -16.67,
-      33.33,
-      33.33,
-      33.33,
-      33.33
      ]
     },
     {
      "id": "soul-core-of-ticaba",
      "name": "Soul Core of Ticaba",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNyaXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b453416064/GreaterSoulCoreCrit.png",
-     "divine": 3.8,
-     "volume": 3.17,
-     "change_7d": -52.5,
-     "change_24h": -46.5,
+     "divine": 4.5,
+     "volume": 3.0,
+     "change_7d": -16.28,
+     "change_24h": -26.5,
      "spark": [
-      -65.23,
-      -18.75,
-      -51.34,
-      8.63,
-      1.93,
-      -11.2,
-      -52.5
-     ]
-    },
-    {
-     "id": "soul-core-of-zalatl",
-     "name": "Soul Core of Zalatl",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZU1hbmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1437190de2/GreaterSoulCoreMana.png",
-     "divine": 2.88,
-     "volume": 3.83,
-     "change_7d": 79.69,
-     "change_24h": -13.7,
-     "spark": [
-      73.86,
-      163.9,
-      104.4,
-      111.8,
-      70.76,
-      108.3,
-      79.69
-     ]
-    },
-    {
-     "id": "soul-core-of-tacati",
-     "name": "Soul Core of Tacati",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png",
-     "divine": 1.2,
-     "volume": 13.83,
-     "change_7d": -13.23,
-     "change_24h": -8.9,
-     "spark": [
-      -16.11,
-      -11.63,
-      -12.94,
-      1.05,
-      1.91,
-      -4.8,
-      -13.23
-     ]
-    },
-    {
-     "id": "soul-core-of-zantipi",
-     "name": "Soul Core of Zantipi",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZWludCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/bf932f7001/GreaterSoulCoreint.png",
-     "divine": 1.0,
-     "volume": 0.17,
-     "change_7d": -92.59,
-     "change_24h": -91.3,
-     "spark": [
-      null,
-      0,
-      -66.67,
-      null,
-      -14.81,
-      null,
-      -92.59
+      -40.47,
+      -22.89,
+      26.98,
+      91.36,
+      55.88,
+      13.95,
+      -16.28
      ]
     },
     {
      "id": "tzamotos-soul-core-of-ferocity",
      "name": "Tzamoto's Soul Core of Ferocity",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlUmFnZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7bbacc1706/NewSoulCoreRage.png",
-     "divine": 0.5,
-     "volume": 0.5,
-     "change_7d": -94.12,
-     "change_24h": -25.0,
+     "divine": 1.43,
+     "volume": 1.67,
+     "change_7d": -84.13,
+     "change_24h": -78.0,
      "spark": [
-      -11.76,
-      -23.53,
-      -28.43,
-      5.88,
-      5.88,
-      -92.16,
-      -94.12
+      -22.22,
+      -30.69,
+      -33.33,
+      0,
+      -30.86,
+      -27.78,
+      -84.13
      ]
     },
     {
-     "id": "soul-core-of-topotante",
-     "name": "Soul Core of Topotante",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZVRyaUVsZW1lbnQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ae7a949b3a/GreaterSoulCoreTriElement.png",
-     "divine": 0.25,
-     "volume": 0.17,
-     "change_7d": -37.5,
-     "change_24h": -50.0,
+     "id": "soul-core-of-tacati",
+     "name": "Soul Core of Tacati",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png",
+     "divine": 1.39,
+     "volume": 11.83,
+     "change_7d": 8.81,
+     "change_24h": 1.5,
      "spark": [
-      0,
-      null,
-      0,
-      25,
-      25,
-      25,
-      -37.5
+      -6.11,
+      1.5,
+      -4.76,
+      13.48,
+      6.08,
+      7.18,
+      8.81
+     ]
+    },
+    {
+     "id": "soul-core-of-zalatl",
+     "name": "Soul Core of Zalatl",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZU1hbmEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1437190de2/GreaterSoulCoreMana.png",
+     "divine": 1.0,
+     "volume": 1.0,
+     "change_7d": -60,
+     "change_24h": -59.5,
+     "spark": [
+      23.11,
+      66.67,
+      27.33,
+      55.56,
+      -1.0,
+      -1.33,
+      -60
      ]
     }
    ]
@@ -3117,21 +3045,57 @@
    "hint": null,
    "items": [
     {
-     "id": "serles-triumph",
-     "name": "Serle's Triumph",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4a1b9c272c/GameWarpRune2.png",
-     "divine": 176.0,
-     "volume": 29.33,
-     "change_7d": 0.64,
-     "change_24h": 110.6,
+     "id": "aldurs-legacy",
+     "name": "Aldur's Legacy",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lVW5pcXVlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0eca412563/GameWarpRuneUnique.png",
+     "divine": 7000.0,
+     "volume": 1167.0,
+     "change_7d": -4.1,
+     "change_24h": 9.1,
+     "spark": [
+      -7.52,
+      -10.03,
+      -16.07,
+      -1.37,
+      -24.42,
+      -12.09,
+      -4.1
+     ]
+    },
+    {
+     "id": "emergent-possibility",
+     "name": "Emergent Possibility",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRXhwZWRpdGlvblNjaWVuY2VBbmNpZW50QXVnbWVudCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5f08e97fb9/ExpeditionScienceAncientAugment.png",
+     "divine": 995.0,
+     "volume": 331.7,
+     "change_7d": -13.48,
+     "change_24h": 231.6,
+     "spark": [
+      4.35,
+      null,
+      null,
+      -73.91,
+      null,
+      null,
+      -13.48
+     ]
+    },
+    {
+     "id": "perfect-glacial-rune",
+     "name": "Perfect Glacial Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVDb2xkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5f8f2f9b29/PerfectRuneCold.png",
+     "divine": 95.0,
+     "volume": 31.67,
+     "change_7d": -24,
+     "change_24h": 0.0,
      "spark": [
       0,
-      7.35,
-      -33.62,
-      -55.4,
-      -57.31,
-      -52.21,
-      0.64
+      0,
+      -14.4,
+      -14.4,
+      0,
+      -24,
+      -24
      ]
     },
     {
@@ -3139,14 +3103,14 @@
      "name": "Perfect Body Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvUGVyZmVjdFJ1bmVMaWZlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/77d2019212/PerfectRuneLife.png",
      "divine": 85.0,
-     "volume": 42.5,
+     "volume": 28.33,
      "change_7d": -4.49,
      "change_24h": -0.8,
      "spark": [
       0,
       0,
-      1.12,
-      0.84,
+      1.87,
+      -0.56,
       -1.12,
       -3.75,
       -4.49
@@ -3159,14 +3123,14 @@
      "divine": 82.8,
      "volume": 138.0,
      "change_7d": -1.43,
-     "change_24h": 4.2,
+     "change_24h": 3.7,
      "spark": [
-      -5.96,
-      -5.87,
-      -13.65,
-      -9.03,
-      -6.98,
-      -5.42,
+      -3.83,
+      -5.6,
+      -23.4,
+      -9.02,
+      -7.2,
+      -4.92,
       -1.43
      ]
     },
@@ -3174,54 +3138,72 @@
      "id": "astrids-creativity",
      "name": "Astrid's Creativity",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/96e9eecf72/GameWarpRune1.png",
-     "divine": 61.5,
-     "volume": 41.0,
-     "change_7d": 30.85,
-     "change_24h": 17.3,
+     "divine": 52.0,
+     "volume": 43.33,
+     "change_7d": -8.77,
+     "change_24h": -4.6,
      "spark": [
-      2.79,
-      11.81,
-      -14.61,
-      21.8,
-      18.01,
-      11.58,
-      30.85
+      6.8,
+      -23.1,
+      -7.38,
+      8.85,
+      -8.67,
+      -4.41,
+      -8.77
      ]
     },
     {
-     "id": "greater-rune-of-alacrity",
-     "name": "Greater Rune of Alacrity",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVNwZWNpYWwzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/633300b884/LightningRuneSpecial3.png",
-     "divine": 37.0,
-     "volume": 12.33,
-     "change_7d": 51.79,
-     "change_24h": 34.8,
+     "id": "cadigans-epiphany",
+     "name": "Cadigan's Epiphany",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/884c6d6f83/GameWarpRune3.png",
+     "divine": 40.0,
+     "volume": 13.33,
+     "change_7d": -20,
+     "change_24h": -26.4,
      "spark": [
-      0,
-      38.12,
-      -7.18,
-      -0.17,
-      -53.85,
-      12.59,
-      51.79
+      -9.08,
+      7.78,
+      7.71,
+      -13.67,
+      -7.58,
+      8.67,
+      -20
      ]
     },
     {
      "id": "masterwork-rune",
      "name": "Masterwork Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvVXBncmFkZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/3f224b0821/UpgradeRune.png",
-     "divine": 24.23,
-     "volume": 173.7,
-     "change_7d": 18.21,
-     "change_24h": 29.2,
+     "divine": 25.16,
+     "volume": 155.2,
+     "change_7d": 19.17,
+     "change_24h": 47.2,
      "spark": [
-      -1.92,
-      -12.78,
-      6.92,
-      11.14,
-      -0.48,
-      -8.53,
-      18.21
+      -7.73,
+      -8.69,
+      5.23,
+      4.54,
+      -7.63,
+      -19.06,
+      19.17
+     ]
+    },
+    {
+     "id": "lesser-iron-rune",
+     "name": "Lesser Iron Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/719e7a07b9/EnhanceRuneTier1.png",
+     "divine": 25.0,
+     "volume": 16.67,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      null,
+      0,
+      0,
+      null,
+      null,
+      0
      ]
     },
     {
@@ -3231,33 +3213,105 @@
      "divine": 19.0,
      "volume": 12.67,
      "change_7d": 171.4,
-     "change_24h": 16.0,
+     "change_24h": 86.9,
      "spark": [
       7.14,
-      16.07,
+      11.9,
       -71.43,
       -71.43,
-      95.63,
-      133.9,
+      32.61,
+      45.24,
       171.4
      ]
     },
     {
-     "id": "thruds-might",
-     "name": "Thrud's Might",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lRmlyZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4e68367277/GameWarpRuneFire.png",
-     "divine": 14.0,
-     "volume": 4.67,
-     "change_7d": 16.67,
-     "change_24h": -9.7,
+     "id": "rune-of-the-blossom",
+     "name": "Rune of the Blossom",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b36a935747/EarlyMythicRune9.png",
+     "divine": 18.89,
+     "volume": 28.33,
+     "change_7d": 109.9,
+     "change_24h": 65.7,
      "spark": [
-      45.14,
-      33.33,
-      12.5,
+      56.03,
+      44.44,
+      20.47,
+      100,
+      43.21,
+      26.67,
+      109.9
+     ]
+    },
+    {
+     "id": "kolrs-hunt",
+     "name": "Kolr's Hunt",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lRGV4Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/27b68d6b1e/GameWarpRuneDex.png",
+     "divine": 18.0,
+     "volume": 6.0,
+     "change_7d": -47.57,
+     "change_24h": -8.0,
+     "spark": [
+      -1.13,
+      -44.08,
+      -42.04,
+      -31.55,
+      -65.28,
+      -43.02,
+      -47.57
+     ]
+    },
+    {
+     "id": "the-greatwolfs-rune-of-willpower",
+     "name": "The Greatwolf's Rune of Willpower",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTIxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6228f14146/NewRune21.png",
+     "divine": 14.0,
+     "volume": 2.33,
+     "change_7d": 38.84,
+     "change_24h": 1.8,
+     "spark": [
+      0,
+      6.89,
+      -38.84,
+      -10.74,
+      -0.83,
+      36.36,
+      38.84
+     ]
+    },
+    {
+     "id": "warding-rune-of-heart",
+     "name": "Warding Rune of Heart",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMTQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eafc6ac83e/RunicWard14.png",
+     "divine": 12.0,
+     "volume": 2.0,
+     "change_7d": -14.29,
+     "change_24h": 41.2,
+     "spark": [
+      -2.38,
+      -35.71,
+      -33.33,
+      -10.71,
+      -39.29,
       null,
-      29.17,
-      null,
-      16.67
+      -14.29
+     ]
+    },
+    {
+     "id": "rune-of-foundations",
+     "name": "Rune of Foundations",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lNyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3798b31b1e/EarlyMythicRune7.png",
+     "divine": 11.8,
+     "volume": 9.83,
+     "change_7d": 1080,
+     "change_24h": 47.5,
+     "spark": [
+      1500,
+      576.2,
+      900,
+      966.7,
+      956.2,
+      700,
+      1080
      ]
     },
     {
@@ -3266,124 +3320,142 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWxlbWVudGFsQ29udmVyc2lvblJ1bmVDaGFvcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/691fe14404/ElementalConversionRuneChaos.png",
      "divine": 10.0,
      "volume": 1.67,
-     "change_7d": 53.85,
+     "change_7d": 66.67,
      "change_24h": 0.0,
      "spark": [
-      0,
-      7.69,
-      57.69,
-      115.4,
+      16.67,
+      8.33,
+      133.3,
+      133.3,
       null,
-      53.85,
-      53.85
+      66.67,
+      66.67
+     ]
+    },
+    {
+     "id": "breath-of-aldur",
+     "name": "Breath of Aldur",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWxlbWVudGFsQ29udmVyc2lvblJ1bmVDb2xkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/508c419670/ElementalConversionRuneCold.png",
+     "divine": 10.0,
+     "volume": 1.67,
+     "change_7d": 233.3,
+     "change_24h": 53.8,
+     "spark": [
+      0,
+      -66.67,
+      0,
+      166.7,
+      null,
+      116.7,
+      233.3
      ]
     },
     {
      "id": "ire-of-aldur",
      "name": "Ire of Aldur",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWxlbWVudGFsQ29udmVyc2lvblJ1bmVMaWdodG5pbmciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/73938a519b/ElementalConversionRuneLightning.png",
-     "divine": 8.0,
-     "volume": 1.33,
-     "change_7d": 700,
-     "change_24h": 14.3,
+     "divine": 9.0,
+     "volume": 1.5,
+     "change_7d": 800,
+     "change_24h": 12.5,
      "spark": [
       0,
       0,
-      0,
-      257.1,
-      750.0,
-      600,
-      700
-     ]
-    },
-    {
-     "id": "saqawals-rune-of-the-sky",
-     "name": "Saqawal's Rune of the Sky",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7c3f68cf1c/NewRune2.png",
-     "divine": 7.0,
-     "volume": 2.33,
-     "change_7d": 0,
-     "change_24h": 12.0,
-     "spark": [
-      -4.29,
-      -28.57,
-      -43.13,
-      -46.43,
-      -26.16,
-      -10.71,
-      0
-     ]
-    },
-    {
-     "id": "voranas-carnage",
-     "name": "Vorana's Carnage",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lUGh5c2ljYWwiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c3f3a5bf14/GameWarpRunePhysical.png",
-     "divine": 7.0,
-     "volume": 1.17,
-     "change_7d": 27.27,
-     "change_24h": 16.7,
-     "spark": [
-      0,
-      -27.27,
-      -45.45,
-      -9.09,
-      9.09,
+      128.6,
       null,
-      27.27
+      750.0,
+      700,
+      800
      ]
     },
     {
      "id": "rune-of-the-hunt",
      "name": "Rune of the Hunt",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5247f756b7/EarlyMythicRune2.png",
-     "divine": 7.0,
-     "volume": 1.17,
-     "change_7d": -76.67,
-     "change_24h": 0.0,
+     "divine": 8.0,
+     "volume": 1.33,
+     "change_7d": -73.33,
+     "change_24h": 14.3,
      "spark": [
-      100,
+      200,
       -33.33,
       -96.67,
       -70,
       -76.67,
       null,
-      -76.67
+      -73.33
      ]
     },
     {
-     "id": "kolrs-hunt",
-     "name": "Kolr's Hunt",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lRGV4Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/27b68d6b1e/GameWarpRuneDex.png",
-     "divine": 6.0,
-     "volume": 1.0,
-     "change_7d": -80,
-     "change_24h": -67.3,
-     "spark": [
-      14.38,
-      -24.17,
-      -36.53,
-      -36.43,
-      -67.5,
-      -38.75,
-      -80
-     ]
-    },
-    {
-     "id": "ancient-rune-of-splinters",
-     "name": "Ancient Rune of Splinters",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c42839c4a9/EndgameRune1.png",
-     "divine": 5.5,
-     "volume": 1.83,
-     "change_7d": -21.43,
+     "id": "fenumus-rune-of-agony",
+     "name": "Fenumus' Rune of Agony",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b8711ef6c2/NewRune3.png",
+     "divine": 7.0,
+     "volume": 1.17,
+     "change_7d": -6.67,
      "change_24h": 0.0,
      "spark": [
-      -14.29,
-      -42.86,
-      -53.57,
-      -16.91,
-      -2.38,
-      -21.43,
-      -21.43
+      0,
+      -7.78,
+      2.22,
+      -11.11,
+      1.87,
+      -6.67,
+      -6.67
+     ]
+    },
+    {
+     "id": "warding-rune-of-armature",
+     "name": "Warding Rune of Armature",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUnVuaWNXYXJkMTgiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f48bd622f8/RunicWard18.png",
+     "divine": 7.0,
+     "volume": 1.17,
+     "change_7d": -12.5,
+     "change_24h": -12.5,
+     "spark": [
+      null,
+      -87.5,
+      -62.5,
+      25,
+      0,
+      null,
+      -12.5
+     ]
+    },
+    {
+     "id": "katlas-gloom",
+     "name": "Katla's Gloom",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lQ2hhb3MiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c59f912034/GameWarpRuneChaos.png",
+     "divine": 7.0,
+     "volume": 1.17,
+     "change_7d": -30,
+     "change_24h": 12.0,
+     "spark": [
+      -80,
+      -60,
+      -90,
+      -30,
+      -57.5,
+      -37.5,
+      -30
+     ]
+    },
+    {
+     "id": "saqawals-rune-of-the-sky",
+     "name": "Saqawal's Rune of the Sky",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7c3f68cf1c/NewRune2.png",
+     "divine": 6.5,
+     "volume": 2.17,
+     "change_7d": -4.41,
+     "change_24h": 0.9,
+     "spark": [
+      -6.25,
+      -23.41,
+      -41.4,
+      -45.59,
+      -8.27,
+      -5.23,
+      -4.41
      ]
     },
     {
@@ -3393,61 +3465,25 @@
      "divine": 5.5,
      "volume": 1.83,
      "change_7d": -63.33,
-     "change_24h": -51.5,
+     "change_24h": -49.2,
      "spark": [
-      -26.67,
+      -24.17,
       0,
-      -13.75,
+      -2.78,
       -93.33,
-      -31.11,
-      -24.44,
+      -30.0,
+      -27.78,
       -63.33
-     ]
-    },
-    {
-     "id": "countess-seskes-rune-of-archery",
-     "name": "Countess Seske's Rune of Archery",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8e738ce3cb/NewRune14.png",
-     "divine": 5.0,
-     "volume": 2.5,
-     "change_7d": -75,
-     "change_24h": -45.9,
-     "spark": [
-      -33.5,
-      -47.5,
-      -36.77,
-      -32.22,
-      -41.12,
-      -53.77,
-      -75
-     ]
-    },
-    {
-     "id": "uhtreds-sidereus",
-     "name": "Uhtred's Sidereus",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lVGltZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/63a40dc79d/GameWarpRuneTime.png",
-     "divine": 5.0,
-     "volume": 3.33,
-     "change_7d": -84.07,
-     "change_24h": -20.0,
-     "spark": [
-      0,
-      -32.04,
-      -36.28,
-      -47.43,
-      -62.57,
-      -80.09,
-      -84.07
      ]
     },
     {
      "id": "thane-girts-rune-of-wildness",
      "name": "Thane Girt's Rune of Wildness",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE1Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d76b01cd40/NewRune15.png",
-     "divine": 4.0,
-     "volume": 1.33,
-     "change_7d": -61.29,
-     "change_24h": -20.0,
+     "divine": 5.0,
+     "volume": 0.83,
+     "change_7d": -51.61,
+     "change_24h": 0.0,
      "spark": [
       0,
       100.0,
@@ -3455,25 +3491,43 @@
       null,
       -51.61,
       -51.61,
-      -61.29
+      -51.61
      ]
     },
     {
-     "id": "farruls-rune-of-the-chase",
-     "name": "Farrul's Rune of the Chase",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5029b70d64/NewRune5.png",
-     "divine": 3.0,
-     "volume": 1.0,
-     "change_7d": 2.27,
+     "id": "thane-grannells-rune-of-mastery",
+     "name": "Thane Grannell's Rune of Mastery",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8fddac42a1/NewRune12.png",
+     "divine": 5.0,
+     "volume": 0.83,
+     "change_7d": 400,
      "change_24h": 0.0,
      "spark": [
-      -1.99,
-      0.38,
-      -5.17,
-      -12.88,
-      1.14,
-      2.27,
-      2.27
+      0,
+      16.67,
+      250.0,
+      500,
+      600,
+      400,
+      400
+     ]
+    },
+    {
+     "id": "countess-seskes-rune-of-archery",
+     "name": "Countess Seske's Rune of Archery",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE0Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8e738ce3cb/NewRune14.png",
+     "divine": 4.67,
+     "volume": 2.33,
+     "change_7d": -76.67,
+     "change_24h": -52.0,
+     "spark": [
+      -42.45,
+      -50.56,
+      -36.43,
+      -30.49,
+      -42.4,
+      -51.39,
+      -76.67
      ]
     },
     {
@@ -3483,15 +3537,33 @@
      "divine": 3.0,
      "volume": 0.5,
      "change_7d": 0,
-     "change_24h": 5.9,
+     "change_24h": 16.1,
      "spark": [
       -56.67,
       0,
-      -16.67,
+      -4.17,
       0,
       0,
-      -5.56,
+      -13.89,
       0
+     ]
+    },
+    {
+     "id": "farruls-rune-of-the-chase",
+     "name": "Farrul's Rune of the Chase",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5029b70d64/NewRune5.png",
+     "divine": 2.33,
+     "volume": 1.17,
+     "change_7d": -22.22,
+     "change_24h": -19.2,
+     "spark": [
+      -2.67,
+      -3.27,
+      -6.48,
+      -8.89,
+      -1.33,
+      -3.7,
+      -22.22
      ]
     },
     {
@@ -3505,11 +3577,29 @@
      "spark": [
       null,
       -30.0,
-      63.33,
+      120,
       140,
       -80,
       -70.0,
       -60
+     ]
+    },
+    {
+     "id": "greater-body-rune",
+     "name": "Greater Body Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c553b97136/LifeRuneTier2.png",
+     "divine": 2.0,
+     "volume": 0.67,
+     "change_7d": 1900,
+     "change_24h": 100.0,
+     "spark": [
+      0,
+      1900,
+      1400,
+      900,
+      566.7,
+      900,
+      1900
      ]
     },
     {
@@ -3531,24 +3621,6 @@
      ]
     },
     {
-     "id": "greater-body-rune",
-     "name": "Greater Body Rune",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlmZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c553b97136/LifeRuneTier2.png",
-     "divine": 1.82,
-     "volume": 5.17,
-     "change_7d": 1724,
-     "change_24h": 82.4,
-     "spark": [
-      0,
-      null,
-      1400,
-      900,
-      566.7,
-      900,
-      1724
-     ]
-    },
-    {
      "id": "craiceanns-rune-of-warding",
      "name": "Craiceann's Rune of Warding",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTYiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/677fca20e0/NewRune6.png",
@@ -3567,38 +3639,20 @@
      ]
     },
     {
-     "id": "rune-of-the-blossom",
-     "name": "Rune of the Blossom",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lOSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b36a935747/EarlyMythicRune9.png",
+     "id": "farruls-rune-of-the-hunt",
+     "name": "Farrul's Rune of the Hunt",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8040a2785b/NewRune9.png",
      "divine": 1.0,
-     "volume": 0.17,
+     "volume": 0.33,
      "change_7d": 0,
-     "change_24h": -94.7,
-     "spark": [
-      910.8,
-      1200,
-      1058,
-      1040,
-      1167,
-      1800,
-      0
-     ]
-    },
-    {
-     "id": "thane-lelds-rune-of-spring",
-     "name": "Thane Leld's Rune of Spring",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTE5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b2966e8da7/NewRune19.png",
-     "divine": 1.0,
-     "volume": 0.17,
-     "change_7d": 0,
-     "change_24h": -75.0,
+     "change_24h": 0.0,
      "spark": [
       0,
+      -12.5,
+      -10.0,
       0,
       0,
       0,
-      300,
-      null,
       0
      ]
     },
@@ -3607,7 +3661,7 @@
      "name": "Hedgewitch Assandra's Rune of Wisdom",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ea21196cfb/NewRune1.png",
      "divine": 1.0,
-     "volume": 0.5,
+     "volume": 0.67,
      "change_7d": 0,
      "change_24h": 0.0,
      "spark": [
@@ -3631,9 +3685,9 @@
      "spark": [
       0,
       0,
-      12.5,
-      null,
-      45.83,
+      25.0,
+      66.67,
+      52.78,
       66.67,
       66.67
      ]
@@ -3643,7 +3697,7 @@
      "name": "Greater Robust Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3RyZW5ndGhSdW5lVGllcjMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bb0d433340/StrengthRuneTier3.png",
      "divine": 0.3333,
-     "volume": 0.17,
+     "volume": 0.5,
      "change_7d": -33.33,
      "change_24h": -33.3,
      "spark": [
@@ -3657,21 +3711,21 @@
      ]
     },
     {
-     "id": "greater-adept-rune",
-     "name": "Greater Adept Rune",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRGV4UnVuZVRpZXIzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cf55763192/DexRuneTier3.png",
-     "divine": 0.09091,
-     "volume": 0.17,
-     "change_7d": -4.76,
-     "change_24h": -83.3,
+     "id": "greater-iron-rune",
+     "name": "Greater Iron Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png",
+     "divine": 0.2321,
+     "volume": 2.17,
+     "change_7d": 864.4,
+     "change_24h": 22.1,
      "spark": [
-      0,
-      -4.76,
-      -4.76,
-      -4.76,
-      10.05,
-      471.4,
-      -4.76
+      1105,
+      1221,
+      1263,
+      1553,
+      1977,
+      689.6,
+      864.4
      ]
     },
     {
@@ -3679,84 +3733,84 @@
      "name": "Greater Storm Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTGlnaHRuaW5nUnVuZVRpZXIyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/47c9eb3f9e/LightningRuneTier2.png",
      "divine": 0.09091,
-     "volume": 0.33,
-     "change_7d": 9.09,
-     "change_24h": -69.2,
+     "volume": 0.17,
+     "change_7d": 13.29,
+     "change_24h": -40.9,
      "spark": [
-      -3.7,
-      null,
       0,
       null,
-      -2.25,
-      254.6,
-      9.09
-     ]
-    },
-    {
-     "id": "greater-iron-rune",
-     "name": "Greater Iron Rune",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png",
-     "divine": 0.08136,
-     "volume": 4.0,
-     "change_7d": -47.98,
-     "change_24h": -60.7,
-     "spark": [
-      97.16,
-      77.61,
-      116.3,
-      133.7,
-      219.7,
-      32.53,
-      -47.98
+      3.85,
+      null,
+      2.5,
+      91.72,
+      13.29
      ]
     },
     {
      "id": "greater-glacial-rune",
      "name": "Greater Glacial Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9770dc929d/ColdRuneTier2.png",
-     "divine": 0.0202,
-     "volume": 0.02,
-     "change_7d": -40.0,
-     "change_24h": 20.0,
+     "divine": 0.02225,
+     "volume": 0.01,
+     "change_7d": -45.45,
+     "change_24h": 38.5,
      "spark": [
-      -16.75,
-      -58.0,
-      -70.0,
-      -70.0,
-      -70.0,
-      -50.0,
-      -40.0
+      -33.18,
+      -61.82,
+      -72.73,
+      -72.73,
+      -72.73,
+      -60.61,
+      -45.45
      ]
     },
     {
      "id": "greater-desert-rune",
      "name": "Greater Desert Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c6986b94c/FireRuneTier2.png",
-     "divine": 0.01657,
-     "volume": 0.03,
-     "change_7d": -8.89,
-     "change_24h": -8.9,
+     "divine": 0.02002,
+     "volume": 0.02,
+     "change_7d": 5.88,
+     "change_24h": 0.0,
      "spark": [
-      -9.26,
-      -44.44,
-      -1.85,
-      5.56,
       0,
+      -41.18,
+      2.94,
+      11.76,
+      5.88,
+      5.88,
+      5.88
+     ]
+    },
+    {
+     "id": "desert-rune",
+     "name": "Desert Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eeabf0e7a0/FireRune.png",
+     "divine": 0.01891,
+     "volume": 0.01,
+     "change_7d": 0,
+     "change_24h": -1.9,
+     "spark": [
+      null,
+      null,
       0,
-      -8.89
+      1.96,
+      1.96,
+      null,
+      0
      ]
     },
     {
      "id": "greater-mind-rune",
      "name": "Greater Mind Rune",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTWFuYVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/49619b701f/ManaRuneTier2.png",
-     "divine": 0.0101,
+     "divine": 0.01112,
      "volume": 0.03,
      "change_7d": 150,
      "change_24h": 0.0,
      "spark": [
       1950,
-      1300,
+      975.0,
       null,
       null,
       null,
@@ -3765,18 +3819,36 @@
      ]
     },
     {
+     "id": "greater-stone-rune",
+     "name": "Greater Stone Rune",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvU3R1blJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/836627f793/StunRuneTier2.png",
+     "divine": 0.00222,
+     "volume": 0.0,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      0,
+      null,
+      null,
+      0,
+      null,
+      0,
+      0
+     ]
+    },
+    {
      "id": "the-greatwolfs-rune-of-claws",
      "name": "The Greatwolf's Rune of Claws",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTIwIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ae83a7c954/NewRune20.png",
-     "divine": 0.00202,
+     "divine": 0.00222,
      "volume": 0.0,
      "change_7d": -90,
-     "change_24h": -66.7,
+     "change_24h": -57.1,
      "spark": [
       null,
       0,
       null,
-      -70,
+      -76.67,
       null,
       null,
       -90
@@ -3786,7 +3858,7 @@
      "id": "saqawals-rune-of-memory",
      "name": "Saqawal's Rune of Memory",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/6a71f0e666/NewRune7.png",
-     "divine": 0.00067,
+     "divine": 0.00074,
      "volume": 0.0,
      "change_7d": -66.67,
      "change_24h": -66.7,
@@ -3832,250 +3904,232 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yU2VlZEVnZ0NvbWJpbmVkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/789160e327/PrecursorSeedEggCombined.png",
      "divine": 88.0,
      "volume": 14.67,
-     "change_7d": 20.55,
-     "change_24h": 4.8,
+     "change_7d": 10.69,
+     "change_24h": 3.5,
      "spark": [
-      1.03,
-      5.7,
-      1.72,
-      23.25,
-      4.39,
-      15.07,
-      20.55
+      -7.15,
+      -2.98,
+      -7.7,
+      10.25,
+      -3.66,
+      6.92,
+      10.69
      ]
     },
     {
      "id": "origin-spark",
      "name": "Origin Spark",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yU2VlZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/550527bcd4/PrecursorSeed.png",
-     "divine": 56.82,
-     "volume": 369.3,
-     "change_7d": 120.7,
-     "change_24h": 88.2,
+     "divine": 58.19,
+     "volume": 358.8,
+     "change_7d": 98.75,
+     "change_24h": 90.7,
      "spark": [
-      -5.86,
-      3.99,
-      14.49,
-      22.68,
-      14.35,
-      17.29,
-      120.7
+      -16.98,
+      -16.97,
+      -0.99,
+      5.58,
+      -0.06,
+      4.2,
+      98.75
      ]
     },
     {
      "id": "breachlord-sac",
      "name": "Breachlord Sac",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9CcmVhY2hsb3JkU2FjIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/07670f51fe/BreachlordSac.png",
-     "divine": 44.0,
-     "volume": 14.67,
-     "change_7d": -34.33,
-     "change_24h": 35.7,
+     "divine": 40.0,
+     "volume": 13.33,
+     "change_7d": 53.85,
+     "change_24h": 27.6,
      "spark": [
-      -21.56,
-      -24.79,
-      -39.0,
-      -19.8,
-      -37.43,
-      -51.62,
-      -34.33
+      125.2,
+      98.29,
+      64.88,
+      78.46,
+      57.21,
+      20.58,
+      53.85
      ]
     },
     {
      "id": "origin-cradle",
      "name": "Origin Cradle",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yRWdnIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c386e361d1/PrecursorEgg.png",
-     "divine": 36.63,
-     "volume": 232.0,
-     "change_7d": 28.4,
-     "change_24h": 80.7,
+     "divine": 36.7,
+     "volume": 226.3,
+     "change_7d": 29.63,
+     "change_24h": 68.5,
      "spark": [
-      -7.76,
-      -8.01,
-      -2.98,
-      -4.02,
-      -10.39,
-      -28.95,
-      28.4
+      -4.12,
+      -5.54,
+      4.12,
+      0.13,
+      -6.31,
+      -23.05,
+      29.63
      ]
     },
     {
      "id": "simulacrum",
      "name": "Simulacrum",
      "icon": "https://web.poecdn.com/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bUZyYWdtZW50Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cce2c7e1b3/DeliriumFragment.png",
-     "divine": 26.8,
-     "volume": 1304.0,
-     "change_7d": -7.08,
-     "change_24h": 7.7,
+     "divine": 26.87,
+     "volume": 998.5,
+     "change_7d": -12.04,
+     "change_24h": 7.2,
      "spark": [
-      -2.52,
-      -1.75,
-      -10.67,
-      -5.86,
-      -3.18,
-      -13.72,
-      -7.08
-     ]
-    },
-    {
-     "id": "cowardly-fate",
-     "name": "Cowardly Fate",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/661ab60074/TrialmasterKey1.png",
-     "divine": 21.97,
-     "volume": 109.8,
-     "change_7d": 32.33,
-     "change_24h": -3.4,
-     "spark": [
-      28.99,
-      22.72,
-      13.99,
-      14.15,
-      19.63,
-      36.99,
-      32.33
+      -8.95,
+      -7.23,
+      -18.83,
+      -10.3,
+      -8.25,
+      -17.93,
+      -12.04
      ]
     },
     {
      "id": "deadly-fate",
      "name": "Deadly Fate",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/cccae44832/TrialmasterKey2.png",
-     "divine": 21.64,
-     "volume": 101.0,
-     "change_7d": 27.55,
-     "change_24h": -3.1,
+     "divine": 22.48,
+     "volume": 93.67,
+     "change_7d": 21.19,
+     "change_24h": -0.1,
      "spark": [
-      23.49,
-      29.57,
-      18.58,
-      11.99,
-      20.76,
-      31.59,
-      27.55
+      10.95,
+      19.92,
+      9.64,
+      0.88,
+      13.92,
+      21.36,
+      21.19
      ]
     },
     {
-     "id": "ritualistic-reliquary-key",
-     "name": "Ritualistic Reliquary Key",
-     "icon": "https://web.poecdn.com/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9Ud2lsaWdodE9yZGVyUmVsaXF1YXJ5S2V5Uml0dWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/515e217711/TwilightOrderReliquaryKeyRitual.png",
-     "divine": 20.0,
-     "volume": 10.0,
-     "change_7d": 0,
-     "change_24h": 0.0,
+     "id": "cowardly-fate",
+     "name": "Cowardly Fate",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/661ab60074/TrialmasterKey1.png",
+     "divine": 22.08,
+     "volume": 95.67,
+     "change_7d": 21.37,
+     "change_24h": -2.9,
      "spark": [
-      null,
-      0,
-      null,
-      0,
-      0,
-      0,
-      0
+      14.71,
+      12.3,
+      3.38,
+      7.4,
+      13.01,
+      24.96,
+      21.37
      ]
     },
     {
      "id": "victorious-fate",
      "name": "Victorious Fate",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL1RyaWFsbWFzdGVyS2V5MyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0270951a73/TrialmasterKey3.png",
-     "divine": 16.67,
-     "volume": 66.67,
-     "change_7d": 1.45,
-     "change_24h": -0.8,
+     "divine": 17.18,
+     "volume": 80.17,
+     "change_7d": -9.23,
+     "change_24h": 1.1,
      "spark": [
-      28.36,
-      22.45,
-      14.11,
-      16.37,
-      36.64,
-      2.23,
-      1.45
+      9.64,
+      5.36,
+      -1.87,
+      2.7,
+      13.65,
+      -10.2,
+      -9.23
      ]
     },
     {
      "id": "kulemaks-invitation",
      "name": "Kulemak's Invitation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvS3VsZW1ha3NJbnZpdGF0aW9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c7e6e86681/KulemaksInvitation.png",
-     "divine": 11.8,
-     "volume": 253.7,
-     "change_7d": 8.78,
-     "change_24h": 17.5,
+     "divine": 10.61,
+     "volume": 118.5,
+     "change_7d": 3.56,
+     "change_24h": 2.6,
      "spark": [
-      -2.79,
-      5.56,
-      5.39,
-      -3.34,
-      -9.87,
-      -7.39,
-      8.78
+      1.62,
+      13.36,
+      6.28,
+      6.0,
+      -3.01,
+      0.89,
+      3.56
      ]
     },
     {
      "id": "faded-crisis-fragment",
      "name": "Faded Crisis Fragment",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5709c39ee7/PinnacleKey2.png",
-     "divine": 10.1,
-     "volume": 97.67,
-     "change_7d": -12.14,
-     "change_24h": -24.5,
+     "divine": 10.04,
+     "volume": 38.5,
+     "change_7d": -32.31,
+     "change_24h": -32.1,
      "spark": [
-      22.42,
-      24.36,
-      26.48,
-      -11.79,
-      -14.66,
-      16.3,
-      -12.14
-     ]
-    },
-    {
-     "id": "weathered-crisis-fragment",
-     "name": "Weathered Crisis Fragment",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/32e6544250/PinnacleKey3.png",
-     "divine": 6.73,
-     "volume": 41.5,
-     "change_7d": 8.52,
-     "change_24h": -4.5,
-     "spark": [
-      11.02,
-      5.91,
-      3.27,
-      9.87,
-      9.23,
-      13.67,
-      8.52
+      -6.24,
+      -7.08,
+      -2.92,
+      -31.53,
+      -33.8,
+      -0.24,
+      -32.31
      ]
     },
     {
      "id": "ancient-crisis-fragment",
      "name": "Ancient Crisis Fragment",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ef329c74d1/PinnacleKey1.png",
-     "divine": 6.47,
-     "volume": 20.5,
-     "change_7d": 243.9,
-     "change_24h": 33.0,
+     "divine": 6.29,
+     "volume": 7.33,
+     "change_7d": 95.15,
+     "change_24h": 28.0,
      "spark": [
-      238.8,
-      204.4,
-      193.0,
-      175.9,
-      186.5,
-      158.6,
-      243.9
+      100.1,
+      79.11,
+      67.78,
+      68.79,
+      66.31,
+      52.42,
+      95.15
+     ]
+    },
+    {
+     "id": "weathered-crisis-fragment",
+     "name": "Weathered Crisis Fragment",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVlc3RJdGVtcy9QaW5uYWNsZUtleTMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/32e6544250/PinnacleKey3.png",
+     "divine": 6.17,
+     "volume": 12.33,
+     "change_7d": -18.06,
+     "change_24h": -14.2,
+     "spark": [
+      -9.92,
+      -12.52,
+      -13.65,
+      -10.74,
+      -10.15,
+      -4.46,
+      -18.06
      ]
     },
     {
      "id": "call-of-the-shadows",
      "name": "Call of the Shadows",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUml0dWFsL1JpdHVhbEVmZmlneVBpZWNlcyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6fb287c8f4/RitualEffigyPieces.png",
-     "divine": 2.04,
-     "volume": 204.3,
-     "change_7d": -17.01,
-     "change_24h": -54.8,
+     "divine": 2.05,
+     "volume": 189.2,
+     "change_7d": 11.17,
+     "change_24h": -58.5,
      "spark": [
-      -15.65,
-      -18.31,
-      27.33,
-      37.87,
-      101.8,
-      83.64,
-      -17.01
+      12.7,
+      7.05,
+      98.71,
+      92.41,
+      241.0,
+      167.9,
+      11.17
      ]
     },
     {
@@ -4083,17 +4137,17 @@
      "name": "Ravens Reflection",
      "icon": null,
      "divine": 1.87,
-     "volume": 39.5,
-     "change_7d": 86.61,
-     "change_24h": 15.0,
+     "volume": 40.83,
+     "change_7d": 22.32,
+     "change_24h": 3.3,
      "spark": [
-      21.24,
-      -7.89,
-      2.04,
-      0.29,
-      19.29,
-      62.24,
-      86.61
+      -10.6,
+      -32.84,
+      -41.48,
+      -27.77,
+      -32.45,
+      18.41,
+      22.32
      ]
     },
     {
@@ -4102,16 +4156,16 @@
      "icon": null,
      "divine": 1.0,
      "volume": 0.17,
-     "change_7d": -93.42,
+     "change_7d": -92.96,
      "change_24h": -94.6,
      "spark": [
       0,
-      -37.13,
-      31.66,
-      25.08,
-      18.5,
-      21.79,
-      -93.42
+      -55.78,
+      40.88,
+      33.84,
+      26.79,
+      30.31,
+      -92.96
      ]
     },
     {
@@ -4119,35 +4173,35 @@
      "name": "Twilight Reliquary Key",
      "icon": "https://web.poecdn.com/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9Ud2lsaWdodE9yZGVyUmVsaXF1YXJ5S2V5V29ybGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/11ce1d0bfd/TwilightOrderReliquaryKeyWorld.png",
      "divine": 0.5,
-     "volume": 1.5,
-     "change_7d": 55.91,
-     "change_24h": -27.1,
+     "volume": 2.5,
+     "change_7d": 67.62,
+     "change_24h": -26.2,
      "spark": [
       0,
-      232.6,
-      458.9,
-      300.2,
-      419.1,
-      113.8,
-      55.91
+      201.7,
+      524.5,
+      408.9,
+      469.6,
+      127.0,
+      67.62
      ]
     },
     {
      "id": "simulacrum-splinter",
      "name": "Simulacrum Splinter",
      "icon": "https://web.poecdn.com/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9EZWxpcml1bVNwbGludGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/296e6ffc57/DeliriumSplinter.png",
-     "divine": 0.06458,
-     "volume": 5.17,
-     "change_7d": 37.24,
-     "change_24h": 69.2,
+     "divine": 0.00415,
+     "volume": 0.76,
+     "change_7d": 0,
+     "change_24h": null,
      "spark": [
-      -46.87,
-      116.2,
-      -21.29,
-      421.1,
-      -26.72,
-      -18.91,
-      37.24
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
      ]
     }
    ]
@@ -4165,14 +4219,14 @@
      "divine": 50.0,
      "volume": 8.33,
      "change_7d": 11.11,
-     "change_24h": 0.0,
+     "change_24h": -3.2,
      "spark": [
-      8.89,
+      5.19,
       0,
       11.11,
       13.33,
-      16.67,
-      11.11,
+      15.28,
+      14.81,
       11.11
      ]
     },
@@ -4180,36 +4234,36 @@
      "id": "uncut-spirit-gem-20",
      "name": "Uncut Spirit Gem (Level 20)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-     "divine": 37.6,
-     "volume": 62.67,
-     "change_7d": -34.69,
-     "change_24h": -35.8,
+     "divine": 40.31,
+     "volume": 107.5,
+     "change_7d": -26.43,
+     "change_24h": -27.1,
      "spark": [
-      3.57,
-      3.43,
-      -7.97,
-      7.81,
-      -5.14,
-      1.77,
-      -34.69
+      8.39,
+      3.69,
+      -1.58,
+      10.62,
+      1.28,
+      0.87,
+      -26.43
      ]
     },
     {
      "id": "uncut-skill-gem-20",
      "name": "Uncut Skill Gem (Level 20)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 5.26,
-     "volume": 16.67,
-     "change_7d": -60.71,
-     "change_24h": -22.9,
+     "divine": 6.86,
+     "volume": 32.0,
+     "change_7d": 49.92,
+     "change_24h": 22.0,
      "spark": [
-      23.79,
-      -14.42,
-      -44.14,
-      -46.71,
-      -38.47,
-      -49.05,
-      -60.71
+      281.2,
+      117.7,
+      62.08,
+      66.47,
+      73.29,
+      22.9,
+      49.92
      ]
     },
     {
@@ -4221,31 +4275,13 @@
      "change_7d": -83.33,
      "change_24h": 50.0,
      "spark": [
-      -84.17,
-      -88.27,
-      -70.12,
-      -38.89,
-      -20.83,
+      -84.44,
+      -88.33,
+      -59.93,
+      -54.63,
+      -18.83,
       -88.89,
       -83.33
-     ]
-    },
-    {
-     "id": "uncut-support-gem-2",
-     "name": "Uncut Support Gem (Level 2)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 3.0,
-     "volume": 2.0,
-     "change_7d": 0,
-     "change_24h": 21.6,
-     "spark": [
-      null,
-      0,
-      null,
-      0,
-      null,
-      -17.78,
-      0
      ]
     },
     {
@@ -4254,16 +4290,52 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
      "divine": 1.05,
      "volume": 3.67,
-     "change_7d": 65.41,
+     "change_7d": 58.56,
      "change_24h": 179.4,
      "spark": [
-      -21.05,
-      -21.05,
+      -24.32,
+      -24.32,
+      26.13,
+      51.35,
+      51.35,
+      -43.24,
+      58.56
+     ]
+    },
+    {
+     "id": "uncut-spirit-gem-12",
+     "name": "Uncut Spirit Gem (Level 12)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+     "divine": 1.0,
+     "volume": 0.17,
+     "change_7d": -81.25,
+     "change_24h": 0.0,
+     "spark": [
+      0,
+      31.25,
+      50,
+      -15.62,
+      null,
+      -81.25,
+      -81.25
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-10",
+     "name": "Uncut Skill Gem (Level 10)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 1.0,
+     "volume": 0.17,
+     "change_7d": 5.26,
+     "change_24h": 0.0,
+     "spark": [
       5.26,
-      57.89,
-      57.89,
-      -40.79,
-      65.41
+      null,
+      null,
+      null,
+      5.26,
+      5.26,
+      5.26
      ]
     },
     {
@@ -4285,199 +4357,253 @@
      ]
     },
     {
-     "id": "uncut-spirit-gem-16",
-     "name": "Uncut Spirit Gem (Level 16)",
+     "id": "uncut-spirit-gem-18",
+     "name": "Uncut Spirit Gem (Level 18)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-     "divine": 1.0,
-     "volume": 0.17,
-     "change_7d": -81.82,
-     "change_24h": -87.5,
+     "divine": 0.8636,
+     "volume": 3.17,
+     "change_7d": -13.64,
+     "change_24h": 0.8,
      "spark": [
-      0,
-      null,
-      -29.55,
-      45.45,
-      45.45,
-      null,
-      -81.82
+      -40.51,
+      -20.32,
+      -14.71,
+      -50.0,
+      -54.0,
+      -14.29,
+      -13.64
      ]
     },
     {
-     "id": "uncut-support-gem-5",
-     "name": "Uncut Support Gem (Level 5)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 0.8072,
-     "volume": 33.5,
-     "change_7d": -7.96,
-     "change_24h": 19.1,
+     "id": "uncut-skill-gem-2",
+     "name": "Uncut Skill Gem (Level 2)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.8291,
+     "volume": 0.14,
+     "change_7d": 0,
+     "change_24h": 0.0,
      "spark": [
-      -42.14,
-      -42.9,
-      -31.34,
-      -8.91,
-      -47.66,
-      -22.75,
-      -7.96
+      null,
+      0,
+      null,
+      null,
+      0,
+      null,
+      0
      ]
     },
     {
      "id": "uncut-spirit-gem-19",
      "name": "Uncut Spirit Gem (Level 19)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-     "divine": 0.7391,
-     "volume": 2.83,
-     "change_7d": -77.83,
-     "change_24h": -83.2,
+     "divine": 0.76,
+     "volume": 3.17,
+     "change_7d": -76.62,
+     "change_24h": -83.0,
      "spark": [
-      101.1,
-      81.43,
-      2.22,
-      26.75,
-      12.34,
-      32.14,
-      -77.83
+      127.7,
+      31.62,
+      20.51,
+      25.0,
+      32.96,
+      37.69,
+      -76.62
      ]
     },
     {
-     "id": "uncut-support-gem-1",
-     "name": "Uncut Support Gem (Level 1)",
+     "id": "uncut-support-gem-5",
+     "name": "Uncut Support Gem (Level 5)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 0.25,
-     "volume": 0.17,
-     "change_7d": -75.0,
-     "change_24h": -75.0,
+     "divine": 0.7506,
+     "volume": 54.17,
+     "change_7d": 0.36,
+     "change_24h": 22.3,
      "spark": [
-      null,
-      null,
-      null,
-      0,
-      null,
-      null,
-      -75.0
-     ]
-    },
-    {
-     "id": "uncut-spirit-gem-18",
-     "name": "Uncut Spirit Gem (Level 18)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
-     "divine": 0.02465,
-     "volume": 0.04,
-     "change_7d": -33.65,
-     "change_24h": 509.8,
-     "spark": [
-      0,
-      -89.12,
-      -91.32,
-      -94.56,
-      -89.74,
-      -89.12,
-      -33.65
-     ]
-    },
-    {
-     "id": "uncut-skill-gem-19",
-     "name": "Uncut Skill Gem (Level 19)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.01818,
-     "volume": 0.04,
-     "change_7d": 51.33,
-     "change_24h": 58.8,
-     "spark": [
-      -14.25,
-      -47.32,
-      -83.19,
-      -15.93,
-      4.95,
-      -4.72,
-      51.33
-     ]
-    },
-    {
-     "id": "uncut-skill-gem-1",
-     "name": "Uncut Skill Gem (Level 1)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.00808,
-     "volume": 0.01,
-     "change_7d": 300,
-     "change_24h": 0.0,
-     "spark": [
-      0,
-      null,
-      200,
-      200,
-      300,
-      null,
-      300
-     ]
-    },
-    {
-     "id": "uncut-support-gem-3",
-     "name": "Uncut Support Gem (Level 3)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 0.00303,
-     "volume": 0.01,
-     "change_7d": -96.25,
-     "change_24h": -97.0,
-     "spark": [
-      -47.27,
-      -54.84,
-      -79.19,
-      -61.81,
-      3.99,
-      24.07,
-      -96.25
-     ]
-    },
-    {
-     "id": "uncut-support-gem-4",
-     "name": "Uncut Support Gem (Level 4)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 0.00177,
-     "volume": 0.0,
-     "change_7d": -56.25,
-     "change_24h": -12.5,
-     "spark": [
-      0,
-      -50,
-      null,
-      29.17,
-      -50,
-      null,
-      -56.25
+      -29.95,
+      -38.17,
+      -22.75,
+      -0.7,
+      -39.69,
+      -17.91,
+      0.36
      ]
     },
     {
      "id": "uncut-skill-gem-18",
      "name": "Uncut Skill Gem (Level 18)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.00061,
-     "volume": 0.0,
-     "change_7d": 196.5,
-     "change_24h": 96.9,
+     "divine": 0.04895,
+     "volume": 1.17,
+     "change_7d": 46.85,
+     "change_24h": 30.5,
+     "spark": [
+      6.67,
+      -10.0,
+      -5.46,
+      30.43,
+      15.22,
+      12.5,
+      46.85
+     ]
+    },
+    {
+     "id": "uncut-support-gem-1",
+     "name": "Uncut Support Gem (Level 1)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+     "divine": 0.02225,
+     "volume": 0.02,
+     "change_7d": 0,
+     "change_24h": 50.8,
      "spark": [
       0,
-      13.54,
-      -10.82,
-      289.3,
-      18.52,
-      50.61,
-      196.5
+      36.67,
+      3.48,
+      45.0,
+      0,
+      -33.68,
+      0
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-19",
+     "name": "Uncut Skill Gem (Level 19)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.02107,
+     "volume": 0.06,
+     "change_7d": 72.75,
+     "change_24h": 57.8,
+     "spark": [
+      -12.21,
+      -37.49,
+      -81.76,
+      -4.23,
+      18.93,
+      9.45,
+      72.75
+     ]
+    },
+    {
+     "id": "uncut-support-gem-2",
+     "name": "Uncut Support Gem (Level 2)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+     "divine": 0.01517,
+     "volume": 0.03,
+     "change_7d": -91.48,
+     "change_24h": 144.1,
+     "spark": [
+      0,
+      -83.33,
+      -97.5,
+      -96.25,
+      -97.5,
+      -96.51,
+      -91.48
+     ]
+    },
+    {
+     "id": "uncut-support-gem-3",
+     "name": "Uncut Support Gem (Level 3)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+     "divine": 0.01077,
+     "volume": 0.03,
+     "change_7d": -87.89,
+     "change_24h": -89.6,
+     "spark": [
+      -62.32,
+      -65.16,
+      -83.05,
+      -61.67,
+      3.32,
+      15.91,
+      -87.89
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-1",
+     "name": "Uncut Skill Gem (Level 1)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.0089,
+     "volume": 0.01,
+     "change_7d": 300,
+     "change_24h": 20.0,
+     "spark": [
+      0,
+      null,
+      200,
+      200,
+      300,
+      233.3,
+      300
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-9",
+     "name": "Uncut Skill Gem (Level 9)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.00334,
+     "volume": 0.0,
+     "change_7d": -50.0,
+     "change_24h": -98.5,
+     "spark": [
+      null,
+      null,
+      1583,
+      null,
+      1900,
+      3233,
+      -50.0
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-12",
+     "name": "Uncut Skill Gem (Level 12)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.00222,
+     "volume": 0.0,
+     "change_7d": 14.29,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      -21.43,
+      null,
+      14.29,
+      null,
+      14.29,
+      14.29
+     ]
+    },
+    {
+     "id": "uncut-support-gem-4",
+     "name": "Uncut Support Gem (Level 4)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+     "divine": 0.00148,
+     "volume": 0.0,
+     "change_7d": -66.67,
+     "change_24h": -33.3,
+     "spark": [
+      0,
+      -50,
+      null,
+      2.78,
+      -50,
+      null,
+      -66.67
      ]
     },
     {
      "id": "uncut-skill-gem-16",
      "name": "Uncut Skill Gem (Level 16)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.00051,
+     "divine": 0.00056,
      "volume": 0.0,
      "change_7d": 25.0,
      "change_24h": -37.5,
      "spark": [
       0,
-      0,
-      9.72,
+      -3.7,
       25.0,
-      -16.87,
+      25.0,
+      -37.8,
       100,
       25.0
      ]
@@ -4486,53 +4612,35 @@
      "id": "uncut-skill-gem-17",
      "name": "Uncut Skill Gem (Level 17)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.00034,
+     "divine": 0.00037,
      "volume": 0.0,
-     "change_7d": -75.0,
-     "change_24h": 11.5,
+     "change_7d": -74.07,
+     "change_24h": 7.1,
      "spark": [
-      -54.45,
-      -66.0,
-      -77.5,
-      -75.0,
-      -64.44,
-      -77.58,
-      -75.0
-     ]
-    },
-    {
-     "id": "uncut-skill-gem-12",
-     "name": "Uncut Skill Gem (Level 12)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.00013,
-     "volume": 0.0,
-     "change_7d": -92.55,
-     "change_24h": -93.5,
-     "spark": [
-      0,
-      0,
-      -42.86,
-      14.29,
-      14.29,
-      null,
-      -92.55
+      -51.83,
+      -66.69,
+      -76.67,
+      -74.07,
+      -65.86,
+      -75.8,
+      -74.07
      ]
     },
     {
      "id": "uncut-skill-gem-14",
      "name": "Uncut Skill Gem (Level 14)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 4e-05,
+     "divine": 5e-05,
      "volume": 0.0,
      "change_7d": -77.78,
-     "change_24h": -55.6,
+     "change_24h": -54.8,
      "spark": [
       0,
-      0,
+      null,
       -22.73,
       null,
-      -51.19,
-      -50.0,
+      -50.79,
+      null,
       -77.78
      ]
     }
@@ -4558,11 +4666,11 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-04T13:01+07:00",
+ "updated": "2026-12-04T15:45+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
   "d7": 40.0
  },
- "divine_change_24h": 34.5
+ "divine_change_24h": 23.5
 }
