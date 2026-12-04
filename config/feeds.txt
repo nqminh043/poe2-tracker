@@ -1,9 +1,8 @@
 # Nguồn tin (RSS). Mỗi dòng: tên hiển thị | link RSS | poe2 (tuỳ chọn)
-# Thêm "| poe2" ở cuối nếu nguồn có cả PoE 1 hay game khác: trang chỉ giữ tin nhắc tới PoE 2.
+# Chỉ giữ nguồn uy tín. Thêm "| poe2" ở cuối nếu nguồn có cả PoE 1 hay game khác: trang chỉ giữ tin nhắc tới PoE 2.
 # Tin chỉ về PoE 1 luôn bị bỏ. Dòng bắt đầu bằng # là ghi chú. Tab Công cụ cho biết nguồn nào đang lỗi.
 # Reddit chặn máy chủ GitHub, nên bài Reddit do trình duyệt của bạn tự tải khi mở tab Tin tức (không cần dòng ở đây).
 
-Tin chính thức PoE 2 trên Steam (patch notes, thông báo) | https://store.steampowered.com/feeds/news/app/2694490/
+Tin chính thức PoE 2 (Steam) | https://store.steampowered.com/feeds/news/app/2694490/
 Tin chính thức GGG | https://www.pathofexile.com/news/rss | poe2
-Báo game (Google News) | https://news.google.com/rss/search?q=%22Path+of+Exile+2%22+when:3d&hl=en-US&gl=US&ceid=US:en | poe2
-Báo game tiếng Việt (Google News) | https://news.google.com/rss/search?q=%22Path+of+Exile+2%22+when:7d&hl=vi&gl=VN&ceid=VN:vi | poe2
+Báo game lớn (PC Gamer, Rock Paper Shotgun, Polygon, IGN, Eurogamer, GamesRadar) | https://news.google.com/rss/search?q=%22Path+of+Exile+2%22+%28site%3Apcgamer.com+OR+site%3Arockpapershotgun.com+OR+site%3Apolygon.com+OR+site%3Aign.com+OR+site%3Aeurogamer.net+OR+site%3Agamesradar.com%29+when%3A7d&hl=en-US&gl=US&ceid=US:en | poe2

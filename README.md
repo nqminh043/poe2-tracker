@@ -14,7 +14,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Lời khuyên | Tỷ giá Divine/Exalted, món nên bán, món nên mua, cơ chế đáng farm, tablet đắt, chi phí craft. Nút sao chép câu hỏi để hỏi AI chat miễn phí. |
 | Thị trường | Bảng giá theo nhóm (Currency, Omen, Essence, Catalyst, Rune, Tablet...), % thay đổi 24 giờ và 7 ngày. Bấm một món để xem biểu đồ 7 ngày; nút ⚡ lọc các món đang biến động mạnh. |
 | Video | Video PoE 2 mới trong 14 ngày từ các kênh bạn chọn: ô tìm kiếm, từ khoá nổi bật hôm nay hoặc tuần này (bấm để lọc), lọc theo Build / Farm / Craft / Tin tức. |
-| Tin tức | Bài nổi bật trên Reddit (r/PathOfExile2, r/pathofexile2builds; trình duyệt của bạn tự tải), 3 video mới nhất, tin chính thức PoE 2 (Steam, GGG) và báo game (Google News). Chỉ giữ nội dung PoE 2. |
+| Tin tức | Bài nổi bật trên Reddit (r/PathOfExile2, r/pathofexile2builds; chỉ bài điểm cao; trình duyệt của bạn tự tải), 3 video mới nhất, tin chính thức PoE 2 (Steam, GGG) và bài PoE 2 trên các báo game lớn (PC Gamer, Rock Paper Shotgun, Polygon, IGN, Eurogamer, GamesRadar). Chỉ giữ nội dung PoE 2. |
 | Filter | Tạo loot filter theo giai đoạn chơi (Leveling, Đầu map, Endgame, Farm giàu), nền là filter NeverSink, đồ đắt theo giá hiện tại được làm nổi bật. |
 | Craft | Tập craft: chọn đồ gốc và item level, bấm Transmute, Augment, Alchemy, Regal, Exalted, Chaos, Annul, Essence như trong game. Đếm currency đã tiêu theo giá hiện tại, đánh dấu ★ mod đáng tiền theo meta, nút mở trang trade với sẵn đồ vừa craft. Tỉ lệ ra mod là ước lượng. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |

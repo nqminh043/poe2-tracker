@@ -531,7 +531,7 @@ function renderVideos() {
 }
 
 let newsData = null;
-const RD_SUBS = [["PathOfExile2", "top", "day", "r/PathOfExile2 hôm nay"], ["PathOfExile2", "top", "week", "r/PathOfExile2 tuần"], ["pathofexile2builds", "top", "week", "Build nổi bật"]];
+const RD_SUBS = [["PathOfExile2", "top", "day", "r/PathOfExile2 hôm nay", 100], ["PathOfExile2", "top", "week", "r/PathOfExile2 tuần", 500], ["pathofexile2builds", "top", "week", "Build nổi bật", 50]];
 let rdSel = 0; const rdCache = {};
 async function renderReddit() {
   $("#rdSub").innerHTML = RD_SUBS.map((r, i) => `<button data-rd="${i}" aria-pressed="${i === rdSel}">${r[3]}</button>`).join("");
@@ -543,9 +543,9 @@ async function renderReddit() {
     catch { $("#rdList").innerHTML = `<p class="meta">Không tải được Reddit trên trình duyệt này (có thể do chặn quảng cáo hoặc mạng). <a href="${web}" target="_blank" rel="noopener">Mở Reddit ↗</a></p>`; return; }
   }
   const P1 = /path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b/i;
-  const list = data.filter(d => !d.stickied && !d.over_18 && !P1.test(d.title));
+  const list = data.filter(d => !d.stickied && !d.over_18 && !P1.test(d.title) && d.score >= RD_SUBS[rdSel][4]);
   $("#rdList").innerHTML = list.map(d => { const img = d.thumbnail && /^https/.test(d.thumbnail) ? d.thumbnail : "";
-    return `<a class="ncard" href="https://www.reddit.com${esc(d.permalink)}" target="_blank" rel="noopener" style="display:flex;gap:10px">${img ? `<img src="${esc(img)}" alt="" loading="lazy" style="width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none">` : ""}<span><b style="font-size:14px">${esc(d.title)}</b><br><small class="meta">▲ ${d.score} · 💬 ${d.num_comments}${d.link_flair_text ? " · " + esc(d.link_flair_text) : ""}</small></span></a>`; }).join("") + `<p><a href="${web}" target="_blank" rel="noopener">Xem thêm trên Reddit ↗</a></p>`;
+    return `<a class="ncard" href="https://www.reddit.com${esc(d.permalink)}" target="_blank" rel="noopener" style="display:flex;gap:10px">${img ? `<img src="${esc(img)}" alt="" loading="lazy" style="width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none">` : ""}<span><b style="font-size:14px">${esc(d.title)}</b><br><small class="meta">▲ ${d.score} · 💬 ${d.num_comments}${d.link_flair_text ? " · " + esc(d.link_flair_text) : ""}</small></span></a>`; }).join("") + `<p class="meta" style="font-size:12.5px">Chỉ hiện bài từ ${RD_SUBS[rdSel][4]} điểm trở lên. <a href="${web}" target="_blank" rel="noopener">Xem thêm trên Reddit ↗</a></p>`;
 }
 function lvChips() { return Object.entries({all: "Mọi trình độ", ...LV}).map(([k, v]) => `<button class="chip" data-lv="${k}" aria-pressed="${k === vlv}">${v}</button>`).join(""); }
 function renderToday(t) {
