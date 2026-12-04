@@ -58,7 +58,7 @@ VIDEO_TAGS = [
 VIDEO_TAGS.append(("market", "Thị trường", r"price|econom|market|trade|trading|flip|divine orb|exalted orb"))
 LV_BEGIN = re.compile(r"beginner|new player|starter|league start|for new|easy|simple|budget|cheap|ssf|step by step|how to|explained|basics|tips|người mới|cơ bản", re.I)
 LV_ADV = re.compile(r"advanced|min.?max|mirror|juic|pinnacle|uber|deep dive|math|endgame|100\+? ?div|optimi|theorycraft|nâng cao", re.I)
-SKIP_LINE = re.compile(r"https?://|www\.|subscribe|patreon|discord|twitch|twitter|instagram|tiktok|merch|sponsor|affiliate|code |^#|^\d{1,2}:\d{2}|follow me|join the|membership|^-+$|^\W*$", re.I)
+SKIP_LINE = re.compile(r"https?://|www\.|subscribe|patreon|discord|twitch|twitter|instagram|tiktok|merch|sponsor|affiliate|code |^#|^\d{1,2}:\d{2}|follow me|join the|membership|music|epidemic|♬|song:|credits|gear i use|my pc|my setup|channel member|^chapters|^timestamps|^-+$|^\W*$", re.I)
 
 
 def level_of(text: str) -> str:
