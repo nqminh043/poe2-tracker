@@ -4,24 +4,39 @@
  "posts": [
   {
    "title": "PoE 2 bản 1.0 mở lúc 3h sáng 12/12 (giờ VN)",
-   "group": "Path of Exile VN",
-   "url": "https://www.facebook.com/groups/PathOfExileVN/search/?q=patch%20notes%201.0",
+   "group": "Cộng Đồng PoE 2 Việt Nam",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/posts/1650842312981727/",
    "tags": [
     "news"
    ],
    "level": "new",
    "points": [
-    "Patch notes dự kiến ra khoảng 1 tuần trước ngày mở.",
+    "Patch notes dự kiến ra khoảng 1 tuần trước ngày mở (theo bình luận trong nhóm, chưa có nguồn chính thức).",
     "Nhiều build hiện tại (minion, Gemling) có thể bị nerf: chờ patch notes rồi hãy chọn build mở mùa.",
-    "2 class mới: Duelist (kiếm, tư thế, chảy máu) và Shadow (tàng hình, bẫy, phân thân); Ritualist có thêm ô nhẫn thứ 3."
+    "Mùa mới có 2 class mới, xem thẻ bên dưới."
    ],
-   "link": "search",
-   "kw": "patch notes 1.0"
+   "link": "post"
+  },
+  {
+   "title": "2 class mới: Duelist và Shadow (tóm tắt ExileCon)",
+   "group": "POE2 VN Community (nhóm kín)",
+   "url": "https://www.facebook.com/groups/799454751658600/posts/1642460124024721/",
+   "link": "post",
+   "tags": [
+    "news",
+    "build"
+   ],
+   "level": "new",
+   "points": [
+    "Duelist dùng kiếm, có các tư thế chiến đấu, gây chảy máu.",
+    "Shadow tàng hình, đặt bẫy, tạo phân thân.",
+    "Đồ unique được làm lại; Ritualist có thêm ô nhẫn thứ 3 (theo POE 2 Dads Group)."
+   ]
   },
   {
    "title": "Mẹo Trial of the Sekhemas",
-   "group": "Path of Exile VN",
-   "url": "https://www.facebook.com/groups/PathOfExileVN/permalink/4572599599719544",
+   "group": "Cộng Đồng PoE 2 Việt Nam (đăng lại từ Path of Exile VN)",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/posts/1652892186110073/",
    "tags": [
     "farm"
    ],
@@ -36,7 +51,7 @@
   {
    "title": "Kiếm currency đầu mùa (hợp người mới)",
    "group": "Cộng Đồng PoE 2 Việt Nam",
-   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Atziri",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/posts/1651066189626006/",
    "tags": [
     "farm"
    ],
@@ -46,13 +61,12 @@
     "Farm map boss có cột sáng (Patriarch/Matriarch Halls, Citadel) lấy fragment đổi div.",
     "Gắn tablet Temple gom đủ 60 Crystal rồi đánh Atziri lấy Atziri's Communion (bán được giá)."
    ],
-   "link": "search",
-   "kw": "Atziri"
+   "link": "post"
   },
   {
    "title": "Mẹo thị trường đầu mùa",
    "group": "Cộng Đồng PoE 2 Việt Nam",
-   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Abyssal%20Bones",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/posts/1650976416301650/",
    "tags": [
     "market"
    ],
@@ -62,13 +76,12 @@
     "Giá tăng mạnh vào tuần 2–3 khi mọi người bắt đầu craft.",
     "Gom sớm, bán vào tuần 2."
    ],
-   "link": "search",
-   "kw": "Abyssal Bones"
+   "link": "post"
   },
   {
    "title": "Craft \"sửa đồ đem bán\"",
    "group": "Cộng Đồng PoE 2 Việt Nam",
-   "url": "https://www.facebook.com/groups/pathofexile2vietnam/search/?q=Omen%20Necromancy",
+   "url": "https://www.facebook.com/groups/pathofexile2vietnam/posts/1651444982921460/",
    "tags": [
     "craft"
    ],
@@ -78,8 +91,7 @@
     "Dùng Perfect Essence hoặc Alloy kèm Omen Crystallisation để thay dòng rác.",
     "Preserved Rib/Jawbone kèm Omen Necromancy để thêm dòng Desecrated; đồ bán được vài đến vài chục div."
    ],
-   "link": "search",
-   "kw": "Omen Necromancy"
+   "link": "post"
   }
  ]
 }
