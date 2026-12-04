@@ -627,7 +627,8 @@ async function main() {
     $("#stale").hidden = false;
     $("#stale").innerHTML = `Dữ liệu cũ (lần cập nhật cuối: ${fmtTime(upd)}). Có thể lịch tự chạy đã dừng. Xem mục "Khi trang báo dữ liệu cũ" trong <a href="https://github.com/nqminh043/poe2-tracker#readme">hướng dẫn</a>.`;
   }
-  const errs = Object.values((status && status.sources) || {}).filter(v => String(v).startsWith("lỗi")).length;
+  // Reddit chặn máy chủ GitHub (lỗi đã biết, mục Reddit tự tải hoặc có nút mở thẳng): không tính vào số nguồn lỗi
+  const errs = Object.entries((status && status.sources) || {}).filter(([k, v]) => !k.startsWith("Reddit") && String(v).startsWith("lỗi")).length;
   if (errs) $("#meta").textContent += ` · ${errs} nguồn lỗi (xem tab Công cụ)`;
   renderReddit(); renderToday(today); renderVideos(); renderNews(news); renderTools(status);
   await loadLeague(start);
