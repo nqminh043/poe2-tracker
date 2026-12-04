@@ -55,6 +55,33 @@ VIDEO_TAGS = [
     ("craft", "Craft", r"craft|omen|essence|recomb|fractur|corrupt"),
     ("news", "Tin tức", r"patch|notes|news|reveal|announce|nerf|buff|hotfix|1\.0|0\.\d"),
 ]
+VIDEO_TAGS.append(("market", "Thị trường", r"price|econom|market|trade|trading|flip|divine orb|exalted orb"))
+LV_BEGIN = re.compile(r"beginner|new player|starter|league start|for new|easy|simple|budget|cheap|ssf|step by step|how to|explained|basics|tips|người mới|cơ bản", re.I)
+LV_ADV = re.compile(r"advanced|min.?max|mirror|juic|pinnacle|uber|deep dive|math|endgame|100\+? ?div|optimi|theorycraft|nâng cao", re.I)
+SKIP_LINE = re.compile(r"https?://|www\.|subscribe|patreon|discord|twitch|twitter|instagram|tiktok|merch|sponsor|affiliate|code |^#|^\d{1,2}:\d{2}|follow me|join the|membership|^-+$|^\W*$", re.I)
+
+
+def level_of(text: str) -> str:
+    a, b = bool(LV_ADV.search(text)), bool(LV_BEGIN.search(text))
+    return "adv" if a and not b else "new" if b and not a else "mid"
+
+
+def points_of(text: str, n: int = 3) -> list[str]:
+    """3 ý đầu tiên có nghĩa trong phần mô tả (bỏ link, hashtag, quảng cáo)."""
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = re.sub(r"&nbsp;|&#160;", " ", text)
+    text = re.sub(r"&amp;", "&", text)
+    out = []
+    for line in re.split(r"[\r\n]+|(?<=[.!?])\s+(?=[A-ZÀ-Ỵ])", text):
+        line = re.sub(r"\s+", " ", line).strip(" -•*|")
+        if len(line) < 18 or SKIP_LINE.search(line) or line in out:
+            continue
+        out.append(line if len(line) <= 140 else line[:137].rsplit(" ", 1)[0] + "…")
+        if len(out) >= n:
+            break
+    return out
+
+
 POE2_RE = re.compile(r"poe ?2|path of exile 2|poe2", re.I)
 
 
@@ -540,12 +567,16 @@ def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
                 if pub < since or not (take_all or POE2_RE.search(title)):
                     continue
                 vid = e.findtext("yt:videoId", default="", namespaces=ATOM)
+                desc = e.findtext("media:group/media:description", default="", namespaces=ATOM)
                 videos.append({
                     "id": vid, "title": title, "channel": author,
                     "url": f"https://www.youtube.com/watch?v={vid}",
                     "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
                     "published": pub.astimezone(VN_TZ).isoformat(timespec="minutes"),
                     "tags": tag_video(title),
+                    "points": points_of(desc),
+                    "level": level_of(title + " " + desc[:400]),
+                    "short": "#shorts" in (title + desc).lower(),
                 })
                 n += 1
             status[f"YouTube {handle}"] = f"ok ({n} video PoE 2 mới)"
@@ -573,12 +604,62 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                     le = e.find("a:link", ATOM)
                     link = le.get("href") if le is not None else ""
                 date = e.findtext("pubDate") or e.findtext("a:updated", namespaces=ATOM) or e.findtext("a:published", namespaces=ATOM) or ""
-                items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip()})
+                desc = e.findtext("description") or e.findtext("a:summary", namespaces=ATOM) or e.findtext("a:content", namespaces=ATOM) or ""
+                items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip(),
+                              "points": points_of(desc), "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
                 n += 1
             status[f"Tin: {name}"] = f"ok ({n} tin)"
         except Exception as e:  # noqa: BLE001
             status[f"Tin: {name}"] = f"lỗi: {e}"
     return items
+
+
+# ---------------------------------------------------------------- hôm nay nên biết
+
+def build_today(results: dict, videos: list, news: list, settings: dict) -> list[dict]:
+    items = []
+    now = now_vn()
+    nl = settings.get("next_launch") or {}
+    try:
+        t = dt.datetime.fromisoformat(nl["time"])
+        left = t - now
+        if dt.timedelta(0) < left < dt.timedelta(days=30):
+            d, h = left.days, left.seconds // 3600
+            items.append({"icon": "🚀", "text": f"{nl.get('name', 'Mùa mới')} mở lúc {t.astimezone(VN_TZ):%H:%M %d/%m} (giờ VN), còn {d} ngày {h} giờ. Chờ patch notes rồi hãy chốt build."})
+    except (KeyError, ValueError, TypeError):
+        pass
+    market = (results.get("season") or (None, None))[0]
+    if market and market.get("groups"):
+        ex = market.get("exalted_per_divine")
+        div = next((i for g in market["groups"] for i in g["items"] if i["id"] == market.get("primary")), None)
+        if ex:
+            c = div.get("change_24h") if div else None
+            trend = "" if c is None else f", {'tăng' if c > 0 else 'giảm'} {abs(c):.0f}% trong 24 giờ" if abs(c) >= 1 else ", gần như không đổi trong 24 giờ"
+            items.append({"icon": "💱", "text": f"1 Divine = {ex:.0f} Exalted{trend} ({market['league']})."})
+        min_vol = float(settings.get("min_volume_divine", 10))
+        movers = [i for g in market["groups"] if not g.get("listing") for i in g["items"]
+                  if i.get("change_24h") is not None and i["volume"] >= min_vol and i["id"] != market.get("primary")]
+        if movers:
+            m = max(movers, key=lambda i: abs(i["change_24h"]))
+            if abs(m["change_24h"]) >= 10:
+                items.append({"icon": "📈" if m["change_24h"] > 0 else "📉",
+                              "text": f"{m['name']} {'tăng' if m['change_24h'] > 0 else 'giảm'} {abs(m['change_24h']):.0f}% trong 24 giờ, giờ khoảng {fmt_price(m['divine'], ex)}."})
+    fb = load_json(OUT / "fb_digest.json", {})
+    if fb.get("posts"):
+        p0 = fb["posts"][0]
+        try:
+            fresh = (now.date() - dt.date.fromisoformat(fb.get("date", "")[:10])).days <= 7
+        except ValueError:
+            fresh = False
+        if fresh and p0.get("points"):
+            items.append({"icon": "👥", "text": f"Nhóm Facebook: {p0['title']}. {p0['points'][0]}", "url": "#news"})
+    off = [n for n in news if "GGG" in n.get("source", "") and n.get("title")]
+    if off:
+        items.append({"icon": "📰", "text": f"Tin chính thức mới nhất: {off[0]['title']}", "url": off[0]["url"]})
+    if videos:
+        v = next((v for v in videos if v.get("level") == "new"), videos[0])
+        items.append({"icon": "▶️", "text": f"Video nên xem: {v['title']} ({v['channel']})", "url": v["url"]})
+    return items[:5]
 
 
 # ---------------------------------------------------------------- câu hỏi cho AI chat
@@ -628,7 +709,7 @@ def post_discord(webhook: str, payload: dict) -> None:
         r.read()
 
 
-def notify(results: dict, videos: list, news: list, settings: dict, status: dict) -> None:
+def notify(results: dict, videos: list, news: list, settings: dict, status: dict, today_items: list | None = None) -> None:
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook:
         status["Thông báo Discord"] = "chưa cài (xem README, mục Thông báo Discord)"
@@ -682,6 +763,11 @@ def notify(results: dict, videos: list, news: list, settings: dict, status: dict
         if fresh and not first:
             embeds.append({"title": "Video PoE 2 mới", "color": 0xFF0000,
                            "description": "\n".join(f"• [{v['title'][:120]}]({v['url']}) ({v['channel']})" for v in fresh[:8])[:4000]})
+
+    if cfg.get("daily", True) and today_items and f"d:{today}" not in sent and now_vn().hour >= 7 and not first:
+        sent.add(f"d:{today}")
+        embeds.insert(0, {"title": f"Hôm nay nên biết ({now_vn():%d/%m})", "url": SITE, "color": 0xE0B04A,
+                          "description": "\n".join(f"{i['icon']} {i['text']}" + (f" [mở]({i['url']})" if i.get("url", "").startswith("http") else "") for i in today_items)[:4000]})
 
     content = None
     if first:
@@ -772,8 +858,10 @@ def main() -> int:
     for slug, (market, advice) in results.items():
         save_json(OUT / f"advice-{slug}.json", {"updated": now_vn().isoformat(timespec="minutes"), "league": market.get("league"),
                                                 "items": advice, "prompt": build_prompt(market, advice, videos)})
+    today_items = build_today(results, videos, news, settings)
+    save_json(OUT / "today.json", {"updated": now_vn().isoformat(timespec="minutes"), "items": today_items})
     if not args.fixture:
-        notify(results, videos, news, settings, status)
+        notify(results, videos, news, settings, status, today_items)
     save_json(OUT / "status.json", {"updated": now_vn().isoformat(timespec="minutes"), "sources": status})
 
     for k, v in status.items():

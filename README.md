@@ -21,6 +21,8 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
 
+Đầu tab Lời khuyên có khối **Hôm nay nên biết**: tối đa 5 ý do trang tự chọn từ giá, tin và video (đếm ngược mùa mới lấy từ `next_launch` trong `config/settings.json`), mỗi sáng gửi luôn vào Discord (tắt bằng `"daily": false` trong phần `notify`). Tin và video có 3 ý tóm tắt tự lấy từ phần mô tả, nhãn chủ đề và nhãn độ khó (🟢 Người mới, 🟡 Trung bình, 🔴 Nâng cao) đoán theo tiêu đề; bấm nhãn để lọc. Mục **Tóm tắt từ nhóm Facebook** trong tab Tin tức do Claude viết khi được nhờ (file `docs/data/fb_digest.json`), không tự cập nhật.
+
 ## Tự chỉnh (không cần biết code)
 
 Mọi chỉnh sửa làm ngay trên web GitHub: mở file, bấm biểu tượng **cây bút ✏️** ở góc phải, sửa, rồi bấm **Commit changes**. Trang tự chạy lại sau khoảng 2 phút.

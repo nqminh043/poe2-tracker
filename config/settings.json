@@ -6,6 +6,7 @@
     "Forbidden Rites": "2026-09-04",
     "Conquerors of Wraeclast": "2026-12-11"
   },
+  "next_launch": {"name": "PoE 2 bản 1.0", "time": "2026-12-12T03:00+07:00"},
   "video_days": 14,
   "min_volume_divine": 10,
   "alert_change_24h": 20,
@@ -15,6 +16,7 @@
     "price": true,
     "news": true,
     "videos": true,
-    "price_change_24h": 30
+    "price_change_24h": 30,
+    "daily": true
   }
 }
