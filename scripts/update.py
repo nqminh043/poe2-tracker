@@ -83,6 +83,7 @@ def points_of(text: str, n: int = 3) -> list[str]:
 
 
 POE2_RE = re.compile(r"poe ?2|path of exile 2|poe2", re.I)
+POE1_RE = re.compile(r"path of exile 1|\bpoe ?1\b|\b3\.\d{2}\b|covens of umbra|kingsmarch|settlers of kalguur", re.I)
 
 
 # ---------------------------------------------------------------- tiện ích
@@ -564,7 +565,7 @@ def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
             for e in root.findall("a:entry", ATOM):
                 title = e.findtext("a:title", default="", namespaces=ATOM)
                 pub = dt.datetime.fromisoformat(e.findtext("a:published", default="", namespaces=ATOM))
-                if pub < since or not (take_all or POE2_RE.search(title)):
+                if pub < since or not (take_all or POE2_RE.search(title)) or (POE1_RE.search(title) and not POE2_RE.search(title)):
                     continue
                 vid = e.findtext("yt:videoId", default="", namespaces=ATOM)
                 desc = e.findtext("media:group/media:description", default="", namespaces=ATOM)
@@ -592,7 +593,9 @@ def fetch_videos(src: Source, settings: dict, status: dict) -> list[dict]:
 def fetch_news(src: Source, status: dict) -> list[dict]:
     items = []
     for line in read_lines(CONFIG / "feeds.txt"):
-        name, _, url = (s.strip() for s in line.partition("|"))
+        parts = [s.strip() for s in line.split("|")]
+        name, url = parts[0], parts[1] if len(parts) > 1 else ""
+        only2 = len(parts) > 2 and "poe2" in parts[2].lower()
         try:
             root = ET.fromstring(src.text(url))
             n = 0
@@ -605,6 +608,9 @@ def fetch_news(src: Source, status: dict) -> list[dict]:
                     link = le.get("href") if le is not None else ""
                 date = e.findtext("pubDate") or e.findtext("a:updated", namespaces=ATOM) or e.findtext("a:published", namespaces=ATOM) or ""
                 desc = e.findtext("description") or e.findtext("a:summary", namespaces=ATOM) or e.findtext("a:content", namespaces=ATOM) or ""
+                both = title + " " + desc[:600]
+                if (POE1_RE.search(both) and not POE2_RE.search(title)) or (only2 and not POE2_RE.search(both)):
+                    continue  # bỏ tin chỉ về PoE 1
                 items.append({"source": name, "title": title, "url": link.strip(), "date": date.strip(),
                               "points": points_of(desc), "tags": tag_video(title), "level": level_of(title + " " + desc[:400])})
                 n += 1
@@ -653,7 +659,7 @@ def build_today(results: dict, videos: list, news: list, settings: dict) -> list
             fresh = False
         if fresh and p0.get("points"):
             items.append({"icon": "👥", "text": f"Nhóm Facebook: {p0['title']}. {p0['points'][0]}", "url": "#news"})
-    off = [n for n in news if "GGG" in n.get("source", "") and n.get("title")]
+    off = [n for n in news if ("GGG" in n.get("source", "") or "Steam" in n.get("source", "")) and n.get("title")]
     if off:
         items.append({"icon": "📰", "text": f"Tin chính thức mới nhất: {off[0]['title']}", "url": off[0]["url"]})
     if videos:

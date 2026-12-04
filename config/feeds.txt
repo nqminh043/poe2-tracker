@@ -1,6 +1,8 @@
-# Nguồn tin (RSS). Mỗi dòng: tên hiển thị | link RSS
-# Dòng bắt đầu bằng # là ghi chú.
-# Reddit đôi khi chặn máy chủ GitHub (lỗi 429); khi đó tab Tin tức chỉ còn tin GGG.
+# Nguồn tin (RSS). Mỗi dòng: tên hiển thị | link RSS | poe2 (tuỳ chọn)
+# Thêm "| poe2" ở cuối nếu nguồn có cả PoE 1: trang chỉ giữ tin nhắc tới PoE 2.
+# Tin chỉ về PoE 1 luôn bị bỏ. Dòng bắt đầu bằng # là ghi chú.
+# Reddit đôi khi chặn máy chủ GitHub (lỗi 429).
 
+Tin chính thức PoE 2 trên Steam (patch notes, thông báo) | https://store.steampowered.com/feeds/news/app/2694490/
 Reddit r/PathOfExile2 (nổi bật trong tuần) | https://www.reddit.com/r/PathOfExile2/top/.rss?t=week
-Tin chính thức GGG (cả PoE 1 và PoE 2) | https://www.pathofexile.com/news/rss
+Tin chính thức GGG | https://www.pathofexile.com/news/rss | poe2
