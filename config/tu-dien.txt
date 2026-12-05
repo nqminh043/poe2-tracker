@@ -1,0 +1,296 @@
+# Từ điển thuật ngữ cho bản dịch tiếng Việt ở tab Tra cứu.
+# Mỗi dòng: Tiếng Anh, dấu gạch đứng, Tiếng Việt. Dòng bắt đầu bằng # là ghi chú.
+# Sửa xong bấm Commit: lần chạy tới, các dòng dịch theo từ điển (đánh dấu ≈ trên trang) đổi theo ngay.
+# AI (Gemini) cũng được đưa từ điển này để dịch thống nhất. Muốn AI dịch lại toàn bộ theo từ điển mới:
+# xoá file docs/data/lookup_vi.json rồi chạy lại Action.
+# Tên skill, tên đồ, tên currency luôn giữ tiếng Anh như trong game, không cần thêm vào đây.
+
+# --- Chỉ số cơ bản ---
+Life | Máu
+maximum Life | Máu tối đa
+Mana | Mana
+Energy Shield | Khiên năng lượng
+Spirit | Linh lực
+Armour | Giáp
+Evasion Rating | Chỉ số Né tránh
+Evasion | Né tránh
+Strength | Sức mạnh
+Dexterity | Khéo léo
+Intelligence | Trí tuệ
+Attributes | Thuộc tính
+Attribute Requirements | Yêu cầu Thuộc tính
+Accuracy Rating | Chỉ số Chính xác
+Accuracy | Độ chính xác
+Stun Threshold | Ngưỡng Choáng
+Elemental Ailment Threshold | Ngưỡng Trạng thái xấu nguyên tố
+Deflection Rating | Chỉ số Chệch hướng
+Runic Ward | Lá chắn Rune
+Runic Ward Regeneration Rate | Tốc độ hồi Lá chắn Rune
+Light Radius | Bán kính ánh sáng
+Rarity of Items found | Độ hiếm vật phẩm tìm thấy
+Rarity | Độ hiếm
+Movement Speed | Tốc độ di chuyển
+Attack Speed | Tốc độ đánh
+Cast Speed | Tốc độ thi triển
+Skill Speed | Tốc độ kỹ năng
+Projectile Speed | Tốc độ đạn
+Cooldown Recovery Rate | Tốc độ hồi chiêu
+Skill Effect Duration | Thời gian hiệu lực kỹ năng
+Duration | Thời gian hiệu lực
+Area of Effect | Vùng ảnh hưởng
+Mana Regeneration Rate | Tốc độ hồi Mana
+Life Regeneration Rate | Tốc độ hồi Máu
+Life Regeneration | Hồi Máu
+Energy Shield Recharge Rate | Tốc độ nạp lại Khiên năng lượng
+Energy Shield Recharge | Nạp lại Khiên năng lượng
+Mana Cost Efficiency | Hiệu suất tiêu Mana
+Physical Damage Reduction | Giảm sát thương Vật lý
+Block chance | Tỉ lệ Đỡ đòn
+Block | Đỡ đòn
+Melee Strike Range | Tầm đánh cận chiến
+Attacks per Second | Số đòn đánh mỗi giây
+Weapon Range | Tầm vũ khí
+Reload Time | Thời gian nạp đạn
+metres | mét
+seconds | giây
+
+# --- Sát thương, nguyên tố ---
+Damage | Sát thương
+All Damage | Mọi sát thương
+Physical | Vật lý
+Fire | Lửa
+Cold | Băng
+Lightning | Sét
+Chaos | Hỗn loạn
+Elemental | Nguyên tố
+Physical Damage | Sát thương Vật lý
+Fire Damage | Sát thương Lửa
+Cold Damage | Sát thương Băng
+Lightning Damage | Sát thương Sét
+Chaos Damage | Sát thương Hỗn loạn
+Elemental Damage | Sát thương Nguyên tố
+Spell Damage | Sát thương Phép
+Attack Damage | Sát thương Đòn đánh
+Weapon Damage | Sát thương Vũ khí
+Projectile Damage | Sát thương Đạn
+Trap Damage | Sát thương Bẫy
+Thorns | Gai phản đòn
+Thorns damage | sát thương Gai phản đòn
+Splash Damage | Sát thương Văng
+Damage over Time | Sát thương theo thời gian
+Damage over Time Multiplier | Hệ số Sát thương theo thời gian
+Resistance | Kháng
+Resistances | Kháng
+Fire Resistance | Kháng Lửa
+Cold Resistance | Kháng Băng
+Lightning Resistance | Kháng Sét
+Chaos Resistance | Kháng Hỗn loạn
+Elemental Resistances | Kháng Nguyên tố
+Maximum Resistances | Kháng tối đa
+Penetration | Xuyên kháng
+Exposure | Suy giảm kháng (Exposure)
+Critical Hit Chance | Tỉ lệ Chí mạng
+Critical Hit Chance for Spells | Tỉ lệ Chí mạng của Phép
+Critical Damage Bonus | Sát thương Chí mạng cộng thêm
+Critical Spell Damage Bonus | Sát thương Chí mạng cộng thêm của Phép
+Critical Hit | Đòn Chí mạng
+Critical Hits | Đòn Chí mạng
+Critical Weakness | Điểm yếu Chí mạng
+Converted to | chuyển thành
+Extra | thêm
+
+# --- Đòn đánh, kỹ năng ---
+Hit | Đòn trúng
+Hits | Đòn trúng
+on Hit | khi đánh trúng
+Attack | Đòn đánh
+Attacks | Đòn đánh
+Spell | Phép
+Spells | Phép
+Skill | Kỹ năng
+Skills | Kỹ năng
+Spell Skills | Kỹ năng Phép
+Attack Skills | Kỹ năng Đòn đánh
+Melee | Cận chiến
+Melee Attacks | Đòn đánh cận chiến
+Melee Skills | Kỹ năng cận chiến
+Projectile | Đạn
+Projectiles | Đạn
+Projectile Skills | Kỹ năng bắn đạn
+Strike | Đòn chém
+Strikes | Đòn chém
+Slam | Đòn đập
+Slams | Đòn đập
+Warcry | Chiến hống
+Warcries | Chiến hống
+Totem | Totem
+Totems | Totem
+Trap | Bẫy
+Traps | Bẫy
+Grenade | Lựu đạn
+Grenades | Lựu đạn
+Curse | Lời nguyền
+Curses | Lời nguyền
+Mark | Dấu ấn
+Aura | Hào quang
+Herald | Sứ giả (Herald)
+Buff | Buff
+Debuff | Hiệu ứng xấu
+Debuffs | Hiệu ứng xấu
+Persistent Buff | Buff duy trì
+Channelling | Vận công
+Command | Ra lệnh
+Trigger | Kích hoạt
+Triggered | được kích hoạt
+Supported Skills | Kỹ năng được hỗ trợ
+Supported Skill | Kỹ năng được hỗ trợ
+Supports | Hỗ trợ
+Support | Hỗ trợ
+Gem | Gem
+Level | Cấp
+Cooldown | Hồi chiêu
+Combo | Combo
+Parry | Gạt đỡ
+Dodge Roll | Lộn né
+Sprinting | Chạy nước rút
+Shapeshift | Biến hình
+Arrow | Mũi tên
+Bow | Cung
+Crossbow | Nỏ
+Spear | Giáo
+Quarterstaff | Gậy
+Shield | Khiên
+Weapon | Vũ khí
+
+# --- Đối tượng ---
+Minion | Tay sai
+Minions | Tay sai
+Reviving Minion | Tay sai hồi sinh
+Reviving Minions | Tay sai hồi sinh
+Companion | Bạn đồng hành
+Companions | Bạn đồng hành
+Ally | Đồng minh
+Allies | Đồng minh
+Enemy | Kẻ địch
+Enemies | Kẻ địch
+enemy | kẻ địch
+enemies | kẻ địch
+enemy killed | kẻ địch bị giết
+Presence | Vùng hiện diện
+Corpse | Xác
+Corpses | Xác
+Remnant | Tàn dư
+Remnants | Tàn dư
+
+# --- Trạng thái ---
+Ailment | Trạng thái xấu
+Ailments | Trạng thái xấu
+Elemental Ailments | Trạng thái xấu nguyên tố
+Damaging Ailments | Trạng thái xấu gây sát thương
+Bleeding | Chảy máu
+Aggravate Bleeding | Làm trầm trọng Chảy máu
+Ignite | Thiêu đốt
+Ignited | bị Thiêu đốt
+Ignites | Thiêu đốt
+Shock | Sốc điện
+Shocked | bị Sốc điện
+Freeze | Đóng băng
+Frozen | bị Đóng băng
+Chill | Làm lạnh
+Chilled | bị Làm lạnh
+Poison | Độc
+Poisoned | bị Trúng độc
+Electrocution | Điện giật
+Stun | Choáng
+Heavy Stun | Choáng nặng
+Stun Buildup | Tích Choáng
+Freeze Buildup | Tích Đóng băng
+Daze | Choáng váng
+Maim | Què
+Blind | Mù
+Pin | Ghim
+Immobilisation | Bất động
+Fully Broken Armour | Giáp vỡ hoàn toàn
+Break Armour | Phá Giáp
+Pierce | Xuyên thấu
+Chain | Nảy
+Cull | Kết liễu
+Culling | Kết liễu
+Leech | Hút
+Leech Life | Hút Máu
+Recouped | hoàn lại
+Onslaught | Tấn công dồn dập (Onslaught)
+Arcane Surge | Dâng trào Bí thuật
+Rage | Phẫn nộ
+Glory | Vinh quang
+Low Life | Máu thấp
+Full Life | Đầy Máu
+Lucky | May mắn
+Unlucky | Xui
+Magnitude | Cường độ
+Effect | Hiệu ứng
+Chilled Ground | Mặt đất lạnh giá
+Shocked Ground | Mặt đất nhiễm điện
+Ignited Ground | Mặt đất bốc cháy
+Jagged Ground | Mặt đất lởm chởm
+Ancestrally Boosted | Được Tổ tiên cường hoá
+Empower | Cường hoá
+Power Charge | Charge Sức mạnh (Power)
+Power Charges | Charge Sức mạnh (Power)
+Frenzy Charge | Charge Cuồng loạn (Frenzy)
+Frenzy Charges | Charge Cuồng loạn (Frenzy)
+Endurance Charge | Charge Bền bỉ (Endurance)
+Endurance Charges | Charge Bền bỉ (Endurance)
+Charges | Charge
+
+# --- Vật phẩm ---
+Flask | Bình
+Flasks | Bình
+Life Flask | Bình Máu
+Life Flasks | Bình Máu
+Mana Flask | Bình Mana
+Charm | Bùa (Charm)
+Charms | Bùa (Charm)
+Charm Slot | ô Bùa (Charm)
+Charm Charges | Charge của Bùa
+Flask Charges | Charge của Bình
+Socket | Lỗ khảm
+Sockets | Lỗ khảm
+Socketed Items | Vật phẩm đã khảm
+Modifier | Mod
+Modifiers | Mod
+Prefix Modifier | Mod tiền tố
+Suffix Modifier | Mod hậu tố
+Explicit | hiển thị
+Corrupted | Bị hư hoá (Corrupted)
+Unique | Unique
+Rare | Hiếm (Rare)
+Magic | Ma thuật (Magic)
+Item | Vật phẩm
+Items | Vật phẩm
+Passive Skills | Kỹ năng nội tại
+Jewel | Ngọc (Jewel)
+Jewels | Ngọc (Jewel)
+
+# --- Từ nối ---
+Recently | gần đây
+recently | gần đây
+per second | mỗi giây
+per | mỗi
+and | và
+or | hoặc
+while | khi
+when | khi
+if | nếu
+with | có
+from | từ
+for | cho
+of | của
+you | bạn
+your | của bạn
+you have | bạn có
+nearby | lân cận
+Global | Toàn cục
+maximum | tối đa
+Maximum | tối đa
+instead | thay vào đó

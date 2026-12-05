@@ -18,5 +18,12 @@
     "videos": true,
     "price_change_24h": 30,
     "daily": true
+  },
+  "dich": {
+    "_ghi_chu": "Bản dịch tab Tra cứu. gemini: false để tắt AI dịch. gemini_model để trống = tự chọn model Flash-Lite mới nhất. Xem README phần Tra cứu.",
+    "gemini": true,
+    "gemini_model": "",
+    "gemini_max_requests": 40,
+    "gemini_minutes": 7
   }
 }

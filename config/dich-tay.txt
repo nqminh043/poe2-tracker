@@ -1,0 +1,7 @@
+# Bản dịch tay cho tab Tra cứu: luôn được dùng thay cho bản AI và bản dịch thô.
+# Mỗi dòng: câu tiếng Anh như trong game, dấu gạch đứng, câu tiếng Việt.
+# Thay mọi con số bằng dấu # (cả khoảng số như (20-30) cũng chỉ là một dấu #). Dòng bắt đầu bằng // là ghi chú.
+# Ví dụ (bỏ // ở đầu để dùng):
+// #% increased maximum Life | Tăng #% Máu tối đa
+// When you kill a Rare monster, you gain its Modifiers for # seconds | Khi bạn giết một quái Hiếm, bạn nhận các Mod của nó trong # giây
+When you kill a Rare monster, you gain its Modifiers for # seconds | Khi bạn giết một quái Hiếm (Rare), bạn nhận các mod của nó trong # giây

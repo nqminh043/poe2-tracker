@@ -182,6 +182,28 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 .seg small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
 .lgnote{font-size:13px;color:var(--muted);margin:0 0 6px}
 .lgnote b{color:var(--text)}
+.lkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lkbar input{flex:1;min-width:220px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.lk .hd{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.lk .hd b{font-size:15.5px}
+.lk .hd .sub{font-size:12.5px;color:var(--muted)}
+.lk .hd a{margin-left:auto;font-size:12.5px;white-space:nowrap}
+.lk.k-uni .hd b{color:#c0652a}.lk.k-gem .hd b,.lk.k-sup .hd b{color:#1b9a93}.lk.k-rune .hd b{color:#8a6f2a}
+.lk ul{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.lk li{padding:2px 0}
+.lk li.im{color:var(--muted)}
+.lk li.sep{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.lk .desc{margin:6px 0 0;font-size:14px}
+.lk .rough{color:var(--muted);font-size:11px;margin-left:4px;cursor:help}
+.lk .en{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.lk .tags{margin-top:4px}
+.lk .tags .tag{margin-top:2px}
+.lk details{margin-top:6px;font-size:13px}
+.lk summary{cursor:pointer;color:var(--accent);font-weight:600}
+.lk .tiers td{padding:4px;text-align:left;white-space:normal;border-bottom:1px dashed var(--line)}
+.lk .tiers td:nth-child(2){text-align:right;white-space:nowrap;color:var(--muted)}
+.lk .slot{color:var(--muted);font-size:12px;font-weight:600;margin-right:4px}
 .ico{display:none}
 /* Điện thoại: thanh tab cố định ở dưới, chạm dễ bằng ngón cái */
 @media (max-width:600px){
@@ -189,7 +211,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   header{padding:14px 0 4px}
   h1{font-size:19px}
-  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(8,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
   nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:10px;font-size:10px;min-height:48px;white-space:nowrap}
   nav button .ico{display:block;font-size:19px;line-height:1}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px -16px 8px;padding:0 16px}
@@ -227,6 +249,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <button role="tab" data-tab="news"><span class="ico" aria-hidden="true">📰</span>Tin tức</button>
   <button role="tab" data-tab="filter"><span class="ico" aria-hidden="true">🧹</span>Filter</button>
   <button role="tab" data-tab="craft"><span class="ico" aria-hidden="true">⚒️</span>Craft</button>
+  <button role="tab" data-tab="lookup"><span class="ico" aria-hidden="true">📖</span>Tra cứu</button>
   <button role="tab" data-tab="tools"><span class="ico" aria-hidden="true">🧰</span>Công cụ</button>
 </nav>
 
@@ -360,6 +383,23 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <div class="card"><h3>Diễn biến</h3><ul class="alist" id="crLog"></ul></div>
   <details class="card"><summary><b>Mod có thể ra tiếp và tỉ lệ</b></summary><div id="crPool" style="margin-top:8px"></div></details>
   <p class="meta" style="margin-top:8px">Dữ liệu mod, tier và item level lấy từ <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">Path of Building</a> (trích từ game). <b>Tỉ lệ ra mod là ước lượng</b>: dữ liệu công khai không có trọng số thật, nên trang coi mọi tier đủ điều kiện có cơ hội như nhau. Trong game, tier cao thường hiếm hơn. Bản này chưa có Omen, Desecrate và Greater/Perfect orb.</p>
+</section>
+
+<section id="lookup">
+  <h2 style="margin-top:4px">Tra cứu dữ liệu game</h2>
+  <p class="meta">Gem, unique, mod craft, rune, soul core và đồ gốc của PoE 2, lấy từ file game. Gõ tên hoặc chỉ số bằng tiếng Anh hay tiếng Việt.</p>
+  <div class="lkbar">
+    <input type="search" id="lkQ" placeholder="Ví dụ: Ice Nova, Headhunter, máu tối đa, increased Spell Damage" autocomplete="off">
+    <div class="seg" id="lkLang" role="radiogroup" aria-label="Ngôn ngữ">
+      <button role="radio" data-l="en" aria-checked="false">Bản gốc</button>
+      <button role="radio" data-l="vi" aria-checked="true">Tiếng Việt</button>
+    </div>
+  </div>
+  <div class="chips" id="lkKinds"></div>
+  <p class="meta" id="lkCount"></p>
+  <div id="lkList"></div>
+  <p style="text-align:center"><button class="btn ghost" id="lkMore" style="display:none">Xem thêm</button></p>
+  <p class="meta" id="lkNote" style="margin-top:8px;font-size:12.5px"></p>
 </section>
 
 <section id="tools">
@@ -858,6 +898,113 @@ $("#crBtns").addEventListener("click", e => { const b = e.target.closest("[data-
 $("#crEss").addEventListener("change", crRender);
 $("#crEssBtn").addEventListener("click", () => { const e = CR.essences.find(x => x.n === $("#crEss").value); if (e && !crEssCan(e)) { crUseEss(e); crRender(); } });
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b && b.dataset.tab === "craft") crInit(); });
+/* ---------- Tra cứu dữ liệu game (poe2db) ---------- */
+const LK_KINDS = [["all", "Tất cả"], ["gem", "Gem kỹ năng"], ["sup", "Gem hỗ trợ"], ["uni", "Unique"], ["mod", "Mod craft"], ["rune", "Rune, Soul Core"], ["base", "Đồ gốc"]];
+const LK_KIND_VN = {gem: "Gem kỹ năng", sup: "Gem hỗ trợ", uni: "Unique", mod: "Mod", rune: "Rune", base: "Đồ gốc"};
+const LK_CAT = {amulet: "Dây chuyền", ring: "Nhẫn", belt: "Thắt lưng", body: "Giáp thân", "body armour": "Giáp thân", helmet: "Mũ", gloves: "Găng", boots: "Giày", shield: "Khiên", buckler: "Khiên nhỏ",
+  focus: "Focus", quiver: "Ống tên", bow: "Cung", crossbow: "Nỏ", spear: "Giáo", mace: "Chuỳ", "one hand mace": "Chuỳ 1 tay", "two hand mace": "Chuỳ 2 tay", staff: "Trượng", quarterstaff: "Gậy",
+  warstaff: "Gậy", wand: "Đũa", sceptre: "Quyền trượng", talisman: "Talisman", jewel: "Ngọc (Jewel)", flask: "Bình, Charm", axe: "Rìu", sword: "Kiếm", dagger: "Dao găm", claw: "Vuốt", flail: "Chuỳ xích",
+  traptool: "Dụng cụ bẫy", armour: "Giáp", weapon: "Vũ khí", caster: "Vũ khí phép", soulcore: "Soul Core", tincture: "Tincture",
+  str_armour: "Giáp Sức mạnh", dex_armour: "Giáp Khéo léo", int_armour: "Giáp Trí tuệ", str_dex_armour: "Giáp Sức mạnh/Khéo léo", str_int_armour: "Giáp Sức mạnh/Trí tuệ",
+  dex_int_armour: "Giáp Khéo léo/Trí tuệ", str_dex_int_armour: "Giáp 3 thuộc tính", body_armour: "Giáp thân", one_hand_weapon: "Vũ khí 1 tay", two_hand_weapon: "Vũ khí 2 tay", ranged: "Vũ khí tầm xa",
+  str_shield: "Khiên Sức mạnh", str_dex_shield: "Khiên Sức mạnh/Khéo léo", str_int_shield: "Khiên Sức mạnh/Trí tuệ", Prefix: "Tiền tố (Prefix)", Suffix: "Hậu tố (Suffix)"};
+const LK_GEMTYPE = {Spell: "Phép", Attack: "Đòn đánh", Support: "Hỗ trợ", Warcry: "Chiến hống", Minion: "Tay sai", Banner: "Cờ (Banner)", Shapeshift: "Biến hình", Meta: "Meta",
+  Totem: "Totem", Buff: "Buff", Mark: "Dấu ấn", Channelling: "Vận công"};
+const LK_NUM = /\(-?\d+(?:\.\d+)?--?\d+(?:\.\d+)?\)|(?<![\d)])-?\d+(?:\.\d+)?/g;
+const LK_PAGE = 30;
+let LK = null, LKV = null, lkKind = "all", lkShown = LK_PAGE, lkLang = "vi", lkIdx = null;
+try { lkLang = localStorage.getItem("lkLang") || "vi"; } catch {}
+const lkNorm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+function lkVi(line) {
+  const vals = line.match(LK_NUM) || [], tpl = line.replace(LK_NUM, "#");
+  const e = LKV && LKV.t[tpl];
+  if (!e) return null;
+  let i = 0;
+  const txt = e[0].replace(/\{(\d+)\}/g, (_, n) => vals[n - 1] ?? "?").replace(/#/g, () => vals[i++] ?? "#");
+  return {txt, rough: e[1] === "qt"};
+}
+function lkLine(line) {
+  if (lkLang !== "vi") return esc(line);
+  const v = lkVi(line);
+  if (!v) return `${esc(line)}<span class="en" title="Chưa có bản dịch: đang hiện bản gốc">EN</span>`;
+  return esc(v.txt) + (v.rough ? `<span class="rough" title="Dịch thô theo từ điển, AI sẽ dịch lại">≈</span>` : "");
+}
+const lkG = (s) => lkLang === "vi" && LKV && LKV.g && LKV.g[s] ? LKV.g[s] : s;
+const lkCat = (s) => lkLang === "vi" ? (LK_CAT[s] || LK_CAT[String(s).toLowerCase()] || s) : s;
+const lkLink = (it) => it.k === "mod" ? "" : `<a href="https://poe2db.tw/us/${encodeURIComponent(it.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">poe2db ↗</a>`;
+function lkCard(it) {
+  const li = (arr, cls = "") => (arr || []).map((x, i) => `<li class="${cls}${i === 0 && cls.includes("first") ? " sep" : ""}">${lkLine(x)}</li>`).join("");
+  let sub = "", body = "";
+  if (it.k === "gem" || it.k === "sup") {
+    const type = lkLang === "vi" ? (LK_GEMTYPE[it.c] || it.c) : it.c;
+    sub = [LK_KIND_VN[it.k], it.k === "gem" ? type : "", it.tier ? `Tier ${it.tier}` : "", it.req].filter(Boolean).join(" · ");
+    if (it.w) sub += ` · ${lkLang === "vi" ? "Cần" : "Requires"} ${it.w.split(", ").map(lkCat).join(", ")}`;
+    body = (it.d || []).map(d => `<p class="desc">${lkLine(d)}</p>`).join("")
+      + (it.t ? `<div class="tags">${it.t.split(", ").map(t => `<span class="tag">${esc(lkG(t))}</span>`).join("")}</div>` : "");
+  } else if (it.k === "uni") {
+    sub = `Unique · ${esc(it.b)} · ${esc(lkCat(it.c))}${it.lg ? " · " + esc(it.lg) : ""}`;
+    body = `<ul>${li(it.im, "im")}${li(it.d, it.im ? "first" : "")}</ul>`;
+  } else if (it.k === "mod") {
+    sub = `${lkCat(it.c)} · ${it.tiers.length} tier · ${lkLang === "vi" ? "ra trên" : "on"}: ${it.on.slice(0, 8).map(lkCat).join(", ")}${it.on.length > 8 ? "…" : ""}`;
+    const top = it.tiers[it.tiers.length - 1];
+    body = `<details><summary>${lkLang === "vi" ? "Các tier (tên mod, item level)" : "Tiers (affix, item level)"}</summary><table class="tiers">${
+      it.tiers.slice().reverse().map(t => `<tr><td>${esc(t[0])}</td><td>iLvl ${t[1]}</td><td>${t[2].map(lkLine).join("<br>")}</td></tr>`).join("")}</table></details>`;
+    const title = top[2].map(x => lkLang === "vi" ? (lkVi(x) || {txt: x}).txt : x).join(" / ");
+    return `<div class="lk k-mod"><div class="hd"><b>${esc(title)}</b><span class="sub">${esc(sub)}</span></div>${body}</div>`;
+  } else if (it.k === "rune") {
+    sub = `${esc(it.c)}${it.sl[0][2] ? ` · ${lkLang === "vi" ? "cấp" : "level"} ${it.sl[0][2]}` : ""}`;
+    body = `<ul>${it.sl.map(s => s[1].map(x => `<li><span class="slot">${esc(lkCat(s[0]))}:</span>${lkLine(x)}</li>`).join("")).join("")}</ul>`;
+  } else {
+    sub = `${lkLang === "vi" ? "Đồ gốc" : "Base"} · ${esc(lkCat(it.c.replace(/ \(.*/, "")))}${/\(/.test(it.c) ? " " + esc(it.c.replace(/^[^(]*/, "")) : ""}${it.req ? " · " + esc(it.req) : ""}`;
+    body = `<ul>${li(it.st, "im")}${li(it.d, it.st && it.st.length ? "first" : "")}</ul>`;
+  }
+  return `<div class="lk k-${it.k}"><div class="hd"><b>${esc(it.n)}</b><span class="sub">${sub}</span>${lkLink(it)}</div>${body}</div>`;
+}
+function lkLines(it) { return [...(it.d || []), ...(it.im || []), ...(it.st || []), ...(it.tiers || []).flatMap(t => [t[0], ...t[2]]), ...(it.sl || []).flatMap(s => s[1])]; }
+function lkBuildIdx() {
+  lkIdx = LK.items.map(it => {
+    const lines = lkLines(it), vi = lines.map(l => (lkVi(l) || {}).txt || "");
+    return {name: lkNorm(it.n), text: lkNorm([it.b, it.c, it.t, it.w, ...lines, ...vi].join(" | "))};
+  });
+}
+function lkRender() {
+  if (!LK) return;
+  $("#lkKinds").innerHTML = LK_KINDS.map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === lkKind}">${l}</button>`).join("");
+  document.querySelectorAll("#lkLang button").forEach(b => b.setAttribute("aria-checked", b.dataset.l === lkLang));
+  const q = lkNorm($("#lkQ").value.trim()), words = q.split(/\s+/).filter(Boolean);
+  if (words.length && !lkIdx) lkBuildIdx();
+  let res = [];
+  LK.items.forEach((it, i) => {
+    if (lkKind !== "all" && it.k !== lkKind) return;
+    if (!words.length) { res.push([0, i]); return; }
+    const x = lkIdx[i];
+    if (!words.every(w => x.name.includes(w) || x.text.includes(w))) return;
+    const score = x.name === q ? 0 : x.name.startsWith(q) ? 1 : words.every(w => x.name.includes(w)) ? 2 : 3;
+    res.push([score, i]);
+  });
+  if (words.length) res.sort((a, b) => a[0] - b[0] || LK.items[a[1]].n.length - LK.items[b[1]].n.length);
+  $("#lkCount").textContent = words.length || lkKind !== "all" ? `${res.length} kết quả` : `${LK.items.length} mục. Gõ để tìm, hoặc chọn nhóm.`;
+  $("#lkList").innerHTML = res.length ? res.slice(0, lkShown).map(r => lkCard(LK.items[r[1]])).join("") : `<p class="empty">Không thấy. Thử từ khoá ngắn hơn, hoặc gõ tiếng Anh.</p>`;
+  $("#lkMore").style.display = res.length > lkShown ? "" : "none";
+}
+async function lkInit() {
+  if (LK) return;
+  $("#lkList").innerHTML = `<p class="meta">Đang tải dữ liệu…</p>`;
+  [LK, LKV] = await Promise.all([get("lookup"), get("lookup_vi")]);
+  if (!LK) { $("#lkList").innerHTML = `<p class="meta">Chưa tải được dữ liệu tra cứu.</p>`; return; }
+  const st = (LKV && LKV.stat) || {}, total = (st.ai || 0) + (st.tay || 0) + (st.qt || 0) + (st.en || 0);
+  $("#lkNote").innerHTML = `Dữ liệu trích từ file game qua <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">Path of Building</a>`
+    + (LK.source_date ? ` (bản ngày ${esc(fmtTime(LK.source_date))})` : "") + `, tự cập nhật khi game ra bản mới. `
+    + (total ? `Bản dịch: ${st.ai || 0} câu do AI dịch, ${st.tay || 0} câu dịch tay, ${st.qt || 0} câu dịch thô theo từ điển (≈), ${st.en || 0} câu chưa dịch (EN). ` : "")
+    + (LKV && LKV.note === "chưa có GEMINI_API_KEY" ? `Câu chưa dịch sẽ được AI dịch khi có khoá Gemini miễn phí (xem README). ` : "")
+    + `Bấm poe2db ↗ để xem đầy đủ chỉ số theo cấp.`;
+  lkRender();
+}
+$("#lkQ").addEventListener("input", () => { lkShown = LK_PAGE; lkRender(); });
+$("#lkKinds").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { lkKind = b.dataset.k; lkShown = LK_PAGE; lkRender(); } });
+$("#lkLang").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) { lkLang = b.dataset.l; try { localStorage.setItem("lkLang", lkLang); } catch {} lkRender(); } });
+$("#lkMore").addEventListener("click", () => { lkShown += LK_PAGE; lkRender(); });
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b && b.dataset.tab === "lookup") lkInit(); });
 try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`nav [data-tab="${t}"]`)?.click(); } catch {}
 
 // ---------------------------------------------------------------- tạo loot filter
