@@ -203,6 +203,11 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
 .lk summary{cursor:pointer;color:var(--accent);font-weight:600}
 .lk .tiers td{padding:4px;text-align:left;white-space:normal;border-bottom:1px dashed var(--line)}
 .lk .tiers td:nth-child(2){text-align:right;white-space:nowrap;color:var(--muted)}
+.lk.has-img{display:flex;gap:12px;align-items:flex-start}
+.lk .pic{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border-radius:10px}
+.lk .pic img{max-width:60px;max-height:60px;object-fit:contain}
+.lk .main{flex:1;min-width:0}
+@media (max-width:600px){.lk .pic{width:48px;height:48px}.lk .pic img{max-width:44px;max-height:44px}}
 .lk .slot{color:var(--muted);font-size:12px;font-weight:600;margin-right:4px}
 .ico{display:none}
 /* Điện thoại: thanh tab cố định ở dưới, chạm dễ bằng ngón cái */
@@ -958,7 +963,36 @@ function lkCard(it) {
     sub = `${lkLang === "vi" ? "Đồ gốc" : "Base"} · ${esc(lkCat(it.c.replace(/ \(.*/, "")))}${/\(/.test(it.c) ? " " + esc(it.c.replace(/^[^(]*/, "")) : ""}${it.req ? " · " + esc(it.req) : ""}`;
     body = `<ul>${li(it.st, "im")}${li(it.d, it.st && it.st.length ? "first" : "")}</ul>`;
   }
-  return `<div class="lk k-${it.k}"><div class="hd"><b>${esc(it.n)}</b><span class="sub">${sub}</span>${lkLink(it)}</div>${body}</div>`;
+  const pic = lkPic(it);
+  return `<div class="lk k-${it.k}${pic ? " has-img" : ""}">${pic}<div class="main"><div class="hd"><b>${esc(it.n)}</b><span class="sub">${sub}</span>${lkLink(it)}</div>${body}</div></div>`;
+}
+// Ảnh: wiki PoE 2 (poe2wiki.net) hoặc kho ảnh poe2db; ảnh lỗi thì thử nguồn sau, hết nguồn thì ẩn ô ảnh.
+const lkImgStat = {wiki: [0, 0], db: [0, 0]};
+function lkImgs(it) {
+  const out = [];
+  const wiki = it.h && `https://www.poe2wiki.net/images/${it.h[0]}/${it.h}/${encodeURIComponent((it.n[0].toUpperCase() + it.n.slice(1)).replace(/ /g, "_") + "_inventory_icon.png")}`;
+  const db = it.ic && `https://cdn.poe2db.tw/image/${it.ic}.webp`;
+  for (const [src, u] of [["db", db], ["wiki", wiki]]) {
+    const [ok, bad] = lkImgStat[src];
+    if (u && !(bad >= 8 && ok === 0)) out.push(src + "|" + u);
+  }
+  return out;
+}
+function lkImgNext(img, failed) {
+  const list = (img.dataset.alt || "").split(" ").filter(Boolean);
+  if (failed) lkImgStat[img.dataset.src][1]++;
+  const next = list.shift();
+  if (!next) { img.closest(".lk")?.classList.remove("has-img"); img.parentElement.remove(); return; }
+  const [src, u] = next.split("|");
+  img.dataset.src = src; img.dataset.alt = list.join(" "); img.src = u;
+}
+document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.dataset.lk) lkImgNext(t, true); }, true);
+document.addEventListener("load", e => { const t = e.target; if (t.tagName === "IMG" && t.dataset.lk && t.dataset.src) lkImgStat[t.dataset.src][0]++; }, true);
+function lkPic(it) {
+  const l = lkImgs(it);
+  if (!l.length) return "";
+  const [src, u] = l[0].split("|");
+  return `<div class="pic"><img data-lk="1" data-src="${src}" data-alt="${esc(l.slice(1).join(" "))}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
 }
 function lkLines(it) { return [...(it.d || []), ...(it.im || []), ...(it.st || []), ...(it.tiers || []).flatMap(t => [t[0], ...t[2]]), ...(it.sl || []).flatMap(s => s[1])]; }
 function lkBuildIdx() {

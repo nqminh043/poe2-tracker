@@ -10,6 +10,7 @@ Chạy tay: python scripts/build_lookup.py   (POB_DIR=/thu/muc để đọc file
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -26,6 +27,7 @@ REPO = "PathOfBuildingCommunity/PathOfBuilding-PoE2"
 BRANCH = "dev"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/src/Data/"
 POB_DIR = os.environ.get("POB_DIR")
+FORMAT = 2  # tăng số này khi đổi cấu trúc dữ liệu, để Action làm lại file dù nguồn không đổi
 
 # Danh sách dự phòng khi không đọc được danh sách file từ GitHub
 FALLBACK = {
@@ -99,6 +101,7 @@ def strs(s: str) -> list[str]:
 
 def parse_gems(skill_files: list[str]) -> list[dict]:
     desc: dict[str, str] = {}
+    icons: dict[str, str] = {}
     for f in skill_files:
         text = fetch(f"Skills/{f}.lua")
         starts = [(m.start(), m.group(1)) for m in re.finditer(r'^skills\["([^"]+)"\] = \{', text, re.M)]
@@ -107,6 +110,9 @@ def parse_gems(skill_files: list[str]) -> list[dict]:
             m = re.search(r'^\tdescription = "((?:[^"\\]|\\.)*)"', text[pos:end], re.M)
             if m:
                 desc[sid] = lua_str(m.group(1)).replace("\\n", " ").replace("\n", " ")
+            ic = re.search(r'^\ticon = "([^"]+)\.dds"', text[pos:end], re.M)
+            if ic and "iconbasicattack" not in ic.group(1).lower():
+                icons[sid] = ic.group(1)
     text = fetch("Gems.lua")
     out, seen = [], set()
     for m in re.finditer(r'^\t\["([^"]+)"\] = \{\n(.*?)^\t\},', text, re.M | re.S):
@@ -120,12 +126,15 @@ def parse_gems(skill_files: list[str]) -> list[dict]:
         sup = gtype == "Support"
         attr = [f"{k} {num('req' + k)}" for k in ("Str", "Dex", "Int") if num("req" + k)]
         d = desc.get(get("grantedEffectId") or "", "")
+        icon = icons.get(get("grantedEffectId") or "")
         e = {"k": "sup" if sup else "gem", "n": name, "c": gtype, "t": get("tagString") or "",
              "tier": num("Tier"), "req": " · ".join(attr)}
         if get("weaponRequirements"):
             e["w"] = get("weaponRequirements")
         if d:
             e["d"] = [d]
+        if icon:
+            e["ic"] = icon
         out.append(e)
     return out
 
@@ -287,6 +296,12 @@ def parse_bases(files: list[str]) -> list[dict]:
     return out
 
 
+def wiki_hash(name: str) -> str:
+    """Ảnh trên wiki PoE 2 (poe2wiki.net) nằm ở /images/<h[0]>/<h[0:2]>/<Tên>_inventory_icon.png, h = md5 tên file."""
+    f = (name[:1].upper() + name[1:]).replace(" ", "_") + "_inventory_icon.png"
+    return hashlib.md5(f.encode("utf-8")).hexdigest()[:2]
+
+
 def main() -> int:
     old = {}
     if OUT.exists():
@@ -296,20 +311,23 @@ def main() -> int:
             old = {}
     info = source_info()
     force = os.environ.get("LOOKUP_FORCE") == "1"
-    if info["sha"] and old.get("sha") == info["sha"] and old.get("items") and not force:
+    if info["sha"] and old.get("sha") == info["sha"] and old.get("items") and old.get("v") == FORMAT and not force:
         print("Tra cứu: dữ liệu game không đổi, chỉ kiểm tra bản dịch")
         items = old["items"]
     else:
         files = info["files"] or FALLBACK
         items = parse_gems(files["Skills"]) + parse_uniques(files["Uniques"]) + parse_mods(fetch("ModItem.lua")) \
             + parse_runes(fetch("ModRunes.lua")) + parse_bases(files["Bases"])
+        for it in items:
+            if it["k"] != "mod":
+                it["h"] = wiki_hash(it["n"])
         if len(items) < 500:
             print(f"Tra cứu: chỉ đọc được {len(items)} mục, giữ dữ liệu cũ")
             if not old.get("items"):
                 return 1
             items = old["items"]
         else:
-            data = {"updated": now_vn().isoformat(timespec="minutes"), "sha": info["sha"], "source_date": info["date"],
+            data = {"v": FORMAT, "updated": now_vn().isoformat(timespec="minutes"), "sha": info["sha"], "source_date": info["date"],
                     "source": "Path of Building Community (PoE 2), MIT; dữ liệu game © Grinding Gear Games",
                     "items": items}
             OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
