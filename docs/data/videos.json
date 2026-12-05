@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-05T19:03+07:00",
+ "updated": "2026-12-05T22:46+07:00",
  "items": [
+  {
+   "id": "w5qw8W8lkuk",
+   "title": "My predictions for the upcoming Path of Exile 2 patch notes",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=w5qw8W8lkuk",
+   "thumb": "https://i.ytimg.com/vi/w5qw8W8lkuk/mqdefault.jpg",
+   "published": "2026-12-05T21:57+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Zizaran shares his predictions regarding the Path of Exile 2 1.0 patch notes, coming December 7th."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "0NfKYaSj8pY",
+   "title": "Is this Ascendancy REALLY INSANE for League Start in PoE2?",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=0NfKYaSj8pY",
+   "thumb": "https://i.ytimg.com/vi/0NfKYaSj8pY/mqdefault.jpg",
+   "published": "2026-12-05T19:49+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "74v1q5pQvMU",
    "title": "Watching act 1 Shadow gameplay, patch notes delayed - path of exile 2",
@@ -622,22 +652,6 @@
    "short": false
   },
   {
-   "id": "ycVZodxqDuw",
-   "title": "Jonathan revealed this CRAZY MINION Interaction in PoE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=ycVZodxqDuw",
-   "thumb": "https://i.ytimg.com/vi/ycVZodxqDuw/mqdefault.jpg",
-   "published": "2026-11-27T22:00+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Check out the interview HERE!:"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "SPqZS2DfSQ4",
    "title": "PoE 2 - 10 Things I Wish I Knew Sooner | Beginner Guide",
    "channel": "Lolcohol",
@@ -698,22 +712,6 @@
     "Today I'll be checking out news about Path of Exile 2's full release coming on 11 December",
     "🔴[LIVE] PoE 2 0.5.5 League Start!",
     "Grenade Gemling Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "kt8N_2Xd5Gs",
-   "title": "Path of Exile 2 Details REVEALED at Exclusive Interview",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=kt8N_2Xd5Gs",
-   "thumb": "https://i.ytimg.com/vi/kt8N_2Xd5Gs/mqdefault.jpg",
-   "published": "2026-11-25T22:31+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Zizaran is joined by @Steelmage to discuss some exclusive information obtained at the Munich interview with GGG regarding Path of Exile…"
    ],
    "level": "mid",
    "short": false
