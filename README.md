@@ -17,6 +17,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Tin tức | Bài nổi bật trên Reddit (r/PathOfExile2, r/pathofexile2builds; chỉ bài điểm cao; máy chủ lấy sẵn mỗi 3 giờ, lỗi thì trình duyệt tự tải), 3 video mới nhất, tin chính thức PoE 2 (Steam, GGG) và bài PoE 2 trên các báo game lớn (PC Gamer, Rock Paper Shotgun, Polygon, IGN, Eurogamer, GamesRadar). Chỉ giữ nội dung PoE 2. |
 | Filter | Tạo loot filter theo giai đoạn chơi (Leveling, Đầu map, Endgame, Farm giàu), nền là filter NeverSink, đồ đắt theo giá hiện tại được làm nổi bật. |
 | Craft | Tập craft: chọn đồ gốc và item level, bấm Transmute, Augment, Alchemy, Regal, Exalted, Chaos, Annul, Essence như trong game. Đếm currency đã tiêu theo giá hiện tại, đánh dấu ★ mod đáng tiền theo meta, nút mở trang trade với sẵn đồ vừa craft. Tỉ lệ ra mod là ước lượng. |
+| Tra cứu | Tra gem, unique, mod craft, rune, soul core, đồ gốc như poe2db; nút chuyển **Bản gốc / Tiếng Việt**; tự cập nhật khi game có bản mới. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
@@ -63,6 +64,29 @@ Cài vào game: chép file `.filter` vừa tải vào thư mục `Documents\My G
 
 Nền filter là [NeverSink's filter 2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (giấy phép MIT), trang tự lấy bản mới mỗi lần cập nhật.
 
+## Tra cứu dữ liệu game (kiểu poe2db) có tiếng Việt
+
+Tab **Tra cứu**: tìm gem kỹ năng, gem hỗ trợ, unique, mod craft (kèm các tier và item level), rune, soul core, đồ gốc. Gõ tiếng Anh hoặc tiếng Việt, có dấu hay không dấu đều được. Nút **Bản gốc / Tiếng Việt** chuyển ngôn ngữ mọi dòng chỉ số; tên skill, tên đồ luôn giữ tiếng Anh như trong game để dễ tìm trên trade. Mỗi mục có link **poe2db ↗** để xem chỉ số theo từng cấp.
+
+Dấu trên trang: không dấu = AI hoặc bạn đã dịch; **≈** = dịch thô theo từ điển; **EN** = chưa dịch, đang hiện bản gốc.
+
+**Tự cập nhật khi game ra bản mới:** dữ liệu trích từ file game qua [Path of Building PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (cùng loại dữ liệu poe2db dùng; poe2db không cho máy chủ tải trực tiếp). Mỗi 3 giờ trang kiểm tra Path of Building có dữ liệu mới không; có thì làm lại toàn bộ và dịch các câu mới. Path of Building thường cập nhật trong vài ngày sau mỗi bản vá lớn.
+
+### Bật AI dịch sát nghĩa (miễn phí, làm một lần, khoảng 3 phút)
+
+Không có bước này trang vẫn chạy, nhưng chỉ dịch được các dòng chỉ số ngắn theo từ điển; mô tả skill và dòng dài sẽ hiện tiếng Anh.
+
+1. Mở [Google AI Studio → API keys](https://aistudio.google.com/apikey), đăng nhập Gmail, bấm **Create API key** → sao chép khoá.
+2. Mở [trang thêm secret](https://github.com/nqminh043/poe2-tracker/settings/secrets/actions/new): **Name** `GEMINI_API_KEY`, **Secret** dán khoá → **Add secret**.
+3. Vào tab [Actions](../../actions) → **Cập nhật dữ liệu** → **Run workflow**. Mỗi lần chạy dịch được khoảng 1.000 câu; toàn bộ dữ liệu hiện tại xong sau 2 lần chạy (lần sau tự chạy sau 3 giờ, hoặc bấm Run workflow lần nữa). Sau đó chỉ câu mới của bản vá mới được gửi đi dịch.
+
+Gói miễn phí của Gemini có giới hạn lượt gọi mỗi ngày; hết lượt thì lần chạy sau tự dịch tiếp. Tab Tra cứu ghi số câu đã dịch ở cuối trang.
+
+### Sửa bản dịch
+
+- **Thuật ngữ** (ví dụ muốn "Spirit" là "Tinh thần" thay vì "Linh lực"): sửa [`config/tu-dien.txt`](config/tu-dien.txt). Dòng dịch thô (≈) đổi ngay ở lần chạy tới. Muốn AI dịch lại mọi câu theo từ điển mới: xoá file `docs/data/lookup_vi.json` rồi chạy lại Action.
+- **Một câu cụ thể dịch chưa đúng:** thêm vào [`config/dich-tay.txt`](config/dich-tay.txt) một dòng `câu tiếng Anh | câu tiếng Việt`, số thay bằng `#`. Bản dịch tay luôn thắng AI.
+
 ## Thông báo Discord
 
 Trang gửi tin vào kênh Discord của bạn khi: giá một món biến động mạnh (mặc định từ 30% trong 24 giờ, chỉ món giao dịch nhiều), có tin chính thức mới, hoặc có video PoE 2 mới. Miễn phí.
@@ -107,6 +131,7 @@ Video hoặc tin bị lỗi riêng lẻ không làm hỏng trang: tab **Công c�
 
 - `scripts/update.py`: lấy giá từ API công khai của poe.ninja (dự phòng: poe2scout.com khi poe.ninja lỗi), video từ RSS YouTube, tin từ RSS; viết lời khuyên theo quy tắc; lưu vào `docs/data/`.
 - `.github/workflows/update.yml`: GitHub Actions chạy script mỗi 3 giờ (miễn phí với kho công khai).
+- `scripts/build_lookup.py` và `scripts/dich.py`: dữ liệu tab Tra cứu từ Path of Building và bản dịch (từ điển `config/tu-dien.txt`, dịch tay `config/dich-tay.txt`, AI Gemini khi có secret `GEMINI_API_KEY`).
 - `docs/index.html`: trang web, đọc dữ liệu trong `docs/data/`, được GitHub Pages phát miễn phí.
 
 Chạy thử trên máy (cần Python 3.10+): `python scripts/update.py`. Chạy với dữ liệu mẫu không cần mạng: `python scripts/update.py --fixture tests/fixture --out /tmp/out`.

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +30,12 @@ jobs:
         run: python scripts/update.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Cập nhật dữ liệu Tra cứu (gem, unique, mod) và bản dịch tiếng Việt
+        if: always()
+        run: python scripts/build_lookup.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Cập nhật danh sách mod trade
         if: always()
         run: python scripts/update_trade_stats.py
