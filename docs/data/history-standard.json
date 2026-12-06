@@ -142,5 +142,11 @@
   "league": "Standard",
   "ex": 275.8,
   "chaos": 2.56
+ },
+ {
+  "t": "2026-12-06T19:00+07:00",
+  "league": "Standard",
+  "ex": 342.1,
+  "chaos": 2.68
  }
 ]
