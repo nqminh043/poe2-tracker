@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-07T03:37+07:00",
+ "updated": "2026-12-07T09:36+07:00",
  "items": [
+  {
+   "source": "Tin chính thức PoE 2 (Steam)",
+   "title": "Path of Exile 2: 1.0 Full Release FAQ",
+   "url": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
+   "date": "2026-12-07T07:57+07:00",
+   "points": [
+    "With Path of Exile 2 fully releasing in just a few days, there are still some questions you might have about the launch.",
+    "In this news post, we’ve gathered some information that might be useful to both new and existing players.",
+    "When does the game fully launch?"
+   ],
+   "tags": [
+    "news"
+   ],
+   "level": "mid"
+  },
   {
    "source": "IGN",
    "title": "Path of Exile 2: First Impressions of the Big 1.0 Release",
@@ -126,19 +141,6 @@
     "Path of Exile 2 fully releases on December 11!",
     "Experience the complete six-Act Campaign, two new Classes and weapon types, sweeping balance changes, a new Challenge League, and much…",
     "Experience the complete campaign in Path of Exile 2's full release, with the addition of Acts 5 and 6."
-   ],
-   "tags": [],
-   "level": "mid"
-  },
-  {
-   "source": "Tin chính thức PoE 2 (Steam)",
-   "title": "ExileCon 2026 - House Rules and Event Streaming Code of Conduct",
-   "url": "https://store.steampowered.com/news/app/2694490/view/698779962638863125",
-   "date": "2026-11-03T03:54+07:00",
-   "points": [
-    "If you plan to be IRL streaming during ExileCon, please adhere to the following guidelines so the event can remain fun and safe for…",
-    "If at this point you show further non-compliance, you will be removed from ExileCon.",
-    "Please respect people's space."
    ],
    "tags": [],
    "level": "mid"
