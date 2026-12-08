@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-08T11:26+07:00",
+ "updated": "2026-12-08T17:13+07:00",
  "sources": {
   "poe2scout (tên + icon)": "ok (654 món)",
-  "poe.ninja [Standard] Currency": "ok (52 món)",
-  "poe.ninja [Standard] Omen": "ok (38 món)",
-  "poe.ninja [Standard] Essence": "ok (42 món)",
+  "poe.ninja [Standard] Currency": "ok (51 món)",
+  "poe.ninja [Standard] Omen": "ok (39 món)",
+  "poe.ninja [Standard] Essence": "ok (51 món)",
   "poe.ninja [Standard] Catalyst (Breach)": "ok (28 món)",
-  "poe.ninja [Standard] Liquid Emotion (Delirium)": "ok (22 món)",
+  "poe.ninja [Standard] Liquid Emotion (Delirium)": "ok (21 món)",
   "poe.ninja [Standard] Expedition": "ok (18 món)",
-  "poe.ninja [Standard] Abyssal Bones (Abyss)": "ok (15 món)",
-  "poe.ninja [Standard] Soul Core": "ok (47 món)",
-  "poe.ninja [Standard] Rune": "ok (120 món)",
+  "poe.ninja [Standard] Abyssal Bones (Abyss)": "ok (16 món)",
+  "poe.ninja [Standard] Soul Core": "ok (45 món)",
+  "poe.ninja [Standard] Rune": "ok (128 món)",
   "poe.ninja [Standard] Fragment": "ok (23 món)",
   "poe.ninja [Standard] Uncut Gem": "ok (42 món)",
   "poe.ninja [Standard] Precursor Tablet": "ok (0 món)",
@@ -18,10 +18,10 @@
   "YouTube @Fubgun": "ok (14 video PoE 2 mới)",
   "YouTube @Zizaran": "ok (8 video PoE 2 mới)",
   "YouTube @Palsteron": "ok (2 video PoE 2 mới)",
-  "YouTube @ghazzytv": "ok (11 video PoE 2 mới)",
+  "YouTube @ghazzytv": "ok (12 video PoE 2 mới)",
   "YouTube @Pohx": "ok (0 video PoE 2 mới)",
   "YouTube @Goratha": "ok (0 video PoE 2 mới)",
-  "YouTube @Lolcohol": "ok (12 video PoE 2 mới)",
+  "YouTube @Lolcohol": "ok (13 video PoE 2 mới)",
   "YouTube @snoobae": "ok (0 video PoE 2 mới)",
   "YouTube @tytykiller": "ok (0 video PoE 2 mới)",
   "YouTube @Ventrua": "ok (2 video PoE 2 mới)",
@@ -31,6 +31,6 @@
   "Reddit r/PathOfExile2 (day)": "lỗi: https://api.reddit.com/r/PathOfExile2/top?t=day&limit=25&raw_json=1: HTTP Error 403: Blocked (trang dùng bản lấy trước đó, nếu có)",
   "Reddit r/PathOfExile2 (week)": "lỗi: https://api.reddit.com/r/PathOfExile2/top?t=week&limit=25&raw_json=1: HTTP Error 403: Blocked (trang dùng bản lấy trước đó, nếu có)",
   "Reddit r/pathofexile2builds (week)": "lỗi: https://api.reddit.com/r/pathofexile2builds/top?t=week&limit=25&raw_json=1: HTTP Error 403: Blocked (trang dùng bản lấy trước đó, nếu có)",
-  "Thông báo Discord": "ok (đã gửi 2 mục)"
+  "Thông báo Discord": "ok (đã gửi 1 mục)"
  }
 }

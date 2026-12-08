@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-08T11:26+07:00",
+ "updated": "2026-12-08T17:13+07:00",
  "items": [
+  {
+   "id": "B60YlA6eo64",
+   "title": "🔴[LIVE] PoE 2 - PATCH NOTES Reading (For Real This Time)",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=B60YlA6eo64",
+   "thumb": "https://i.ytimg.com/vi/B60YlA6eo64/mqdefault.jpg",
+   "published": "2026-12-08T15:27+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Today I'll be checking out news about Path of Exile 2's and Reading the Patch Notes for PoE 2 1.0",
+    "🔴[LIVE] PoE 2 0.5.5 League Start!",
+    "Grenade Gemling Build"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "s5UvsBB_n1g",
+   "title": "Patch notes today, shadow prep - path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=s5UvsBB_n1g",
+   "thumb": "https://i.ytimg.com/vi/s5UvsBB_n1g/mqdefault.jpg",
+   "published": "2026-12-08T12:58+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "Zj9bYele6ys",
    "title": "🔴[LIVE] PoE 2 - NEW NEWS! Reacting to Interviews",
@@ -66,20 +98,6 @@
    "url": "https://www.youtube.com/watch?v=WDLddjKxfws",
    "thumb": "https://i.ytimg.com/vi/WDLddjKxfws/mqdefault.jpg",
    "published": "2026-12-07T18:59+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "s5UvsBB_n1g",
-   "title": "Patch notes today, shadow prep - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=s5UvsBB_n1g",
-   "thumb": "https://i.ytimg.com/vi/s5UvsBB_n1g/mqdefault.jpg",
-   "published": "2026-12-07T13:06+07:00",
    "tags": [
     "news"
    ],
@@ -332,6 +350,20 @@
    "tags": [
     "build",
     "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "E5dZT3FYDFk",
+   "title": "A Minion Build with A SWORD in PoE2??",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=E5dZT3FYDFk",
+   "thumb": "https://i.ytimg.com/vi/E5dZT3FYDFk/mqdefault.jpg",
+   "published": "2026-12-03T22:08+07:00",
+   "tags": [
+    "build"
    ],
    "points": [],
    "level": "mid",
@@ -694,22 +726,6 @@
     "Grenade Gemling Build"
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "4BcMhSuuo3Y",
-   "title": "PoE 2 - Which Class Should You Play? Class and Weapon Overview",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=4BcMhSuuo3Y",
-   "thumb": "https://i.ytimg.com/vi/4BcMhSuuo3Y/mqdefault.jpg",
-   "published": "2026-11-24T12:21+07:00",
-   "tags": [],
-   "points": [
-    "If you're a beginner player to Path of Exile 2 and want to know what class to start in PoE 2, this video will help you to decide!",
-    "This video is explains PoE 2 classes and serves as a class overview and weapon guide for new players to help them understand which class…",
-    "Let's face it, we're probably all starting Shadow and Duelist, but some new players might want some variety"
-   ],
-   "level": "new",
    "short": false
   }
  ]
