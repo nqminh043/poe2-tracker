@@ -36,6 +36,7 @@ h1{font-size:22px;margin:0;letter-spacing:-.01em}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
 nav button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer}
 nav button[aria-selected="true"]{background:var(--accent-soft);color:var(--text)}
+.buildlink{display:block;margin:8px 0 4px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--text);text-decoration:none;font-size:14px}
 section{display:none;padding-top:16px}
 section.on{display:block}
 h2{font-size:17px;margin:20px 0 8px}
@@ -243,6 +244,7 @@ tr.detail td{padding:6px 4px 14px;text-align:left;background:var(--surface)}
   <span class="meta" id="meta">Đang tải…</span>
 </header>
 <div id="stale" class="warn" hidden></div>
+<a class="buildlink" href="builds.html">⚔️ <b>Build meta 1.0</b>: hướng dẫn 5 build dự đoán mạnh (leveling, skill gem, đồ cần thiết) →</a>
 <div class="lg" id="leagueBox" hidden>
   <span class="meta">Giá theo league:</span>
   <div class="seg" id="leagueSeg" role="radiogroup" aria-label="Chọn league"></div>

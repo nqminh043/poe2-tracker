@@ -1,0 +1,487 @@
+"""Tạo trang docs/builds.html: hướng dẫn 5 build dự đoán meta PoE 2 bản 1.0.
+
+Nội dung viết tay ở BUILDS bên dưới. Ảnh gem/item lấy theo docs/data/lookup.json
+(icon poe2db + ảnh wiki poe2wiki.net), nên chạy lại script sau khi tab Tra cứu cập nhật:
+    python3 scripts/build_guides.py
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+LOOKUP = ROOT / "docs" / "data" / "lookup.json"
+OUT = ROOT / "docs" / "builds.html"
+
+UPDATED = "08/12/2026"
+PATCH = "https://pathofexile2.com/community/post/683"
+PATCH_DB = "https://poe2db.tw/us/Version_1.0.0"
+
+
+def yt(q: str) -> str:
+    # Tìm trên YouTube, sắp theo ngày đăng mới nhất
+    return "https://www.youtube.com/results?search_query=" + quote(q) + "&sp=CAI%253D"
+
+
+# ---------------------------------------------------------------- nội dung
+# Mỗi gem/item ghi đúng tên tiếng Anh trong game. "f" = dữ kiện từ patch notes 1.0, "g" = suy luận.
+BUILDS = [
+    {
+        "id": "concoction",
+        "name": "Explosive Concoction Pathfinder",
+        "cls": "Ranger → Pathfinder",
+        "tag": "Lửa · ném bình · không cần vũ khí mạnh",
+        "conf": 4,
+        "pitch": "Ném bình thuốc nổ lửa, sát thương không phụ thuộc vũ khí nên đồ rẻ vẫn mạnh. Bản 1.0 tăng gần gấp đôi sức mạnh của skill này, là ứng viên số 1 để mở league.",
+        "pros": ["Không cần vũ khí xịn: sát thương đến từ gem và bonus quiver", "Dọn map nhanh nhờ các bình nhỏ tự bay sang quái đang cháy (Ignite)", "Đồ cần thiết rẻ, hợp SSF và người mới"],
+        "cons": ["Tốn charge bình mana: phải lo nguồn hồi charge", "Thủ thấp lúc đầu (Evasion), dễ chết khi bị dồn", "Skill chỉ có sau lần ascend đầu: lúc leveling phải dùng skill khác"],
+        "facts": [
+            "Explosive Concoction: hiệu quả sát thương cộng thêm tăng từ 70–185% lên <b>100–408%</b>; sát thương lửa gốc lv20 từ 384–576 lên <b>461–691</b>.",
+            "Bình nhỏ: 50–145% lên <b>80–327%</b>; bán kính nổ 1.8m → <b>2m</b> (bình nhỏ 1.2 → 1.4m).",
+            "Sustainable Practices: giảm sát thương nguyên tố từ 50% → <b>60%</b> Evasion. Running Assault: giảm phạt tốc chạy khi dùng skill 30% → <b>40%</b>.",
+            "Glowswarm (nhẫn) hồi charge bình mana 0.17–0.25 → <b>0.3–0.5/giây</b>; thêm 35 node bình (flask) mới ở vùng Ranger/Huntress trên cây passive.",
+        ],
+        "level": [
+            ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod là combo dọn quái dễ nhất cho Ranger. Lấy Flame Wall sớm: bắn tên xuyên tường lửa để có thêm sát thương lửa và bắt đầu đốt quái.", ["Lightning Arrow", "Lightning Rod", "Flame Wall"]],
+            ["Act 2 → ascend lần 1", "Xong Trial of the Sekhemas (ascend lần 1) thì lấy Brew Concoction và chuyển hẳn sang Explosive Concoction. Từ đây chỉ cần nâng cấp gem này, không phụ thuộc vũ khí.", ["Explosive Concoction"]],
+            ["Act 3 → Act 6", "Bình nổ tự gây Ignite mạnh (gem có sẵn 100% more Flammability Magnitude), bình nhỏ bay vào quái đang cháy. Thêm curse Elemental Weakness cho boss. Dùng Herald of Ash khi có Spirit. Nhắm 1–2 ring Glowswarm nếu thiếu charge bình mana.", ["Elemental Weakness", "Herald of Ash", "Glowswarm"]],
+            ["Endgame", "Đổi sang cung Widowhail + quiver lửa để nhân hiệu lực quiver; thêm Wind Dancer/Ghost Dance để thủ. Ưu tiên giữ đủ charge bình mana trước khi nghĩ đến sát thương.", ["Widowhail", "Wind Dancer"]],
+        ],
+        "gems": [
+            ["Skill chính", "Explosive Concoction", ["Fire Penetration", "Magnified Area", "Elemental Focus", "Fire Exposure", "Rapid Attacks"], "Fire Penetration và Fire Exposure tăng sát thương lên boss; Magnified Area cho dọn map; Rapid Attacks tăng tốc ném."],
+            ["Curse", "Elemental Weakness", ["Heightened Curse"], "Giảm kháng nguyên tố của quái, dùng cho boss."],
+            ["Aura/Buff (Spirit)", "Herald of Ash", [], "Quái chết lan lửa sang quái khác, giúp dọn map."],
+            ["Thủ", "Wind Dancer", [], "Giảm sát thương khi không bị đánh trúng một thời gian."],
+            ["Thủ", "Ghost Dance", [], "Hồi Energy Shield khi né được đòn (nhờ Evasion)."],
+        ],
+        "asc": [
+            ["Brew Concoction", "Mở bộ skill Concoction (ascend 1).", False],
+            ["Sustainable Practices", "Giảm sát thương nguyên tố theo Evasion, 1.0 tăng lên 60%.", False],
+            ["Running Assault", "Chạy nhanh hơn khi đánh, 1.0 tăng lên 40%.", False],
+            ["Connected Chemistry hoặc Traveller's Wisdom", "Chọn node hồi charge bình nếu vẫn thiếu, không thì lấy Traveller's Wisdom.", True],
+        ],
+        "items": [
+            ["Widowhail", "Cung", "Tăng 150–250% hiệu lực quiver. Sát thương Concoction ăn theo bonus quiver nên đây là món endgame chính.", False],
+            ["Fire Quiver", "Quiver (đồ gốc)", "Quiver cộng sát thương lửa, craft thêm mod lửa. Mục tiêu tổng hiệu lực quiver ~250–300%.", True],
+            ["Glowswarm", "Nhẫn", "1.0: bình mana tự hồi 0.3–0.5 charge/giây. Giải bài toán thiếu charge.", False],
+            ["Ultimate Mana Flask", "Bình mana (đồ gốc)", "Chọn bình có mod hồi charge (charges per second / gained). Concoction tốn 5 charge mỗi lần.", False],
+            ["Dualstring Bow", "Cung (đồ gốc)", "Lúc leveling hoặc khi chưa có Widowhail.", True],
+        ],
+        "stats": "Hiệu lực quiver, sát thương lửa, tốc đánh, kháng nguyên tố 75%, Life, Evasion, charge bình mana.",
+        "refs": [
+            ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
+            ["Maxroll: Poisonous Concoction Pathfinder (bản 0.5, cùng khung cây passive/ascend)", "https://maxroll.gg/poe2/build-guides/poisonous-concoction-pathfinder-build-guide"],
+            ["Video: NuFrontier – Poison Explosive Concoction Pathfinder lv 1–65 (bản cũ, tham khảo leveling)", "https://www.youtube.com/watch?v=GfYUo63F4AQ"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 explosive concoction pathfinder")],
+        ],
+    },
+    {
+        "id": "totem",
+        "name": "Totem Warbringer",
+        "cls": "Warrior → Warbringer",
+        "tag": "Cận chiến · totem đánh thay · rất trâu",
+        "conf": 3,
+        "pitch": "Cắm totem đập đất thay mình, đứng sau tường totem để chịu đòn. Lối chơi chậm nhưng an toàn, hợp người thích build trâu, ít chết.",
+        "pros": ["Rất trâu: totem gánh 30% sát thương thay bạn (1.0)", "Đánh boss tốt, chỉ cần cắm totem rồi né", "Thêm 37 node totem mới trên cây passive (vùng Warrior/Druid)"],
+        "cons": ["1.0: mỗi lần totem dùng skill, BẠN phải trả mana → phải lo mana", "Totem dùng chung cooldown với bạn (1.0)", "Dọn map chậm hơn các build tầm xa"],
+        "facts": [
+            "Wooden Wall: lấy <b>30%</b> sát thương đòn đánh từ máu totem gần nhất (trước 20%).",
+            "Ancestral Warrior Totem: thêm <b>6% tốc đánh cho mỗi totem đang hoạt động</b> (thay cho 50% máu totem).",
+            "Ancestral Spirit Turtle cho 1 Endurance Charge mỗi 6 giây; Ancestral Jadecaster làm quái bị Pin nhận thêm 20% sát thương vật lý.",
+            "Turtle Charm: còn nhận 15% sát thương từ đòn bị Block (trước 20%); node nhỏ Block tăng 6% → 8%.",
+            "Bất lợi: chi phí skill của totem nay do người chơi trả mỗi lần, và totem dùng chung cooldown với skill của bạn.",
+        ],
+        "level": [
+            ["Act 1 (lv 1–12)", "Rolling Slam và Boneshatter để đánh. Có gem cấp 3 thì lấy ngay Shockwave Totem: cắm totem trước pack quái rồi đánh cùng.", ["Rolling Slam", "Boneshatter", "Shockwave Totem"]],
+            ["Act 2–3", "Lấy Mace Strike thay Rolling Slam, giữ Shockwave Totem làm skill chính, ưu tiên nâng cấp gem này trước. Dùng Lesser Jeweller's Orb ở Act 3 để có 4 link.", ["Mace Strike", "Sunder"]],
+            ["Act 4 → hết campaign", "Có gem cấp 13 thì lấy Ancestral Warrior Totem (gắn Sunder hoặc Boneshatter vào) và Hammer of the Gods cho boss. Ascend lần 2 lấy Wooden Wall sớm cho an toàn.", ["Ancestral Warrior Totem", "Hammer of the Gods"]],
+            ["Endgame", "Chạy 2–3 totem cùng lúc, dùng Hammer of the Gods cho boss. Gom mana regen/mana leech vì chi phí totem nay trừ vào mana của bạn.", ["Shockwave Totem"]],
+        ],
+        "gems": [
+            ["Skill chính", "Shockwave Totem", ["Brutality", "Magnified Area", "Prolonged Duration", "Overabundance", "Efficiency"], "Overabundance cho thêm totem; Efficiency giảm chi phí skill (rất quan trọng ở 1.0 vì bạn trả mana thay totem)."],
+            ["Totem phụ", "Ancestral Warrior Totem", ["Sunder", "Fist of War", "Concentrated Area"], "Gắn Sunder (skill chùy) vào totem; mỗi totem đang chạy lại tăng tốc đánh (1.0)."],
+            ["Boss", "Hammer of the Gods", ["Concentrated Area", "Fist of War"], "Tích Glory bằng Heavy Stun rồi gọi búa trời, sát thương rất lớn."],
+            ["Buff", "Herald of Ash", [], "Dọn quái lúc leveling; endgame có thể đổi ra buff thủ."],
+        ],
+        "asc": [
+            ["Anvil's Weight", "Tăng sát thương slam/totem (thứ tự theo guide 0.5).", True],
+            ["Wooden Wall", "1.0: 30% sát thương đổ sang totem. Nên lấy sớm nếu hay chết.", False],
+            ["Imploding Impacts", "Tăng dọn map cho slam.", True],
+            ["Answered Call", "Gọi Ancestral Spirits, 1.0 thêm hiệu ứng mới.", False],
+        ],
+        "items": [
+            ["Idol of Uldurn", "Dây chuyền", "Máu, hồi máu và Dexterity: món leveling/endgame rẻ được guide totem dùng.", False],
+            ["Totemic Greatclub", "Chùy 2 tay (đồ gốc)", "Totem đánh theo sát thương vũ khí: chọn chùy item level cao, nhiều sát thương vật lý.", True],
+            ["Totemic Greaves", "Giày (đồ gốc)", "Giày Armour; ưu tiên tốc chạy và kháng.", True],
+            ["Oaksworn", "Khiên", "Nếu chơi 1 tay + khiên để Block (1.0 tăng node Block).", True],
+        ],
+        "stats": "Sát thương vật lý vũ khí, +level gem melee, mana regen, máu, Armour, kháng 75%.",
+        "refs": [
+            ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
+            ["Maxroll: Shockwave Totem Warbringer leveling (bản 0.5)", "https://maxroll.gg/poe2/build-guides/shockwave-totem-warbringer-leveling-guide"],
+            ["Mobalytics: 1.0 Totem Warrior (p4wnyhof, cập nhật 24/11/2026, đang dở)", "https://mobalytics.gg/poe-2/profile/p4wnyhof/builds/1-0-totem-warrior"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 warbringer totem")],
+        ],
+    },
+    {
+        "id": "infernalist",
+        "name": "Minion Infernalist",
+        "cls": "Witch → Infernalist",
+        "tag": "Triệu hồi · chó lửa + Demon Magus · ít bấm",
+        "conf": 3,
+        "pitch": "Infernalist được làm lại ở 1.0: thêm 2 chó lửa (tổng 3) và quỷ Demon Magus. Bạn đứng sau, để quân đánh. Hợp người chơi thư thả, ít bấm nút.",
+        "pros": ["Rework lớn: Loyal Pack (+2 Infernal Hound), Vassal of K'Tash (Demon Magus)", "Chơi an toàn, đứng xa", "Đồ rẻ lúc đầu: cần +level gem minion là chính"],
+        "cons": ["Node mới chưa có số liệu đầy đủ: rủi ro nhất trong 5 build", "Bỏ Bringer of Flame, Grinning Immolation, Seething Body (lối Demon Form cũ yếu đi)", "Minion yếu khi chưa có đồ +level"],
+        "facts": [
+            "Thêm node <b>Loyal Pack</b>: triệu hồi thêm 2 Infernal Hound. Chó không còn tính là Companion, có Command Skill lao vào quái rồi nổ.",
+            "Thêm node <b>Vassal of K'Tash</b>: cho skill Summon Demon Magus.",
+            "<b>Infernal Covenant</b>: chọn 1 trong 3 (Beidat / Ghorr / K'Tash). Pyromantic Pact được làm lại (cho 5% sát thương thành lửa thêm).",
+            "Beidat's Gaze/Hand/Will giờ giữ 33% máu (trước 25%). Altered Flesh: 15% sát thương vật lý nhận vào thành lửa.",
+            "Skeletal Arsonist: +20% Ignite Magnitude; Skeletal Sniper: 25% xuyên; chất lượng gem minion áp dụng cho cả skill Command.",
+        ],
+        "level": [
+            ["Act 1 (lv 1–12)", "Unearth để có xương, Skeletal Sniper rồi 2 Skeletal Arsonist. Contagion + Essence Drain tự đánh khi quân còn yếu.", ["Unearth", "Skeletal Sniper", "Skeletal Arsonist", "Contagion"]],
+            ["Act 2 → ascend 1", "Lấy curse Elemental Weakness. Xong Trial of the Sekhemas lấy chó lửa (Loyal Hellhound). Bỏ Essence Drain.", ["Elemental Weakness", "Summon Infernal Hound"]],
+            ["Act 3 → hết campaign", "Raging Spirits + Skeletal Cleric để hồi máu cho quân. Ascend 2 lấy Loyal Pack (+2 chó). Nâng cấp support cho Arsonist.", ["Raging Spirits"]],
+            ["Endgame", "Lấy Vassal of K'Tash để có Demon Magus, chọn Covenant of K'Tash (tăng sát thương minion). Tìm đồ +level minion gem.", []],
+        ],
+        "gems": [
+            ["Quân chính", "Skeletal Arsonist", ["Fire Penetration", "Heft", "Elemental Focus", "Feeding Frenzy"], "Arsonist ném bom lửa, 1.0 tăng Ignite."],
+            ["Chó lửa", "Summon Infernal Hound", ["Fire Exposure"], "Fire Exposure trên chó làm quái nhận thêm sát thương lửa."],
+            ["Quân phụ", "Skeletal Sniper", ["Rapid Attacks"], "1.0 cho 25% xuyên mục tiêu."],
+            ["Quân phụ", "Raging Spirits", ["Feeding Frenzy"], "Hồn lửa tự lao vào quái."],
+            ["Curse", "Elemental Weakness", ["Heightened Curse"], "Giảm kháng lửa của quái cho cả đội quân."],
+            ["Thủ", "Grim Feast", ["Clarity"], "Aura thủ khi đủ Spirit."],
+        ],
+        "asc": [
+            ["Loyal Hellhound", "Chó lửa đầu tiên (ascend 1).", False],
+            ["Loyal Pack", "Node mới: thêm 2 chó (ascend 2).", False],
+            ["Vassal of K'Tash", "Node mới: Demon Magus.", False],
+            ["Infernal Covenant (chọn K'Tash)", "Covenant of K'Tash hợp minion nhất (theo tóm tắt hiện có, chưa đủ số).", True],
+        ],
+        "items": [
+            ["Enfolding Dawn", "Áo giáp", "+100 Spirit: nuôi thêm quân và aura.", False],
+            ["Oaksworn", "Khiên", "Khiên thủ rẻ, kháng chaos. Guide minion hay dùng khiên thay wand.", False],
+            ["Midnight Braid", "Thắt lưng", "Recoup 50% sát thương thành mana: giải bài toán thiếu mana.", False],
+            ["Rattling Sceptre", "Sceptre (đồ gốc)", "Sceptre có mod minion và Spirit; chọn item level cao.", True],
+        ],
+        "stats": "+level gem minion, Spirit, sát thương minion, máu, Energy Shield/Armour, kháng 75%.",
+        "refs": [
+            ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
+            ["Video: Mynriath – Infernalist Commander Build, 1.0 League Starter (03/12/2026)", "https://www.youtube.com/watch?v=Hw9Xes6LOzU"],
+            ["Video: Mynriath – Best Minion Starter for PoE 2 1.0? (29/11/2026)", "https://www.youtube.com/watch?v=eaGBDLpA7CQ"],
+            ["Maxroll: Minion Army Infernalist leveling (bản 0.5)", "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-leveling-guide"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 infernalist minion")],
+        ],
+    },
+    {
+        "id": "poison",
+        "name": "Gas Arrow Poison (Pathfinder / Deadeye)",
+        "cls": "Ranger → Pathfinder (hoặc Deadeye)",
+        "tag": "Cung · mây độc · sát thương theo thời gian",
+        "conf": 4,
+        "pitch": "Bắn mũi tên tạo mây độc rồi nổ. 1.0 tăng sát thương Gas Arrow lên khoảng gấp 2–3 lần và poison kéo dài gấp đôi. Infiltrator (class Shadow mới) có nhánh độc nhưng chưa đủ thông tin, nên chọn Pathfinder là chắc nhất.",
+        "pros": ["Gas Arrow tăng cực mạnh (nổ: 147–281% → 307–876%)", "Poison gốc 2s → 4s; mây độc gây Necrotic Poison không tính vào giới hạn số lớp độc", "Dùng chung cây passive với Concoction: có thể chuyển qua lại"],
+        "cons": ["Sát thương theo thời gian: dọn map đỡ \"nổ tung\" hơn build hit", "Gas Arrow tốn mana: cần bình mana tốt", "Infiltrator chưa rõ số, đừng chọn để mở league nếu muốn chắc"],
+        "facts": [
+            "Gas Arrow: vụ nổ <b>307–876%</b> sát thương attack (trước 147–281%); mây độc <b>273–779%</b> (trước 115–218%).",
+            "Poison: thời gian gốc <b>4 giây</b> (trước 2). Thêm <b>Necrotic Poison</b>: mây độc luôn gây 1 lớp độc đặc biệt, không tính vào giới hạn số lớp độc, tồn tại khi quái còn đứng trong mây.",
+            "Vine Arrow: dây leo tồn tại 12 giây (trước 8). Gas Grenade: lv20 có 6 lượt cooldown (trước 3).",
+            "Icefang Orbit (nhẫn) bỏ % gây độc, thay bằng +25–35% Magnitude độc.",
+        ],
+        "level": [
+            ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod để dọn quái (giống Concoction).", ["Lightning Arrow", "Lightning Rod"]],
+            ["Act 2–3", "Khi có gem cấp 7 (khoảng lv 22), chuyển sang Gas Arrow. Thêm Toxic Growth để dọn map và Despair cho boss. Spirit đầu tiên dùng cho Plague Bearer.", ["Gas Arrow", "Toxic Growth", "Despair", "Plague Bearer"]],
+            ["Act 3 → hết campaign", "Ascend 1: Contagious Contamination; ascend 2: Overwhelming Toxicity (gấp đôi sát thương độc). Thêm Vine Arrow cho boss.", ["Vine Arrow", "Wind Dancer"]],
+            ["Endgame", "Cung nhiều sát thương vật lý + quiver độc. Chọn Deadeye nếu muốn bắn nhanh/nhiều tên hơn, Pathfinder nếu muốn độc mạnh và an toàn hơn.", []],
+        ],
+        "gems": [
+            ["Skill chính", "Gas Arrow", ["Deadly Poison", "Bursting Plague", "Magnified Area", "Chaos Mastery", "Efficiency"], "Deadly Poison tăng độc; Bursting Plague cho quái nổ khi chết (dọn map); Efficiency giảm mana."],
+            ["Dọn map", "Toxic Growth", ["Magnified Area"], "1.0: tối đa 12 bọc độc (trước 5), mana rẻ hơn."],
+            ["Boss", "Vine Arrow", ["Deadly Poison"], "Dây leo 12 giây, cộng thêm lớp độc."],
+            ["Curse", "Despair", [], "Giảm kháng chaos của quái."],
+            ["Buff (Spirit)", "Plague Bearer", [], "Tích độc rồi xả vùng độc."],
+            ["Thủ", "Wind Dancer", [], "Giảm sát thương nhận khi né."],
+        ],
+        "asc": [
+            ["Contagious Contamination", "Độc lan sang quái khác (ascend 1).", False],
+            ["Overwhelming Toxicity", "Gần như gấp đôi sát thương độc (ascend 2).", False],
+            ["Traveller's Wisdom", "Điểm passive thêm.", True],
+            ["Sustainable Practices", "1.0: giảm sát thương nguyên tố từ 60% Evasion.", False],
+        ],
+        "items": [
+            ["Dualstring Bow", "Cung (đồ gốc)", "Bắn thêm 1 mũi tên. Ưu tiên % sát thương vật lý, +level skill projectile, tốc đánh.", False],
+            ["Toxic Quiver", "Quiver (đồ gốc)", "Quiver có sẵn % gây độc.", True],
+            ["Icefang Orbit", "Nhẫn", "1.0: +25–35% Magnitude độc.", False],
+            ["Snakebite", "Găng tay", "Evasion, kháng chaos, hồi máu.", False],
+            ["Ghostwrithe", "Áo giáp", "Đổi 35% máu sang Energy Shield, kháng chaos: hợp nhánh CI.", True],
+        ],
+        "stats": "Sát thương vật lý cung, +level skill projectile, tốc đánh, Magnitude độc, kháng 75%, máu, Evasion.",
+        "refs": [
+            ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
+            ["Maxroll: Poison Gas Arrow Pathfinder (bản 0.5)", "https://maxroll.gg/poe2/build-guides/poison-gas-arrow-pathfinder-build-guide"],
+            ["Maxroll: Gas Arrow Pathfinder leveling (bản 0.5)", "https://maxroll.gg/poe2/build-guides/gas-arrow-pathfinder-leveling-guide"],
+            ["Tóm tắt node Infiltrator đã công bố (timesaver.gg)", "https://timesaver.gg/blog/poe2-infiltrator-ascendancy-explained-1-0"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 gas arrow poison")],
+        ],
+    },
+    {
+        "id": "invoker",
+        "name": "Elemental Invoker (Ice Strike / Falling Thunder)",
+        "cls": "Monk → Invoker",
+        "tag": "Gậy (quarterstaff) · băng/sét · nhanh",
+        "conf": 2,
+        "pitch": "Monk đánh băng/sét bằng quarterstaff. Invoker được tăng 50% các bonus nguyên tố, nhưng 1.0 bỏ gần hết crit trên cây passive nên phải chơi theo hướng freeze/shock thay vì crit.",
+        "pros": ["I am the Blizzard / I am the Thunder: 10% → 15% sát thương thành băng/sét thêm", "Unbound Avatar: 40% → 50% more sát thương nguyên tố", "Lối chơi nhanh, vui tay"],
+        "cons": ["Crit gần như bị bỏ khỏi cây passive: build crit cũ yếu đi rõ", "...and Protect me from Harm giảm Evasion ít hơn (35% → 25%) nhưng thủ vẫn mỏng", "Cận chiến: cần tay tốt hơn 4 build kia"],
+        "facts": [
+            "I am the Blizzard... và I am the Thunder...: mỗi node 15% sát thương thành băng/sét thêm (trước 10%).",
+            "Unbound Avatar: 50% more sát thương nguyên tố khi Unbound (trước 40%), không còn tăng chance gây ailment.",
+            "Elemental Expression (từ ...and Scatter Them to the Winds) nay là attack.",
+            "Falling Thunder: +20% Magnitude Shock. Charged Staff: 10% không mất charge (trước 20%). Tempest Bell: chuông vỡ sau 5 đòn (trước 10).",
+            "Bất lợi: gần như toàn bộ % crit chance bị bỏ khỏi cây passive.",
+        ],
+        "level": [
+            ["Act 1 (lv 1–12)", "Falling Thunder ngay từ đầu (gem cấp 1), kết hợp Tempest Bell khi có. Lấy Herald of Thunder hoặc Herald of Ice khi có Spirit.", ["Falling Thunder", "Tempest Bell"]],
+            ["Act 2–3", "Có gem cấp 5 thì lấy Ice Strike làm skill chính (băng) hoặc Tempest Flurry (sét). Ascend 1 lấy I am the Blizzard / Thunder.", ["Ice Strike", "Tempest Flurry", "Herald of Ice"]],
+            ["Act 4 → hết campaign", "Thêm Charged Staff cho boss, Hand of Chayula để di chuyển. Ascend 2 lấy Unbound Avatar (node ...and I Shall Rage).", ["Charged Staff", "Hand of Chayula"]],
+            ["Endgame", "Đủ Spirit thì chạy Herald of Ice + Herald of Thunder. Gom Evasion + Energy Shield và Ghost Dance để sống.", ["Ghost Dance"]],
+        ],
+        "gems": [
+            ["Skill chính", "Ice Strike", ["Cold Penetration", "Ice Bite", "Elemental Focus", "Momentum", "Rapid Attacks"], "Bản sét: đổi Ice Strike → Tempest Flurry và Cold Penetration → Lightning Penetration."],
+            ["Boss", "Falling Thunder", ["Lightning Penetration"], "Tiêu Power Charge bắn đạn sét, 1.0 tăng Shock."],
+            ["Boss", "Tempest Bell", [], "Đặt chuông rồi đánh vào chuông."],
+            ["Buff (Spirit)", "Herald of Ice", [], "Quái bị đóng băng chết thì nổ lan."],
+            ["Buff (Spirit)", "Herald of Thunder", [], "Đánh trúng quái bị Shock gọi sét."],
+            ["Di chuyển", "Hand of Chayula", [], "1.0: 20% sát thương thành chaos thêm."],
+        ],
+        "asc": [
+            ["I am the Blizzard... (hoặc I am the Thunder...)", "15% sát thương thành băng/sét thêm (ascend 1).", False],
+            ["...and I Shall Rage", "Mở Unbound Avatar, 1.0 tăng lên 50% more.", False],
+            ["...and Protect me from Harm", "Thủ, giờ chỉ trừ 25% Evasion.", False],
+            ["Sunder my Enemies...", "Phá kháng/đỡ cho boss.", True],
+        ],
+        "items": [
+            ["Polcirkeln", "Nhẫn", "Tăng sát thương băng + mana, hợp Herald of Ice (bản băng).", True],
+            ["Crackling Quarterstaff", "Quarterstaff (đồ gốc)", "Gậy có sẵn sát thương sét; chọn gậy nhiều sát thương nguyên tố + tốc đánh.", True],
+            ["Waxed Jacket", "Áo giáp (đồ gốc)", "Evasion + Energy Shield, nuôi Ghost Dance.", True],
+        ],
+        "stats": "Sát thương nguyên tố gậy, tốc đánh, +level skill melee, Evasion + Energy Shield, kháng 75%, Spirit.",
+        "refs": [
+            ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
+            ["Maxroll: Ice Strike Invoker (bản cũ, lối crit nay yếu đi)", "https://maxroll.gg/poe2/build-guides/ice-strike-invoker-build-guide"],
+            ["Maxroll: Tempest Flurry Invoker (bản cũ)", "https://maxroll.gg/poe2/build-guides/tempest-flurry-invoker"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 invoker")],
+        ],
+    },
+]
+
+GENERAL = [
+    "Đây là <b>dự đoán trước khi league mở</b> (11/12/2026). Chưa ai chơi thử bản 1.0, nên số liệu thật có thể khác. Phần đánh dấu <span class=\"tg f\">Patch 1.0</span> lấy từ patch notes chính thức; phần <span class=\"tg g\">Suy luận</span> là đề xuất dựa trên guide bản 0.5 + thay đổi 1.0.",
+    "1.0 thêm Act 5–6, nên thời điểm làm Trial (ascend) có thể lệch so với bản 0.5. Ghi \"Act X\" ở dưới chỉ là mốc tương đối.",
+    "Support gem nay có cấp (I, II, III). Tên dưới đây ghi không kèm số: lấy bản cao nhất bạn có.",
+    "Thay đổi chung cần nhớ: bỏ gần hết % crit chance trên cây passive; totem bắt người chơi trả chi phí; poison gốc 4 giây; 6 ô charm.",
+    "<b>PoB:</b> chưa có file PoB cho 1.0 (Path of Building cập nhật sau khi league mở). Bấm vào các guide Maxroll ở cuối mỗi build để mở planner/PoB bản 0.5 làm khung, rồi chỉnh theo thay đổi ở đây.",
+]
+
+
+# ---------------------------------------------------------------- ảnh
+def load_lookup() -> dict:
+    try:
+        items = json.loads(LOOKUP.read_text(encoding="utf-8"))["items"]
+    except Exception:
+        return {}
+    idx = {}
+    for it in items:
+        if it.get("k") != "mod":
+            idx.setdefault(it["n"].lower(), it)
+    return idx
+
+
+def wiki_url(name: str) -> str:
+    f = (name[:1].upper() + name[1:]).replace(" ", "_") + "_inventory_icon.png"
+    h = hashlib.md5(f.encode("utf-8")).hexdigest()
+    return f"https://www.poe2wiki.net/images/{h[0]}/{h[:2]}/{quote(f)}"
+
+
+def find(idx: dict, name: str):
+    for n in (name, name + " I", name + " II", name + " III"):
+        it = idx.get(n.lower())
+        if it:
+            return it
+    return None
+
+
+def pics(idx: dict, name: str) -> list[str]:
+    it = find(idx, name)
+    real = it["n"] if it else name
+    out = []
+    if it and it.get("ic"):
+        out.append(f"https://cdn.poe2db.tw/image/{it['ic']}.webp")
+    out.append(wiki_url(real))
+    return out
+
+
+def db_link(name: str) -> str:
+    return "https://poe2db.tw/us/" + quote(name.replace(" ", "_").replace("'", "%27"), safe="%_")
+
+
+e = html.escape
+
+
+def img(idx, name, cls="ic"):
+    p = pics(idx, name)
+    return (f'<img class="{cls}" src="{e(p[0])}" data-alt="{e(" ".join(p[1:]))}" alt="" loading="lazy" '
+            f'referrerpolicy="no-referrer" onerror="nx(this)">')
+
+
+def chip(idx, name, sup=False):
+    it = find(idx, name)
+    tip = ""
+    if it:
+        lines = (it.get("d") or []) + (it.get("im") or []) + (it.get("st") or [])
+        tip = " · ".join(lines[:4])
+    return (f'<a class="chip{" sup" if sup else ""}" href="{e(db_link(it["n"] if it else name))}" target="_blank" rel="noopener" title="{e(tip)}">'
+            f'{img(idx, name)}<span>{e(name)}</span></a>')
+
+
+def render(idx) -> str:
+    toc = "".join(f'<a href="#{b["id"]}">{e(b["name"].split(" (")[0])}</a>' for b in BUILDS)
+    parts = []
+    for b in BUILDS:
+        stars = "★" * b["conf"] + "☆" * (5 - b["conf"])
+        lv = "".join(
+            f'<tr><th>{e(s)}</th><td>{t}<div class="chips">{"".join(chip(idx, g) for g in gs)}</div></td></tr>'
+            for s, t, gs in b["level"])
+        gems = "".join(
+            f'<div class="gem"><div class="gh"><span class="role">{e(r)}</span>{chip(idx, m)}</div>'
+            f'<div class="chips">{"".join(chip(idx, s, True) for s in sups) or "<span class=meta>Không cần support</span>"}</div>'
+            f'<p class="meta">{e(note)}</p></div>'
+            for r, m, sups, note in b["gems"])
+        asc = "".join(
+            f'<li><b>{e(n)}</b> {"<span class=\"tg g\">Suy luận</span>" if g else ""}<br><span class="meta">{e(d)}</span></li>'
+            for n, d, g in b["asc"])
+        items = "".join(
+            f'<a class="item" href="{e(db_link(n))}" target="_blank" rel="noopener"><div class="pic">{img(idx, n, "big")}</div>'
+            f'<div><b>{e(n)}</b> <span class="meta">{e(s)}</span>{" <span class=\"tg g\">Suy luận</span>" if g else ""}<p>{e(w)}</p></div></a>'
+            for n, s, w, g in b["items"])
+        refs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in b["refs"])
+        parts.append(f"""
+<section class="build" id="{b['id']}">
+  <h2>{e(b['name'])}</h2>
+  <p class="cls">{e(b['cls'])} · <span class="meta">{e(b['tag'])}</span> · <span class="stars" title="Độ chắc chắn của dự đoán">{stars}</span></p>
+  <p>{e(b['pitch'])}</p>
+  <div class="two"><div class="card"><h4>👍 Điểm mạnh</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['pros'])}</ul></div>
+  <div class="card"><h4>👎 Điểm yếu</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['cons'])}</ul></div></div>
+  <h3>Vì sao mạnh ở 1.0 <span class="tg f">Patch 1.0</span></h3>
+  <ul class="facts">{"".join(f"<li>{x}</li>" for x in b['facts'])}</ul>
+  <h3>Lộ trình leveling <span class="tg g">Suy luận</span></h3>
+  <table class="lv">{lv}</table>
+  <h3>Skill gem &amp; support <span class="tg g">Suy luận</span></h3>
+  <div class="gems">{gems}</div>
+  <h3>Ascendancy (thứ tự lấy)</h3>
+  <ol class="asc">{asc}</ol>
+  <h3>Đồ quan trọng</h3>
+  <div class="items">{items}</div>
+  <p><b>Chỉ số cần trên đồ:</b> {e(b['stats'])}</p>
+  <h3>Video, PoB &amp; nguồn</h3>
+  <ul class="refs">{refs}</ul>
+  <p class="top"><a href="#top">↑ Lên đầu trang</a></p>
+</section>""")
+    general = "".join(f"<li>{x}</li>" for x in GENERAL)
+    return f"""<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14120f">
+<title>Build meta PoE 2 bản 1.0 – hướng dẫn chi tiết</title>
+<meta name="description" content="5 build dự đoán mạnh ở Path of Exile 2 bản 1.0: leveling, skill gem, ascendancy, đồ cần thiết.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{{--bg:#f6f3ee;--surface:#fff;--surface2:#efe9df;--text:#1f1b16;--muted:#6b6257;--line:#e2dacd;--accent:#9a6b1f;--accent-soft:#f3e6cc;--f:#1d7a46;--g:#8a5a00}}
+@media (prefers-color-scheme: dark){{:root{{--bg:#14120f;--surface:#1d1a16;--surface2:#26221c;--text:#ece6dc;--muted:#a39a8d;--line:#332e26;--accent:#d9b46a;--accent-soft:#3a3020;--f:#5cc98a;--g:#f2cf7a}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+a{{color:var(--accent)}}
+.wrap{{max-width:980px;margin:0 auto;padding:0 16px 48px}}
+header{{padding:20px 0 4px}}
+h1{{font-size:24px;margin:0 0 4px}}
+h2{{font-size:22px;margin:0 0 4px}}
+h3{{font-size:17px;margin:22px 0 8px}}
+h4{{margin:0 0 6px;font-size:15px}}
+.meta{{color:var(--muted);font-size:13px}}
+nav.toc{{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--line);scrollbar-width:none}}
+nav.toc a{{flex:none;text-decoration:none;color:var(--text);background:var(--surface2);padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}}
+.card{{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}}
+.note{{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:14px 0}}
+.note ul{{margin:0;padding-left:20px}}
+.build{{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:22px 0;scroll-margin-top:56px}}
+.cls{{margin:0 0 8px;font-weight:600}}
+.stars{{color:var(--accent);letter-spacing:1px}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.two .card{{background:var(--surface2);border:0}}
+.two ul,.facts,.refs{{margin:0;padding-left:20px}}
+.tg{{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:middle;border:1px solid}}
+.tg.f{{color:var(--f);border-color:var(--f)}}
+.tg.g{{color:var(--g);border-color:var(--g)}}
+table.lv{{width:100%;border-collapse:collapse}}
+table.lv th{{text-align:left;vertical-align:top;width:150px;padding:8px 10px 8px 0;font-size:14px;color:var(--accent)}}
+table.lv td{{padding:8px 0;border-bottom:1px solid var(--line)}}
+.chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}}
+.chip{{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);background:var(--surface2);border-radius:999px;padding:3px 10px 3px 4px;font-size:13.5px;font-weight:600}}
+.chip.sup{{font-weight:500}}
+.chip img.ic{{width:26px;height:26px;object-fit:contain}}
+.gems{{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}}
+.gem{{background:var(--surface2);border-radius:12px;padding:10px}}
+.gem .gh{{display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
+.gem .gh .chip{{background:var(--surface);font-size:15px}}
+.gem p{{margin:6px 0 0}}
+.role{{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase}}
+.asc{{padding-left:22px}}
+.asc li{{margin-bottom:6px}}
+.items{{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}}
+.item{{display:flex;gap:12px;text-decoration:none;color:var(--text);background:var(--surface2);border-radius:12px;padding:10px}}
+.item p{{margin:4px 0 0;font-size:14px}}
+.item .pic{{flex:none;width:72px;height:96px;display:flex;align-items:center;justify-content:center;background:#0d0b09;border-radius:10px}}
+.item img.big{{max-width:68px;max-height:92px;object-fit:contain}}
+.top{{text-align:right;margin:10px 0 0;font-size:14px}}
+@media (max-width:600px){{.two{{grid-template-columns:1fr}}table.lv th{{width:92px}}.build{{padding:14px}}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+  <p class="meta"><a href="./">← Về PoE 2 Tracker</a></p>
+  <h1>⚔️ 5 build dự đoán meta PoE 2 bản 1.0</h1>
+  <p class="meta">Cập nhật {UPDATED} · League mở 11/12/2026 · Nguồn chính: <a href="{PATCH}" target="_blank" rel="noopener">patch notes 1.0</a> (<a href="{PATCH_DB}" target="_blank" rel="noopener">bản đọc nhanh trên poe2db</a>). Bấm vào gem/item để mở trang poe2db.</p>
+</header>
+<nav class="toc">{toc}</nav>
+<div class="note"><b>Đọc trước:</b><ul>{general}</ul></div>
+{"".join(parts)}
+<p class="meta">Ảnh gem/item lấy từ poe2db và poe2wiki. Gem/skill mới của 1.0 (Demon Magus, Shadow…) chưa có ảnh.</p>
+</div>
+<script>
+function nx(i){{const a=(i.dataset.alt||"").split(" ").filter(Boolean);const n=a.shift();if(!n){{(i.parentElement.classList.contains("pic")?i.parentElement:i).remove();return;}}i.dataset.alt=a.join(" ");i.src=n;}}
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    idx = load_lookup()
+    OUT.write_text(render(idx), encoding="utf-8")
+    missing = sorted({n for b in BUILDS for n in
+                      [g for _, _, gs in b["level"] for g in gs] + [m for _, m, _, _ in b["gems"]]
+                      + [s for _, _, ss, _ in b["gems"] for s in ss] + [i[0] for i in b["items"]]
+                      if not find(idx, n)})
+    print(f"Đã ghi {OUT.relative_to(ROOT)}; tên không có trong dữ liệu tra cứu: {', '.join(missing) or 'không'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
