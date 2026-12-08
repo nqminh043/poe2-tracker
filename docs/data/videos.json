@@ -1,13 +1,27 @@
 {
- "updated": "2026-12-08T17:18+07:00",
+ "updated": "2026-12-09T01:36+07:00",
  "items": [
   {
-   "id": "B60YlA6eo64",
+   "id": "PV6xAvxGqXM",
+   "title": "POE2 1.0 PATCH NOTES - My Full TLDR Summary",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=PV6xAvxGqXM",
+   "thumb": "https://i.ytimg.com/vi/PV6xAvxGqXM/mqdefault.jpg",
+   "published": "2026-12-09T00:17+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "PXt-72c77bg",
    "title": "🔴[LIVE] PoE 2 - PATCH NOTES Reading (For Real This Time)",
    "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=B60YlA6eo64",
-   "thumb": "https://i.ytimg.com/vi/B60YlA6eo64/mqdefault.jpg",
-   "published": "2026-12-08T15:27+07:00",
+   "url": "https://www.youtube.com/watch?v=PXt-72c77bg",
+   "thumb": "https://i.ytimg.com/vi/PXt-72c77bg/mqdefault.jpg",
+   "published": "2026-12-08T23:42+07:00",
    "tags": [
     "news"
    ],
@@ -16,6 +30,50 @@
     "🔴[LIVE] PoE 2 0.5.5 League Start!",
     "Grenade Gemling Build"
    ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "QEvp2WAJMJQ",
+   "title": "Big patch, shadow prep - path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=QEvp2WAJMJQ",
+   "thumb": "https://i.ytimg.com/vi/QEvp2WAJMJQ/mqdefault.jpg",
+   "published": "2026-12-08T23:20+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "nR-bsCTr1JI",
+   "title": "I Read the Full PoE 2 1.0 Patch Notes So You Don't Have To",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=nR-bsCTr1JI",
+   "thumb": "https://i.ytimg.com/vi/nR-bsCTr1JI/mqdefault.jpg",
+   "published": "2026-12-08T22:43+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Zizaran reads the full patch notes for Path of Exile 2 1.0 full release."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "57wo0UlIRuM",
+   "title": "The Biggest Changes in the 1.0 Patch Notes - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=57wo0UlIRuM",
+   "thumb": "https://i.ytimg.com/vi/57wo0UlIRuM/mqdefault.jpg",
+   "published": "2026-12-08T19:41+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
    "level": "mid",
    "short": false
   },
@@ -30,6 +88,20 @@
     "news"
    ],
    "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "S_8WrQWn9-Y",
+   "title": "Plans for POE2 launch with Spicysushi!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=S_8WrQWn9-Y",
+   "thumb": "https://i.ytimg.com/vi/S_8WrQWn9-Y/mqdefault.jpg",
+   "published": "2026-12-08T07:52+07:00",
+   "tags": [],
+   "points": [
+    "Zizaran and @SpicysushiPoE discuss several topics regarding Path of Exile 2 1.0 and its launch coming very very soon."
+   ],
    "level": "mid",
    "short": false
   },
@@ -356,20 +428,6 @@
    "short": false
   },
   {
-   "id": "E5dZT3FYDFk",
-   "title": "A Minion Build with A SWORD in PoE2??",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=E5dZT3FYDFk",
-   "thumb": "https://i.ytimg.com/vi/E5dZT3FYDFk/mqdefault.jpg",
-   "published": "2026-12-03T22:08+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "6NQTiRhwLR8",
    "title": "PoE2 Streams Need This Feature!",
    "channel": "Ventrua",
@@ -547,21 +605,6 @@
    "short": false
   },
   {
-   "id": "JTsMM00WATQ",
-   "title": "testing more builds 1.0 prep - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=JTsMM00WATQ",
-   "thumb": "https://i.ytimg.com/vi/JTsMM00WATQ/mqdefault.jpg",
-   "published": "2026-12-01T07:30+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "HsrG5s4Fq6Q",
    "title": "I Trapped POE2 Streamers in a Maze",
    "channel": "Zizaran",
@@ -603,34 +646,6 @@
     "Zizaran is back with Everything Explained, a series aimed at beginners explaining every single detail of Path of Exile 2 while playing."
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "vjdos5XRy1o",
-   "title": "campaign practice, 1.0 prep - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=vjdos5XRy1o",
-   "thumb": "https://i.ytimg.com/vi/vjdos5XRy1o/mqdefault.jpg",
-   "published": "2026-11-30T01:27+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "7uOGBnqDnmo",
-   "title": "Swords might break POE2...",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=7uOGBnqDnmo",
-   "thumb": "https://i.ytimg.com/vi/7uOGBnqDnmo/mqdefault.jpg",
-   "published": "2026-11-29T07:37+07:00",
-   "tags": [],
-   "points": [
-    "Zizaran checks out @CARNDARAK 's video about the Duelist, the upcoming class to Path of Exile 2 1.0."
-   ],
-   "level": "mid",
    "short": false
   },
   {
