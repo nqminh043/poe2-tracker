@@ -33,22 +33,23 @@ BUILDS = [
         "id": "concoction",
         "name": "Explosive Concoction Pathfinder",
         "cls": "Ranger → Pathfinder",
-        "tag": "Lửa · ném bình · không cần vũ khí mạnh",
+        "tag": "Lửa · ném bình · không cầm vũ khí (được cầm Shield)",
         "conf": 4,
-        "pitch": "Ném bình thuốc nổ lửa, sát thương không phụ thuộc vũ khí nên đồ rẻ vẫn mạnh. Bản 1.0 tăng gần gấp đôi sức mạnh của skill này, là ứng viên số 1 để mở league.",
-        "pros": ["Không cần vũ khí xịn: sát thương đến từ gem và bonus quiver", "Dọn map nhanh nhờ các bình nhỏ tự bay sang quái đang cháy (Ignite)", "Đồ cần thiết rẻ, hợp SSF và người mới"],
-        "cons": ["Tốn charge Mana Flask: phải lo nguồn hồi charge", "Thủ thấp lúc đầu (Evasion), dễ chết khi bị dồn", "Skill chỉ có sau lần ascend đầu: lúc leveling phải dùng skill khác"],
+        "pitch": "Ném bình thuốc nổ lửa. Skill bắt buộc dùng ở weapon set tay không (không cầm vũ khí), sát thương đến từ gem và mod cộng sát thương vào Attack trên đồ, nên đồ rẻ vẫn mạnh. Bản 1.0 tăng gần gấp đôi sức mạnh của skill này, là ứng viên số 1 để mở league.",
+        "pros": ["Không cần vũ khí: sát thương đến từ gem và mod \"Adds # Fire Damage to Attacks\" trên Ring/Gloves/Amulet (1.0 nhân tới 408%)", "Dọn map nhanh nhờ các bình nhỏ tự bay sang quái đang cháy (Ignite)", "Đồ cần thiết rẻ, hợp SSF và người mới"],
+        "cons": ["Tốn charge Mana Flask: phải lo nguồn hồi charge", "Thủ thấp lúc đầu (Evasion), dễ chết khi bị dồn", "Skill chỉ có sau lần ascend đầu: lúc leveling phải dùng skill khác", "Concoction cần một weapon set không cầm vũ khí (tay trái vẫn cầm Shield được): không dùng được khi cầm Bow, và Quiver/Widowhail không có tác dụng"],
         "facts": [
             "Explosive Concoction: hiệu quả sát thương cộng thêm tăng từ 70–185% lên <b>100–408%</b>; sát thương lửa gốc lv20 từ 384–576 lên <b>461–691</b>.",
             "Bình nhỏ: 50–145% lên <b>80–327%</b>; bán kính nổ 1.8m → <b>2m</b> (bình nhỏ 1.2 → 1.4m).",
             "Sustainable Practices: giảm sát thương nguyên tố từ 50% → <b>60%</b> Evasion. Running Assault: giảm phạt tốc chạy khi dùng skill 30% → <b>40%</b>.",
             "Glowswarm (Ring) hồi charge Mana Flask 0.17–0.25 → <b>0.3–0.5/giây</b>; thêm 35 node Flask mới ở vùng Ranger/Huntress trên cây passive.",
         ],
+        "chart": ["img/concoction-0.5-vs-1.0.png", "Sát thương gốc lv20 tăng khoảng 20% (480 → 576). Phần cộng thêm từ đồ tăng mạnh nhất: mỗi 100 \"Adds # to Attacks\" ở lv20 thành 408 thay vì 185, gấp khoảng 2,2 lần. Số ở lv1 và lv20 lấy từ patch notes, các level giữa là nội suy."],
         "level": [
             ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod là combo dọn quái dễ nhất cho Ranger. Lấy Flame Wall sớm: bắn tên xuyên tường lửa để có thêm sát thương lửa và bắt đầu đốt quái.", ["Lightning Arrow", "Lightning Rod", "Flame Wall"]],
-            ["Act 2 → ascend lần 1", "Xong Trial of the Sekhemas (ascend lần 1) thì lấy Brew Concoction và chuyển hẳn sang Explosive Concoction. Từ đây chỉ cần nâng cấp gem này, không phụ thuộc vũ khí.", ["Explosive Concoction"]],
+            ["Act 2 → ascend lần 1", "Xong Trial of the Sekhemas (ascend lần 1) thì lấy Brew Concoction. Để trống weapon set II (tay không) và gắn Explosive Concoction vào set đó; set I vẫn cầm Bow nếu muốn dùng Lightning Arrow. Khi Concoction đủ mạnh thì bỏ hẳn Bow.", ["Explosive Concoction"]],
             ["Act 3 → Act 6", "Bình nổ tự gây Ignite mạnh (gem có sẵn 100% more Flammability Magnitude), bình nhỏ bay vào quái đang cháy. Thêm curse Elemental Weakness cho boss. Dùng Herald of Ash khi có Spirit. Nhắm 1–2 Glowswarm (Ring) nếu thiếu charge Mana Flask.", ["Elemental Weakness", "Herald of Ash", "Glowswarm"]],
-            ["Endgame", "Đổi sang Widowhail (Bow) + Fire Quiver để nhân hiệu lực quiver; thêm Wind Dancer/Ghost Dance để thủ. Ưu tiên giữ đủ charge Mana Flask trước khi nghĩ đến sát thương.", ["Widowhail", "Wind Dancer"]],
+            ["Endgame", "Không cầm vũ khí, tay trái cầm Shield/Buckler để có Block và mod thủ. Gom mod cộng sát thương lửa/vật lý vào Attack trên Ring, Gloves, Amulet (1.0 nhân tới 408%), tốc đánh và charge Mana Flask. Thêm Wind Dancer/Ghost Dance để thủ. Ưu tiên giữ đủ charge Mana Flask trước khi nghĩ đến sát thương.", ["Glowswarm", "Wind Dancer"]],
         ],
         "gems": [
             ["Skill chính", "Explosive Concoction", ["Fire Penetration", "Magnified Area", "Elemental Focus", "Fire Exposure", "Rapid Attacks"], "Fire Penetration và Fire Exposure tăng sát thương lên boss; Magnified Area cho dọn map; Rapid Attacks tăng tốc ném."],
@@ -64,16 +65,17 @@ BUILDS = [
             ["Connected Chemistry hoặc Traveller's Wisdom", "Chọn node hồi charge Flask nếu vẫn thiếu, không thì lấy Traveller's Wisdom.", True],
         ],
         "items": [
-            ["Widowhail", "Bow", "Tăng 150–250% hiệu lực quiver. Sát thương Concoction ăn theo bonus quiver nên đây là món endgame chính.", False],
-            ["Fire Quiver", "Quiver · Base", "Quiver cộng sát thương lửa, craft thêm mod lửa. Mục tiêu tổng hiệu lực quiver ~250–300%.", True],
+            ["Sunsplinter", "Shield (Buckler)", "Evasion cao + tới +3 level Fire Skills. Explosive Concoction có tag Fire nên nhiều khả năng được cộng level (kiểm lại trong game). Hợp Pathfinder (Dex/Evasion).", True],
+            ["Chernobog's Pillar", "Shield", "Gain 1% of Damage as Extra Fire per 1% Block chance: 30–40% Block là thêm 30–40% Fire. Cần Strength, kèm kháng Fire/Chaos.", True],
             ["Glowswarm", "Ring", "1.0: Mana Flask tự hồi 0.3–0.5 charge/giây. Giải bài toán thiếu charge.", False],
             ["Ultimate Mana Flask", "Mana Flask · Base", "Chọn Mana Flask có mod hồi charge (charges per second / gained). Concoction tốn 5 charge mỗi lần.", False],
-            ["Dualstring Bow", "Bow · Base", "Lúc leveling hoặc khi chưa có Widowhail.", True],
+            ["Dualstring Bow", "Bow · Base", "Chỉ dùng lúc leveling (Lightning Arrow) ở weapon set I. Concoction KHÔNG dùng được khi cầm Bow: phải chuyển sang set tay không.", False],
         ],
-        "stats": "Hiệu lực quiver, sát thương lửa, tốc đánh, kháng nguyên tố 75%, Life, Evasion, charge Mana Flask.",
+        "stats": "Adds # Fire/Physical Damage to Attacks (Ring, Gloves, Amulet), % sát thương lửa, tốc đánh, kháng nguyên tố 75%, Life, Evasion, charge Mana Flask.",
         "refs": [
             ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
-            ["Maxroll: Poisonous Concoction Pathfinder (bản 0.5, cùng khung cây passive/ascend)", "https://maxroll.gg/poe2/build-guides/poisonous-concoction-pathfinder-build-guide"],
+            ["Diễn đàn PoE: Concoction cần weapon set tay không (từ bản 0.2)", "https://www.pathofexile.com/forum/view-thread/3740705"],
+            ["Maxroll: Poisonous Concoction Pathfinder (bản cũ: phần Widowhail/Quiver đã lỗi thời)", "https://maxroll.gg/poe2/build-guides/poisonous-concoction-pathfinder-build-guide"],
             ["Video: NuFrontier – Poison Explosive Concoction Pathfinder lv 1–65 (bản cũ, tham khảo leveling)", "https://www.youtube.com/watch?v=GfYUo63F4AQ"],
             ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 explosive concoction pathfinder")],
         ],
@@ -348,6 +350,15 @@ def chip(idx, name, sup=False):
             f'{img(idx, name)}<span>{e(name)}</span></a>')
 
 
+def chart_html(b) -> str:
+    if not b.get("chart"):
+        return ""
+    src, cap = b["chart"]
+    return (f'<h3>So sánh bản 0.5 và 1.0 theo level gem</h3><figure class="chart"><a href="{e(src)}" target="_blank" rel="noopener"><img src="{e(src)}" '
+            f'alt="Biểu đồ sát thương Explosive Concoction bản 0.5 so với 1.0 theo level gem" loading="lazy"></a>'
+            f'<figcaption class="meta">{e(cap)} Chạm vào ảnh để xem to.</figcaption></figure>')
+
+
 def render(idx) -> str:
     toc = "".join(f'<a href="#{b["id"]}">{e(b["name"].split(" (")[0])}</a>' for b in BUILDS)
     parts = []
@@ -378,6 +389,7 @@ def render(idx) -> str:
   <div class="card"><h4>👎 Điểm yếu</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['cons'])}</ul></div></div>
   <h3>Vì sao mạnh ở 1.0 <span class="tg f">Patch 1.0</span></h3>
   <ul class="facts">{"".join(f"<li>{x}</li>" for x in b['facts'])}</ul>
+{chart_html(b)}
   <h3>Lộ trình leveling <span class="tg g">Suy luận</span></h3>
   <table class="lv">{lv}</table>
   <h3>Skill gem &amp; support <span class="tg g">Suy luận</span></h3>
@@ -448,6 +460,7 @@ table.lv td{{padding:8px 0;border-bottom:1px solid var(--line)}}
 .item p{{margin:4px 0 0;font-size:14px}}
 .item .pic{{flex:none;width:72px;height:96px;display:flex;align-items:center;justify-content:center;background:#0d0b09;border-radius:10px}}
 .item img.big{{max-width:68px;max-height:92px;object-fit:contain}}
+.chart{{margin:0}}.chart img{{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}}
 .top{{text-align:right;margin:10px 0 0;font-size:14px}}
 @media (max-width:600px){{.two{{grid-template-columns:1fr}}table.lv th{{width:92px}}.build{{padding:14px}}}}
 </style>
