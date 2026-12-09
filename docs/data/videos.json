@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-09T01:36+07:00",
+ "updated": "2026-12-09T11:47+07:00",
  "items": [
+  {
+   "id": "224dmrKNtL0",
+   "title": "PoE 2 Beginner Guide: How to Play Path of Exile 2 (Start to Endgame)",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=224dmrKNtL0",
+   "thumb": "https://i.ytimg.com/vi/224dmrKNtL0/mqdefault.jpg",
+   "published": "2026-12-09T06:58+07:00",
+   "tags": [],
+   "points": [
+    "The ULTIMATE Path of Exile 2 Beginner Guide for the 1.0 release.",
+    "This PoE2 guide covers everything from character creation to endgame maps, classes, skill gems, passive tree, crafting, trading, and…",
+    "Whether you're brand new or returning for 1.0, this is your easy start."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "QEvp2WAJMJQ",
+   "title": "Big patch, shadow prep - path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=QEvp2WAJMJQ",
+   "thumb": "https://i.ytimg.com/vi/QEvp2WAJMJQ/mqdefault.jpg",
+   "published": "2026-12-09T05:20+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "Dz3ZlcxhvNE",
+   "title": "Winners Vs. Losers of POE2 Full Release",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=Dz3ZlcxhvNE",
+   "thumb": "https://i.ytimg.com/vi/Dz3ZlcxhvNE/mqdefault.jpg",
+   "published": "2026-12-09T02:15+07:00",
+   "tags": [],
+   "points": [
+    "Zizaran reads the official Path of Exile 2 patch notes coming to POE2 in 1.0 full release with a summary of all the changes."
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "PV6xAvxGqXM",
    "title": "POE2 1.0 PATCH NOTES - My Full TLDR Summary",
@@ -30,20 +74,6 @@
     "🔴[LIVE] PoE 2 0.5.5 League Start!",
     "Grenade Gemling Build"
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "QEvp2WAJMJQ",
-   "title": "Big patch, shadow prep - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=QEvp2WAJMJQ",
-   "thumb": "https://i.ytimg.com/vi/QEvp2WAJMJQ/mqdefault.jpg",
-   "published": "2026-12-08T23:20+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -635,20 +665,6 @@
    "short": false
   },
   {
-   "id": "jRixBo8Y_bY",
-   "title": "Everything in Path of Exile 2 EXPLAINED! - Act 2",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=jRixBo8Y_bY",
-   "thumb": "https://i.ytimg.com/vi/jRixBo8Y_bY/mqdefault.jpg",
-   "published": "2026-11-30T23:00+07:00",
-   "tags": [],
-   "points": [
-    "Zizaran is back with Everything Explained, a series aimed at beginners explaining every single detail of Path of Exile 2 while playing."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "nFJzWtNeHSM",
    "title": "TRAPS SNEAK PEAK - PATH OF EXILE 2",
    "channel": "Ventrua",
@@ -719,22 +735,6 @@
    "tags": [
     "news"
    ],
-   "points": [
-    "Today I'll be checking out news about Path of Exile 2's full release coming on 11 December",
-    "🔴[LIVE] PoE 2 0.5.5 League Start!",
-    "Grenade Gemling Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "nPuABx-xw-k",
-   "title": "🔴[LIVE] PoE 2 - Checking Out New Info!",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=nPuABx-xw-k",
-   "thumb": "https://i.ytimg.com/vi/nPuABx-xw-k/mqdefault.jpg",
-   "published": "2026-11-25T02:26+07:00",
-   "tags": [],
    "points": [
     "Today I'll be checking out news about Path of Exile 2's full release coming on 11 December",
     "🔴[LIVE] PoE 2 0.5.5 League Start!",
