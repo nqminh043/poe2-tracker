@@ -44,6 +44,7 @@ BUILDS = [
             "Sustainable Practices: giảm sát thương nguyên tố từ 50% → <b>60%</b> Evasion. Running Assault: giảm phạt tốc chạy khi dùng skill 30% → <b>40%</b>.",
             "Glowswarm (Ring) hồi charge Mana Flask 0.17–0.25 → <b>0.3–0.5/giây</b>; thêm 35 node Flask mới ở vùng Ranger/Huntress trên cây passive.",
         ],
+        "chart": ["img/concoction-0.5-vs-1.0.png", "Sát thương gốc lv20 tăng khoảng 20% (480 → 576). Phần cộng thêm từ đồ tăng mạnh nhất: mỗi 100 \"Adds # to Attacks\" ở lv20 thành 408 thay vì 185, gấp khoảng 2,2 lần. Số ở lv1 và lv20 lấy từ patch notes, các level giữa là nội suy."],
         "level": [
             ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod là combo dọn quái dễ nhất cho Ranger. Lấy Flame Wall sớm: bắn tên xuyên tường lửa để có thêm sát thương lửa và bắt đầu đốt quái.", ["Lightning Arrow", "Lightning Rod", "Flame Wall"]],
             ["Act 2 → ascend lần 1", "Xong Trial of the Sekhemas (ascend lần 1) thì lấy Brew Concoction. Để trống weapon set II (tay không) và gắn Explosive Concoction vào set đó; set I vẫn cầm Bow nếu muốn dùng Lightning Arrow. Khi Concoction đủ mạnh thì bỏ hẳn Bow.", ["Explosive Concoction"]],
@@ -349,6 +350,15 @@ def chip(idx, name, sup=False):
             f'{img(idx, name)}<span>{e(name)}</span></a>')
 
 
+def chart_html(b) -> str:
+    if not b.get("chart"):
+        return ""
+    src, cap = b["chart"]
+    return (f'<h3>So sánh bản 0.5 và 1.0 theo level gem</h3><figure class="chart"><a href="{e(src)}" target="_blank" rel="noopener"><img src="{e(src)}" '
+            f'alt="Biểu đồ sát thương Explosive Concoction bản 0.5 so với 1.0 theo level gem" loading="lazy"></a>'
+            f'<figcaption class="meta">{e(cap)} Chạm vào ảnh để xem to.</figcaption></figure>')
+
+
 def render(idx) -> str:
     toc = "".join(f'<a href="#{b["id"]}">{e(b["name"].split(" (")[0])}</a>' for b in BUILDS)
     parts = []
@@ -379,6 +389,7 @@ def render(idx) -> str:
   <div class="card"><h4>👎 Điểm yếu</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['cons'])}</ul></div></div>
   <h3>Vì sao mạnh ở 1.0 <span class="tg f">Patch 1.0</span></h3>
   <ul class="facts">{"".join(f"<li>{x}</li>" for x in b['facts'])}</ul>
+{chart_html(b)}
   <h3>Lộ trình leveling <span class="tg g">Suy luận</span></h3>
   <table class="lv">{lv}</table>
   <h3>Skill gem &amp; support <span class="tg g">Suy luận</span></h3>
@@ -449,6 +460,7 @@ table.lv td{{padding:8px 0;border-bottom:1px solid var(--line)}}
 .item p{{margin:4px 0 0;font-size:14px}}
 .item .pic{{flex:none;width:72px;height:96px;display:flex;align-items:center;justify-content:center;background:#0d0b09;border-radius:10px}}
 .item img.big{{max-width:68px;max-height:92px;object-fit:contain}}
+.chart{{margin:0}}.chart img{{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}}
 .top{{text-align:right;margin:10px 0 0;font-size:14px}}
 @media (max-width:600px){{.two{{grid-template-columns:1fr}}table.lv th{{width:92px}}.build{{padding:14px}}}}
 </style>
