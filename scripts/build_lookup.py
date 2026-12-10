@@ -27,7 +27,7 @@ REPO = "PathOfBuildingCommunity/PathOfBuilding-PoE2"
 BRANCH = "dev"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/src/Data/"
 POB_DIR = os.environ.get("POB_DIR")
-FORMAT = 2  # tăng số này khi đổi cấu trúc dữ liệu, để Action làm lại file dù nguồn không đổi
+FORMAT = 3  # tăng số này khi đổi cấu trúc dữ liệu, để Action làm lại file dù nguồn không đổi
 
 # Danh sách dự phòng khi không đọc được danh sách file từ GitHub
 FALLBACK = {
@@ -273,7 +273,11 @@ def parse_bases(files: list[str]) -> list[dict]:
     for f in files:
         for m in re.finditer(r'itemBases\["([^"]+)"\] = \{(.*?)\n\}', fetch(f"Bases/{f}.lua"), re.S):
             name, body = m.groups()
-            if "hidden = true" in body or name in seen:
+            # Từ 10/12/2026 PoB dùng đường dẫn Metadata/... làm khoá, tên thật nằm ở trường name
+            nm = re.search(r'^\tname = "((?:[^"\\]|\\.)*)"', body, re.M)
+            if nm:
+                name = lua_str(nm.group(1))
+            if "hidden = true" in body or name in seen or "/" in name:
                 continue
             seen.add(name)
             typ = re.search(r'\btype = "([^"]+)"', body)

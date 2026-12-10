@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOOKUP = ROOT / "docs" / "data" / "lookup.json"
 OUT = ROOT / "docs" / "builds.html"
 
-UPDATED = "08/12/2026"
+UPDATED = "10/12/2026"
 PATCH = "https://pathofexile2.com/community/post/683"
 PATCH_DB = "https://poe2db.tw/us/Version_1.0.0"
 
@@ -31,6 +31,7 @@ def yt(q: str) -> str:
 BUILDS = [
     {
         "id": "concoction",
+        "review": "Nova Gaming (video tóm tắt patch 08/12) xếp Concoction Pathfinder vào nhóm thắng ngày đầu. Giữ nguyên ★4.",
         "name": "Explosive Concoction Pathfinder",
         "cls": "Ranger → Pathfinder",
         "tag": "Lửa · ném bình · không cầm vũ khí (được cầm Shield)",
@@ -82,10 +83,11 @@ BUILDS = [
     },
     {
         "id": "totem",
+        "review": "Hạ ★3 → ★2. Totem ở 1.0 bắt bạn tự trả mana và dùng chung cooldown, nên Nova Gaming và CrimsonCasts (09/12) đều chọn Shield Wall (Smith of Kitava) làm Warrior mở league, hạng S. Muốn chơi Warrior an toàn thì ưu tiên Shield Wall; mình sẽ viết hướng dẫn chi tiết khi có guide 1.0 thật.",
         "name": "Totem Warbringer",
         "cls": "Warrior → Warbringer",
         "tag": "Cận chiến · totem đánh thay · rất trâu",
-        "conf": 3,
+        "conf": 2,
         "pitch": "Cắm totem đập đất thay mình, đứng sau tường totem để chịu đòn. Lối chơi chậm nhưng an toàn, hợp người thích build trâu, ít chết.",
         "pros": ["Rất trâu: totem gánh 30% sát thương thay bạn (1.0)", "Đánh boss tốt, chỉ cần cắm totem rồi né", "Thêm 37 node totem mới trên cây passive (vùng Warrior/Druid)"],
         "cons": ["1.0: mỗi lần totem dùng skill, BẠN phải trả mana → phải lo mana", "Totem dùng chung cooldown với bạn (1.0)", "Dọn map chậm hơn các build tầm xa"],
@@ -130,6 +132,7 @@ BUILDS = [
     },
     {
         "id": "infernalist",
+        "review": "Nova Gaming xếp Infernalist vào nhóm thắng ngày đầu. Witch còn một lựa chọn chắc tay hơn: Lich dùng Essence Drain + Contagion (hạng A, nên mở league ngay). Giữ ★3 vì số liệu node mới chưa đủ.",
         "name": "Minion Infernalist",
         "cls": "Witch → Infernalist",
         "tag": "Triệu hồi · chó lửa + Demon Magus · ít bấm",
@@ -181,6 +184,7 @@ BUILDS = [
     },
     {
         "id": "poison",
+        "review": "Nova Gaming và CrimsonCasts (09/12) đều xếp poison bow Pathfinder hạng A (CrimsonCasts chọn Poisonburst Arrow). 1.0 bỏ các node % chance Poison khỏi cây passive: mây của Gas Arrow luôn gây Necrotic Poison nên ít bị ảnh hưởng. Giữ ★4.",
         "name": "Gas Arrow Poison (Pathfinder / Deadeye)",
         "cls": "Ranger → Pathfinder (hoặc Deadeye)",
         "tag": "Bow · mây độc · sát thương theo thời gian",
@@ -232,10 +236,11 @@ BUILDS = [
     },
     {
         "id": "invoker",
-        "name": "Elemental Invoker (Ice Strike / Falling Thunder)",
+        "review": "Đổi skill chính sang Glacial Cascade + Whirling Assault theo Nova Gaming và CrimsonCasts (hạng A, nhưng xếp \"chờ\": nên đợi người chơi thử vài ngày). Nâng ★2 → ★3.",
+        "name": "Elemental Invoker (Glacial Cascade / Whirling Assault)",
         "cls": "Monk → Invoker",
         "tag": "Quarterstaff · băng/sét · nhanh",
-        "conf": 2,
+        "conf": 3,
         "pitch": "Monk đánh băng/sét bằng Quarterstaff. Invoker được tăng 50% các bonus nguyên tố, nhưng 1.0 bỏ gần hết crit trên cây passive nên phải chơi theo hướng freeze/shock thay vì crit.",
         "pros": ["I am the Blizzard / I am the Thunder: 10% → 15% sát thương thành băng/sét thêm", "Unbound Avatar: 40% → 50% more sát thương nguyên tố", "Lối chơi nhanh, vui tay"],
         "cons": ["Crit gần như bị bỏ khỏi cây passive: build crit cũ yếu đi rõ", "...and Protect me from Harm giảm Evasion ít hơn (35% → 25%) nhưng thủ vẫn mỏng", "Cận chiến: cần tay tốt hơn 4 build kia"],
@@ -247,19 +252,18 @@ BUILDS = [
             "Bất lợi: gần như toàn bộ % crit chance bị bỏ khỏi cây passive.",
         ],
         "level": [
-            ["Act 1 (lv 1–12)", "Falling Thunder ngay từ đầu (gem cấp 1), kết hợp Tempest Bell khi có. Lấy Herald of Thunder hoặc Herald of Ice khi có Spirit.", ["Falling Thunder", "Tempest Bell"]],
-            ["Act 2–3", "Có gem cấp 5 thì lấy Ice Strike làm skill chính (băng) hoặc Tempest Flurry (sét). Ascend 1 lấy I am the Blizzard / Thunder.", ["Ice Strike", "Tempest Flurry", "Herald of Ice"]],
-            ["Act 4 → hết campaign", "Thêm Charged Staff cho boss, Hand of Chayula để di chuyển. Ascend 2 lấy Unbound Avatar (node ...and I Shall Rage).", ["Charged Staff", "Hand of Chayula"]],
+            ["Act 1 (lv 1–12)", "Glacial Cascade ngay từ đầu (gem cấp 1, 1.0 thêm 20% more Area) để dọn quái, Falling Thunder cho boss. Lấy Herald of Thunder hoặc Herald of Ice khi có Spirit.", ["Glacial Cascade", "Falling Thunder"]],
+            ["Act 2–3", "Giữ Glacial Cascade làm skill chính. Ascend 1 lấy I am the Blizzard (băng). Thêm Herald of Ice khi có Spirit.", ["Glacial Cascade", "Herald of Ice"]],
+            ["Act 4 → hết campaign", "Có gem cấp 11 thì lấy Whirling Assault: vừa xoay vừa lướt qua quái, dùng để di chuyển và đánh pack. Thêm Charged Staff cho boss. Ascend 2 lấy Unbound Avatar (node ...and I Shall Rage).", ["Whirling Assault", "Charged Staff"]],
             ["Endgame", "Đủ Spirit thì chạy Herald of Ice + Herald of Thunder. Gom Evasion + Energy Shield và Ghost Dance để sống.", ["Ghost Dance"]],
         ],
         "gems": [
-            ["Skill chính", "Ice Strike", ["Cold Penetration", "Ice Bite", "Elemental Focus", "Momentum", "Rapid Attacks"], "Bản sét: đổi Ice Strike → Tempest Flurry và Cold Penetration → Lightning Penetration."],
+            ["Skill chính", "Glacial Cascade", ["Cold Penetration", "Ice Bite", "Elemental Focus", "Magnified Area", "Rapid Attacks"], "Dọn map theo đường thẳng; đòn cuối gây thêm sát thương lên quái bị Freeze."],
+            ["Di chuyển + pack", "Whirling Assault", ["Cold Penetration", "Momentum"], "Lướt xoay qua quái. 1.0: thời gian mỗi đòn 1s → 1.5s."],
             ["Boss", "Falling Thunder", ["Lightning Penetration"], "Tiêu Power Charge bắn đạn sét, 1.0 tăng Shock."],
-            ["Boss", "Tempest Bell", [], "Đặt chuông rồi đánh vào chuông."],
-            ["Buff (Spirit)", "Herald of Ice", [], "Quái bị đóng băng chết thì nổ lan."],
+                        ["Buff (Spirit)", "Herald of Ice", [], "Quái bị đóng băng chết thì nổ lan."],
             ["Buff (Spirit)", "Herald of Thunder", [], "Đánh trúng quái bị Shock gọi sét."],
-            ["Di chuyển", "Hand of Chayula", [], "1.0: 20% sát thương thành chaos thêm."],
-        ],
+                    ],
         "asc": [
             ["I am the Blizzard... (hoặc I am the Thunder...)", "15% sát thương thành băng/sét thêm (ascend 1).", False],
             ["...and I Shall Rage", "Mở Unbound Avatar, 1.0 tăng lên 50% more.", False],
@@ -286,6 +290,7 @@ GENERAL = [
     "1.0 thêm Act 5–6, nên thời điểm làm Trial (ascend) có thể lệch so với bản 0.5. Ghi \"Act X\" ở dưới chỉ là mốc tương đối.",
     "Support gem nay có cấp (I, II, III). Tên dưới đây ghi không kèm số: lấy bản cao nhất bạn có.",
     "Thay đổi chung cần nhớ: bỏ gần hết % crit chance trên cây passive; totem bắt người chơi trả chi phí; poison gốc 4 giây; 6 ô charm.",
+    "<b>Rà soát 10/12:</b> đối chiếu với tier list của CrimsonCasts và video Nova Gaming (09/12), tổng hợp tại <a href=\"https://poe2.evergamer.com/best-1-0-starter-build-for-each-class-as-of-dec-9-2026\" target=\"_blank\" rel=\"noopener\">evergamer</a>. Hạ Totem Warbringer, đổi skill Invoker; 3 build còn lại giữ nguyên. Class mới (Knight Squire, Infiltrator Freezing Trap) nên chờ vài ngày sau khi mở league.",
     "<b>PoB:</b> chưa có file PoB cho 1.0 (Path of Building cập nhật sau khi league mở). Bấm vào các guide Maxroll ở cuối mỗi build để mở planner/PoB bản 0.5 làm khung, rồi chỉnh theo thay đổi ở đây.",
 ]
 
@@ -384,6 +389,7 @@ def render(idx) -> str:
 <section class="build" id="{b['id']}">
   <h2>{e(b['name'])}</h2>
   <p class="cls">{e(b['cls'])} · <span class="meta">{e(b['tag'])}</span> · <span class="stars" title="Độ chắc chắn của dự đoán">{stars}</span></p>
+  {f'<p class="review">🔄 {e(b["review"])}</p>' if b.get("review") else ""}
   <p>{e(b['pitch'])}</p>
   <div class="two"><div class="card"><h4>👍 Điểm mạnh</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['pros'])}</ul></div>
   <div class="card"><h4>👎 Điểm yếu</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['cons'])}</ul></div></div>
@@ -461,6 +467,7 @@ table.lv td{{padding:8px 0;border-bottom:1px solid var(--line)}}
 .item .pic{{flex:none;width:72px;height:96px;display:flex;align-items:center;justify-content:center;background:#0d0b09;border-radius:10px}}
 .item img.big{{max-width:68px;max-height:92px;object-fit:contain}}
 .chart{{margin:0}}.chart img{{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}}
+.review{{background:var(--accent-soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;font-size:14px}}
 .top{{text-align:right;margin:10px 0 0;font-size:14px}}
 @media (max-width:600px){{.two{{grid-template-columns:1fr}}table.lv th{{width:92px}}.build{{padding:14px}}}}
 </style>
