@@ -1,6 +1,65 @@
 {
- "updated": "2026-12-10T04:09+07:00",
+ "updated": "2026-12-10T16:44+07:00",
  "items": [
+  {
+   "id": "OBQQ1RGUwNs",
+   "title": "Ice Shot Deadeye Survived 1.0, Updated League Starter Guide - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=OBQQ1RGUwNs",
+   "thumb": "https://i.ytimg.com/vi/OBQQ1RGUwNs/mqdefault.jpg",
+   "published": "2026-12-10T11:00+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "Opt4v95XbkI",
+   "title": "Duelist/assassin revealed, TGA later (drops on twitch) - Path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=Opt4v95XbkI",
+   "thumb": "https://i.ytimg.com/vi/Opt4v95XbkI/mqdefault.jpg",
+   "published": "2026-12-10T10:19+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "UMpsJzaxMOE",
+   "title": "warframe - #ad  path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=UMpsJzaxMOE",
+   "thumb": "https://i.ytimg.com/vi/UMpsJzaxMOE/mqdefault.jpg",
+   "published": "2026-12-10T10:11+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "qxH1Yp_a9Vw",
+   "title": "My PoE 2 Shadow Leaguestart Plans for Patch 1.0 | Path of Exile 2",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=qxH1Yp_a9Vw",
+   "thumb": "https://i.ytimg.com/vi/qxH1Yp_a9Vw/mqdefault.jpg",
+   "published": "2026-12-10T09:22+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "My PoE2 Shadow Leaguestart Build Guide for Patch 1.0!",
+    "This is the full plan for my Shadow Trapper Starter.",
+    "Planner is a placeholder for now and will be updated 3 hours before leaguestart once the datamine is done!"
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "eC0ovzdqrcY",
    "title": "How to Level Infernalist Witch Minions in Path of Exile 2",
@@ -71,7 +130,7 @@
   },
   {
    "id": "Ujnxr6nRdKA",
-   "title": "PoE 2 - Is Poison Blade Vortex Back?? | My League Start Shadow Build Plan",
+   "title": "PoE 2 - Everyone Is Sleeping on Assassin League Start Builds",
    "channel": "Lolcohol",
    "url": "https://www.youtube.com/watch?v=Ujnxr6nRdKA",
    "thumb": "https://i.ytimg.com/vi/Ujnxr6nRdKA/mqdefault.jpg",
@@ -164,20 +223,6 @@
    "points": [
     "Overview of my plans, thoughts, and tips and tricks on starting as Shadow/Traps for the 1.0 Launch of PoE2!"
    ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "UMpsJzaxMOE",
-   "title": "League start tier list today, shadow prep - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=UMpsJzaxMOE",
-   "thumb": "https://i.ytimg.com/vi/UMpsJzaxMOE/mqdefault.jpg",
-   "published": "2026-12-09T14:36+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
    "level": "new",
    "short": false
   },
@@ -587,18 +632,6 @@
    "short": false
   },
   {
-   "id": "ggin-Bqb4Bg",
-   "title": "Why You Should Play Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=ggin-Bqb4Bg",
-   "thumb": "https://i.ytimg.com/vi/ggin-Bqb4Bg/mqdefault.jpg",
-   "published": "2026-12-04T23:13+07:00",
-   "tags": [],
-   "points": [],
-   "level": "adv",
-   "short": false
-  },
-  {
    "id": "2XhmMSv-gcw",
    "title": "This CHANGES Levelling Completely in PoE 2 1.0",
    "channel": "GhazzyTV",
@@ -606,35 +639,6 @@
    "thumb": "https://i.ytimg.com/vi/2XhmMSv-gcw/mqdefault.jpg",
    "published": "2026-12-04T18:39+07:00",
    "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "W9ItHPYdN_A",
-   "title": "PoE2 Assassin Nodes Leaked - Is This Ascendancy Any Good?",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=W9ItHPYdN_A",
-   "thumb": "https://i.ytimg.com/vi/W9ItHPYdN_A/mqdefault.jpg",
-   "published": "2026-12-04T04:35+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "gNF16gfxu8s",
-   "title": "Shadow Ascendancy Revealed, The best Defense in The Game? - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=gNF16gfxu8s",
-   "thumb": "https://i.ytimg.com/vi/gNF16gfxu8s/mqdefault.jpg",
-   "published": "2026-12-03T23:19+07:00",
-   "tags": [
-    "build",
     "news"
    ],
    "points": [],
