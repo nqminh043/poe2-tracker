@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-10T16:44+07:00",
+ "updated": "2026-12-10T22:29+07:00",
  "items": [
+  {
+   "id": "v_U4k9koKrc",
+   "title": "100 PoE 2 Tips and Tricks | Beginner to Advanced",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=v_U4k9koKrc",
+   "thumb": "https://i.ytimg.com/vi/v_U4k9koKrc/mqdefault.jpg",
+   "published": "2026-12-10T20:28+07:00",
+   "tags": [],
+   "points": [
+    "100x PoE2 Tips and Tricks for both Beginners and Veterans of Path of Exile 2.",
+    "Full Beginner Series",
+    "Classes Guide: COMING SOON"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "isK6eCuvIgc",
+   "title": "Lightning Arrow Deadeye Got Buffed, Updated 1.0 Leveling & Endgame Guide - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=isK6eCuvIgc",
+   "thumb": "https://i.ytimg.com/vi/isK6eCuvIgc/mqdefault.jpg",
+   "published": "2026-12-10T20:26+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "adv",
+   "short": false
+  },
   {
    "id": "OBQQ1RGUwNs",
    "title": "Ice Shot Deadeye Survived 1.0, Updated League Starter Guide - Path of Exile 2",
@@ -198,7 +228,7 @@
   },
   {
    "id": "DCSBozK8pJA",
-   "title": "The Best Tools & Websites for 1.0 - Path of Exile 2",
+   "title": "6 Free Tools Every PoE 2 Player Needs in 1.0",
    "channel": "Fubgun",
    "url": "https://www.youtube.com/watch?v=DCSBozK8pJA",
    "thumb": "https://i.ytimg.com/vi/DCSBozK8pJA/mqdefault.jpg",
@@ -574,20 +604,6 @@
    "short": false
   },
   {
-   "id": "UdELrSjoNU0",
-   "title": "Shadow/duelist gameplay, patch notes delayed - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=UdELrSjoNU0",
-   "thumb": "https://i.ytimg.com/vi/UdELrSjoNU0/mqdefault.jpg",
-   "published": "2026-12-05T06:32+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "VSjfiWedUM8",
    "title": "Will this be as OP as he says in PoE2 1.0?",
    "channel": "GhazzyTV",
@@ -613,36 +629,6 @@
     "Zizaran watches an interview with Jonathan Rogers about Path of Exile 2.0 full release."
    ],
    "level": "adv",
-   "short": false
-  },
-  {
-   "id": "SpKh3Ug400Q",
-   "title": "Down Bad for the Dead - PoE2 Parody Music Video",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=SpKh3Ug400Q",
-   "thumb": "https://i.ytimg.com/vi/SpKh3Ug400Q/mqdefault.jpg",
-   "published": "2026-12-05T00:00+07:00",
-   "tags": [],
-   "points": [
-    "Thank you so much for watching, this is the highest effort shitpost I've ever done so far.",
-    "A big disclaimer that is very important to note.",
-    "I filmed and produced everything myself, including writing the song lyrics."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "2XhmMSv-gcw",
-   "title": "This CHANGES Levelling Completely in PoE 2 1.0",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=2XhmMSv-gcw",
-   "thumb": "https://i.ytimg.com/vi/2XhmMSv-gcw/mqdefault.jpg",
-   "published": "2026-12-04T18:39+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
