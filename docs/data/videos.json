@@ -1,6 +1,95 @@
 {
- "updated": "2026-12-10T22:29+07:00",
+ "updated": "2026-12-11T12:55+07:00",
  "items": [
+  {
+   "id": "Opt4v95XbkI",
+   "title": "Duelist/assassin revealed, TGA later (drops on twitch) - Path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=Opt4v95XbkI",
+   "thumb": "https://i.ytimg.com/vi/Opt4v95XbkI/mqdefault.jpg",
+   "published": "2026-12-11T08:22+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "SPB5PreWJH8",
+   "title": "PoE2 just dropped a CINEMATIC SHORT FILM",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=SPB5PreWJH8",
+   "thumb": "https://i.ytimg.com/vi/SPB5PreWJH8/mqdefault.jpg",
+   "published": "2026-12-11T06:28+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "gc3ugQw2Xkw",
+   "title": "My Minion Build Tierlist for Path of Exile 2 Launch",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=gc3ugQw2Xkw",
+   "thumb": "https://i.ytimg.com/vi/gc3ugQw2Xkw/mqdefault.jpg",
+   "published": "2026-12-11T06:00+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "fJQnG0HP9vQ",
+   "title": "1.0 League Start Tier List, Going over The Best Starters - Path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=fJQnG0HP9vQ",
+   "thumb": "https://i.ytimg.com/vi/fJQnG0HP9vQ/mqdefault.jpg",
+   "published": "2026-12-11T04:17+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "Q4wV9D02f1w",
+   "title": "This Ascendancy has INSANE CAPABILITIES in PoE2 1.0",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=Q4wV9D02f1w",
+   "thumb": "https://i.ytimg.com/vi/Q4wV9D02f1w/mqdefault.jpg",
+   "published": "2026-12-11T03:04+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "yiwegiykosI",
+   "title": "Goratha's PoE2 1.0 League Start Plans - Infiltrator Shadow Traps & Impale Combos",
+   "channel": "Goratha",
+   "url": "https://www.youtube.com/watch?v=yiwegiykosI",
+   "thumb": "https://i.ytimg.com/vi/yiwegiykosI/mqdefault.jpg",
+   "published": "2026-12-11T00:30+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [
+    "This is my league start plan for the Shadow in PoE2 1.0.",
+    "My first character is going Infiltrator with Traps.",
+    "There's no passive tree out yet so this isn't a finished build."
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "v_U4k9koKrc",
    "title": "100 PoE 2 Tips and Tricks | Beginner to Advanced",
@@ -40,20 +129,6 @@
    "published": "2026-12-10T11:00+07:00",
    "tags": [
     "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "Opt4v95XbkI",
-   "title": "Duelist/assassin revealed, TGA later (drops on twitch) - Path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=Opt4v95XbkI",
-   "thumb": "https://i.ytimg.com/vi/Opt4v95XbkI/mqdefault.jpg",
-   "published": "2026-12-10T10:19+07:00",
-   "tags": [
     "news"
    ],
    "points": [],
@@ -258,12 +333,13 @@
   },
   {
    "id": "NqopSENIwiQ",
-   "title": "Goratha's Poison Bow Acolyte of Chayula UPDATED for PoE2 1.0 - Big Buffs, Big Changes",
+   "title": "PoE2 1.0 League Starter - Acolyte of Chayula Got BUFFED, Poison Bow is BACK",
    "channel": "Goratha",
    "url": "https://www.youtube.com/watch?v=NqopSENIwiQ",
    "thumb": "https://i.ytimg.com/vi/NqopSENIwiQ/mqdefault.jpg",
    "published": "2026-12-09T13:21+07:00",
    "tags": [
+    "build",
     "news"
    ],
    "points": [
@@ -271,7 +347,7 @@
     "Acolyte of Chayula is getting a few big buffs, and chaos bow skills and poison in general got a bit stronger too, so overall this is…",
     "The two changes that hurt are the bleed chance supports getting removed, which breaks the old Herald of Blood interaction, and crit…"
    ],
-   "level": "mid",
+   "level": "new",
    "short": false
   },
   {
@@ -562,18 +638,6 @@
    "short": false
   },
   {
-   "id": "OmODN-JWR_g",
-   "title": "One Shot bosses, Sorc Campaign run - Coached by @GuyThatDies - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=OmODN-JWR_g",
-   "thumb": "https://i.ytimg.com/vi/OmODN-JWR_g/mqdefault.jpg",
-   "published": "2026-12-06T00:47+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "w5qw8W8lkuk",
    "title": "My predictions for the upcoming Path of Exile 2 patch notes",
    "channel": "Zizaran",
@@ -586,34 +650,6 @@
    "points": [
     "Zizaran shares his predictions regarding the Path of Exile 2 1.0 patch notes, coming December 7th."
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "0NfKYaSj8pY",
-   "title": "Is this Ascendancy REALLY INSANE for League Start in PoE2?",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=0NfKYaSj8pY",
-   "thumb": "https://i.ytimg.com/vi/0NfKYaSj8pY/mqdefault.jpg",
-   "published": "2026-12-05T19:49+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "VSjfiWedUM8",
-   "title": "Will this be as OP as he says in PoE2 1.0?",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=VSjfiWedUM8",
-   "thumb": "https://i.ytimg.com/vi/VSjfiWedUM8/mqdefault.jpg",
-   "published": "2026-12-05T05:39+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -641,23 +677,6 @@
    "tags": [],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "Uw7D54ez4yc",
-   "title": "Watch this before you waste money on POE2 Stash Tabs.",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=Uw7D54ez4yc",
-   "thumb": "https://i.ytimg.com/vi/Uw7D54ez4yc/mqdefault.jpg",
-   "published": "2026-12-03T08:13+07:00",
-   "tags": [
-    "farm"
-   ],
-   "points": [
-    "Zizaran shares his overview of Stash Tabs in Path of Exile 2.",
-    "This guide will explain which tabs to buy and how to save money in POE2."
-   ],
-   "level": "new",
    "short": false
   },
   {
@@ -796,37 +815,6 @@
     "Watch this video and don't make the biggest beginner mistakes in Path of Exile 2!"
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "3ZkSOgvr2bs",
-   "title": "GGG Let Me Play Shadow in PoE 2 - And I Loved It",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=3ZkSOgvr2bs",
-   "thumb": "https://i.ytimg.com/vi/3ZkSOgvr2bs/mqdefault.jpg",
-   "published": "2026-11-27T10:31+07:00",
-   "tags": [],
-   "points": [
-    "I got to try a Path of Exile 2 Shadow Trap Build.",
-    "In this video i go over everything I've learned from my few hours of playtime."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "b3jyDr6xlmQ",
-   "title": "🔴[LIVE] PoE 2 - Campaign Practice - Newbies Welcome!",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=b3jyDr6xlmQ",
-   "thumb": "https://i.ytimg.com/vi/b3jyDr6xlmQ/mqdefault.jpg",
-   "published": "2026-11-27T02:39+07:00",
-   "tags": [],
-   "points": [
-    "Today I'll be checking out news about Path of Exile 2's full release coming on 11 December",
-    "🔴[LIVE] PoE 2 0.5.5 League Start!",
-    "Grenade Gemling Build"
-   ],
-   "level": "mid",
    "short": false
   }
  ]
