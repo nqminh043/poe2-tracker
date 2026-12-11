@@ -1,6 +1,12 @@
 {
- "default": "standard",
+ "default": "season",
  "list": [
+  {
+   "slug": "season",
+   "id": "Conquerors of Wraeclast",
+   "label": "Conquerors of Wraeclast",
+   "note": "league mùa hiện tại"
+  },
   {
    "slug": "standard",
    "id": "Standard",
