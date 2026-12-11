@@ -54,8 +54,13 @@ def main() -> int:
     nodes = {}
     for k in keep:
         v = src[k]
+        stats = [clean(s) for s in v.get("stats", [])]
+        for ve in v.get("variantEffects", []) or []:
+            # node chọn 1 trong nhiều (vd Brew Concoction): ghi từng lựa chọn
+            stats.append("Lựa chọn: " + " / ".join(clean(s) for s in ve.get("stats", [])))
+        # [x, y, loại, tên, chỉ số, ascendancy, mã GGG dùng cho file .build]
         nodes[k] = [round(v["x"]), round(v["y"]), kind(v), v.get("name", ""),
-                    [clean(s) for s in v.get("stats", [])], v.get("ascendancyId", "")]
+                    stats, v.get("ascendancyId", ""), v.get("id", "")]
     edges = []
     for k in keep:
         for o in src[k].get("out", []):

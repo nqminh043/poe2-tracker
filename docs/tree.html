@@ -50,6 +50,8 @@ ol li .pts{color:var(--muted);font-size:12px}
   <select id="bsel"></select>
   <p class="meta" id="bnote"></p>
   <div id="tot"></div>
+  <button id="dl" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:#111;font-weight:700;cursor:pointer">⬇ Tải file .build (Build Planner trong game)</button>
+  <p class="meta">Chép file vào <code>Documents/My Games/Path of Exile 2/BuildPlanner</code>, vào game mở Build Planner là thấy cây tô sẵn.</p>
   <input id="q" type="search" placeholder="Tìm node (vd: Flask, Fire Penetration)…">
   <p class="meta">Kéo để di chuyển, cuộn hoặc chụm 2 ngón để phóng to. Bấm node để xem chỉ số. Bấm tên giai đoạn để ẩn/hiện. Bấm tên notable bên dưới để nhảy tới.</p>
   <div id="list"></div>
@@ -153,6 +155,12 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Ma
 document.getElementById('zi').onclick=()=>zoomAt(cv.width/dpr/2,cv.height/dpr/2,1.4);
 document.getElementById('zo').onclick=()=>zoomAt(cv.width/dpr/2,cv.height/dpr/2,1/1.4);
 document.getElementById('zf').onclick=fit;
+document.getElementById('dl').onclick=()=>{
+  let asc='';const ps=[];
+  B.stages.forEach(s=>s.nodes.forEach(n=>{const v=T.nodes[n];if(!v||v[2]==5||v[2]==6||!v[6])return;if(v[5])asc=asc||v[5];ps.push(v[6])}));
+  const o={name:B.name,author:'PoE 2 Tracker',link:location.href,description:(B.note||'')+' Thứ tự lấy node xem tại '+location.href,ascendancy:asc||undefined,passives:ps};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+  a.download=B.name.replace(/[^\w\- ]+/g,'').trim().replace(/ +/g,'_')+'.build';document.body.appendChild(a);a.click();a.remove()};
 </script>
 </body>
 </html>
