@@ -44,6 +44,7 @@ BUILDS = [
             "Sustainable Practices: giảm sát thương nguyên tố từ 50% → <b>60%</b> Evasion. Running Assault: giảm phạt tốc chạy khi dùng skill 30% → <b>40%</b>.",
             "Glowswarm (Ring) hồi charge Mana Flask 0.17–0.25 → <b>0.3–0.5/giây</b>; thêm 35 node Flask mới ở vùng Ranger/Huntress trên cây passive.",
         ],
+        "tree": "concoction",
         "chart": ["img/concoction-0.5-vs-1.0.png", "Sát thương gốc lv20 tăng khoảng 20% (480 → 576). Phần cộng thêm từ đồ tăng mạnh nhất: mỗi 100 \"Adds # to Attacks\" ở lv20 thành 408 thay vì 185, gấp khoảng 2,2 lần. Số ở lv1 và lv20 lấy từ patch notes, các level giữa là nội suy."],
         "level": [
             ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod là combo dọn quái dễ nhất cho Ranger. Lấy Flame Wall sớm: bắn tên xuyên tường lửa để có thêm sát thương lửa và bắt đầu đốt quái.", ["Lightning Arrow", "Lightning Rod", "Flame Wall"]],
@@ -359,6 +360,13 @@ def chart_html(b) -> str:
             f'<figcaption class="meta">{e(cap)} Chạm vào ảnh để xem to.</figcaption></figure>')
 
 
+def tree_html(b) -> str:
+    if not b.get("tree"):
+        return ""
+    return (f'<h3>Cây passive 1.0 <span class="tg g">Suy luận</span></h3><p><a class="chip" href="tree.html?b={e(b["tree"])}">🌳 Xem cây passive trực tiếp</a> '
+            f'<span class="meta">Bấm từng node để xem chỉ số, có thứ tự lấy node theo giai đoạn.</span></p>')
+
+
 def render(idx) -> str:
     toc = "".join(f'<a href="#{b["id"]}">{e(b["name"].split(" (")[0])}</a>' for b in BUILDS)
     parts = []
@@ -390,6 +398,7 @@ def render(idx) -> str:
   <h3>Vì sao mạnh ở 1.0 <span class="tg f">Patch 1.0</span></h3>
   <ul class="facts">{"".join(f"<li>{x}</li>" for x in b['facts'])}</ul>
 {chart_html(b)}
+{tree_html(b)}
   <h3>Lộ trình leveling <span class="tg g">Suy luận</span></h3>
   <table class="lv">{lv}</table>
   <h3>Skill gem &amp; support <span class="tg g">Suy luận</span></h3>

@@ -42,6 +42,9 @@ jobs:
       - name: Cập nhật loot filter NeverSink
         if: always()
         run: python scripts/update_filters.py
+      - name: Cập nhật cây passive (file chính thức GGG) cho trang tree.html
+        if: always()
+        run: python scripts/build_tree.py
       - name: Lưu dữ liệu mới
         if: always()
         run: |
