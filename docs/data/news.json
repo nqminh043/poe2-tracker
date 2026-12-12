@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:38+07:00",
+ "updated": "2026-12-12T21:52+07:00",
  "items": [
   {
    "source": "Tin chính thức PoE 2 (Steam)",
@@ -16,12 +16,23 @@
   },
   {
    "source": "IGN",
-   "title": "Path of Exile 2 Review So Far",
+   "title": "Path of Exile 2 1.0 Review So Far",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fZWh5N09wS3h3V3lLUzNnTnFJeV91NG5oRFFUbEZhMjRXM0ZiZ3M4amNROWp4NkVubl8wWE9paF9qYlFTT2lUWTdKS3V4VkxzV192Qk42VTlwblA3X1plRg?oc=5",
    "date": "2026-12-12T04:37+07:00",
    "points": [],
-   "tags": [],
+   "tags": [
+    "news"
+   ],
    "level": "mid"
+  },
+  {
+   "source": "Polygon",
+   "title": "25 beginner's tips to help you thrive in Path of Exile 2",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXMTFLa01sbkpKNXFsYjd4OGNlYnZHUmFuaFgtaF9CZUZwVHRsQU83U2JZQUNfeEhWRnRVaFFwaWw3RHFGSFdfWmhvYk81RDJSc2h4anI5NTdHUVBxclh3OEgxNjVoOHh1MTFZMzRlSkM1dDZGb3ItOWJrRkd1dw?oc=5",
+   "date": "2026-12-12T02:01+07:00",
+   "points": [],
+   "tags": [],
+   "level": "new"
   },
   {
    "source": "IGN",
@@ -190,17 +201,6 @@
    "title": "Path of Exile 2's 1.0 patch notes are 36,000 words long: Here's what you need to know before launch",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSlNjX1JiTTB4UXdtYmtmZjBQMmRVcWFxM1pFbEU1dkdFcUdwelFMekVNR096T1J1U2xzeDltbVR0RzZsR1R2LU5CT1ZudWF1ellLQ1Bma1lWTFZMSU9IYnNTLWxlXzRsUFJvdUlQb3lOeVM2TlB5VDc3Nnl0aUpXZFc0ZHo2RjJpeW1KWF9fdkFtN1ZrTTdWYmtySTE4V1FwaUY3Rjd3eXc0SFhwQ29JN3BPNGZUU0VhOGNmakNCU0hvRkVsNUZFTmxfYw?oc=5",
    "date": "2026-12-09T04:46+07:00",
-   "points": [],
-   "tags": [
-    "news"
-   ],
-   "level": "mid"
-  },
-  {
-   "source": "IGN",
-   "title": "PoE 2 1.0 Release Date and Patch Notes",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNazBpUjJCdEE5NGx1eGNkY2hkMGZqTGdxRmg1VTZaNThsVlJQbExJNjhEbFFOYTNCVnp6RGoyRV9wRWZGY1U2RGRNcnRKSVlkM0NJS1hGMWZFeWlsUnA1RjdqYWNmTms0SW5RRHRrLWRmNl9rcF9VODgwM0tTSUlFdEtNVnJkMVk?oc=5",
-   "date": "2026-12-08T20:32+07:00",
    "points": [],
    "tags": [
     "news"

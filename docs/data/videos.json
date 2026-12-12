@@ -1,6 +1,148 @@
 {
- "updated": "2026-12-12T06:38+07:00",
+ "updated": "2026-12-12T21:52+07:00",
  "items": [
+  {
+   "id": "zk3FPfCBkfs",
+   "title": "Goratha's Day 1 Infiltrator Trapper - SHRAPNEL TRAP & DART TRAPS ARE CRAZY! | PoE2 1.0",
+   "channel": "Goratha",
+   "url": "https://www.youtube.com/watch?v=zk3FPfCBkfs",
+   "thumb": "https://i.ytimg.com/vi/zk3FPfCBkfs/mqdefault.jpg",
+   "published": "2026-12-12T21:45+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Day 1 update on the Infiltrator Trap Shadow.",
+    "Shrapnel Trap ended up being the big winner so far, it's doing a lot more of the work than I expected going in.",
+    "For clear I'm using Dart Traps from the first Ascendancy node linked to Chain and Bursting Plague."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "3z3VySzHt-U",
+   "title": "Deleting Bosses After Nerfs But... | Day 1 Shadow Traps Update - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=3z3VySzHt-U",
+   "thumb": "https://i.ytimg.com/vi/3z3VySzHt-U/mqdefault.jpg",
+   "published": "2026-12-12T19:36+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "1JzZtQv31sE",
+   "title": "How I Leveled Infernalist in EVERY ACT in PoE2 Campaign",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=1JzZtQv31sE",
+   "thumb": "https://i.ytimg.com/vi/1JzZtQv31sE/mqdefault.jpg",
+   "published": "2026-12-12T18:18+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "rCDNRUMayNo",
+   "title": "You can craft INSANE Jewels even in the Campaign in PoE2",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=rCDNRUMayNo",
+   "thumb": "https://i.ytimg.com/vi/rCDNRUMayNo/mqdefault.jpg",
+   "published": "2026-12-12T17:15+07:00",
+   "tags": [
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "5vmRIh1ao8s",
+   "title": "CHONK WAS BAD, NOW GOOD AGAIN | Act 4 Recap | PoE2 1.0 Release",
+   "channel": "Ventrua",
+   "url": "https://www.youtube.com/watch?v=5vmRIh1ao8s",
+   "thumb": "https://i.ytimg.com/vi/5vmRIh1ao8s/mqdefault.jpg",
+   "published": "2026-12-12T17:00+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Quick Recap for CHONK Traps through Act 4."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "-ve6SfF8xhQ",
+   "title": "1.0 Launch, shadow league start !guide - Path of exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=-ve6SfF8xhQ",
+   "thumb": "https://i.ytimg.com/vi/-ve6SfF8xhQ/mqdefault.jpg",
+   "published": "2026-12-12T15:44+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "LymD6s_eIv4",
+   "title": "🔴[LIVE] PoE 2 FULL LAUNCH! League Start Day 1.5",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=LymD6s_eIv4",
+   "thumb": "https://i.ytimg.com/vi/LymD6s_eIv4/mqdefault.jpg",
+   "published": "2026-12-12T13:53+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "🔴[LIVE] PoE 2 FULL LAUNCH!"
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "1id_FQwJDVQ",
+   "title": "[LIVE] 24/7 SUBATHON - PoE 2, 1.0 LAUNCH - MINIONS 4 LYF |  !Merch",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=1id_FQwJDVQ",
+   "thumb": "https://i.ytimg.com/vi/1id_FQwJDVQ/mqdefault.jpg",
+   "published": "2026-12-12T08:55+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
+    "💗 BIG THANKS TO MY EDITOR!"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "lU0STkwqNNU",
+   "title": "🔴[LIVE] PoE 2 FULL LAUNCH! League Start Day 1",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=lU0STkwqNNU",
+   "thumb": "https://i.ytimg.com/vi/lU0STkwqNNU/mqdefault.jpg",
+   "published": "2026-12-12T07:04+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "🔴[LIVE] PoE 2 FULL LAUNCH!"
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "0hkqlVbaMS8",
    "title": "CHONK Traps feels pretty good | Act 1 Recap | PoE2 1.0 Release",
@@ -80,24 +222,6 @@
    "short": false
   },
   {
-   "id": "lU0STkwqNNU",
-   "title": "🔴[LIVE] PoE 2 FULL LAUNCH! League Start Day 1",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=lU0STkwqNNU",
-   "thumb": "https://i.ytimg.com/vi/lU0STkwqNNU/mqdefault.jpg",
-   "published": "2026-12-11T19:43+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "🔴[LIVE] PoE 2 FULL LAUNCH!"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "ff7aNh0x_ts",
    "title": "🟪 24/7 SUBATHON! 🟪 POE 2 LAUNCH! 🟪",
    "channel": "Zizaran",
@@ -116,21 +240,6 @@
    "url": "https://www.youtube.com/watch?v=62nep7UI0Ro",
    "thumb": "https://i.ytimg.com/vi/62nep7UI0Ro/mqdefault.jpg",
    "published": "2026-12-11T18:45+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "-ve6SfF8xhQ",
-   "title": "1.0 Launch, shadow league start !guide - Path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=-ve6SfF8xhQ",
-   "thumb": "https://i.ytimg.com/vi/-ve6SfF8xhQ/mqdefault.jpg",
-   "published": "2026-12-11T15:02+07:00",
    "tags": [
     "build",
     "news"
@@ -194,23 +303,6 @@
     "build"
    ],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "YSxW9Bb3vCk",
-   "title": "[LIVE] 24/7 SUBATHON - PoE 2, 1.0 LAUNCH - MINIONS 4 LYF |  !Merch",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=YSxW9Bb3vCk",
-   "thumb": "https://i.ytimg.com/vi/YSxW9Bb3vCk/mqdefault.jpg",
-   "published": "2026-12-11T04:56+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
-    "💗 BIG THANKS TO MY EDITOR!"
-   ],
    "level": "mid",
    "short": false
   },
@@ -676,18 +768,6 @@
    "short": false
   },
   {
-   "id": "LdZppajzllA",
-   "title": "Shadow trap leveling is looking insane - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=LdZppajzllA",
-   "thumb": "https://i.ytimg.com/vi/LdZppajzllA/mqdefault.jpg",
-   "published": "2026-12-07T23:56+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "UBQmkQ8kVxc",
    "title": "This NEW Minion Spectre looks CRAZY in PoE2 1.0!",
    "channel": "GhazzyTV",
@@ -713,35 +793,6 @@
    ],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "WDLddjKxfws",
-   "title": "Shadow has INSANE SPEED even in Act 1! - PoE2 1.0 Preview",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=WDLddjKxfws",
-   "thumb": "https://i.ytimg.com/vi/WDLddjKxfws/mqdefault.jpg",
-   "published": "2026-12-07T18:59+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "0Ktf9ezRoyQ",
-   "title": "theorycrafting shadow build(traps are busted) - path of exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=0Ktf9ezRoyQ",
-   "thumb": "https://i.ytimg.com/vi/0Ktf9ezRoyQ/mqdefault.jpg",
-   "published": "2026-12-07T07:08+07:00",
-   "tags": [
-    "build",
-    "craft"
-   ],
-   "points": [],
-   "level": "adv",
    "short": false
   },
   {
