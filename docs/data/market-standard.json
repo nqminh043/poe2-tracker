@@ -1,6 +1,6 @@
 {
  "league": "Standard",
- "primary": "chaos",
+ "primary": "exalted",
  "exalted_per_divine": null,
  "chaos_per_divine": null,
  "groups": [
@@ -11,9 +11,9 @@
    "hint": null,
    "items": [
     {
-     "id": "chaos",
-     "name": "Chaos Orb",
-     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+     "id": "chance-shard",
+     "name": "Chance Shard",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWVTaGFyZCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9828a70270/CurrencyUpgradeToUniqueShard.png",
      "divine": 1.0,
      "volume": 0.17,
      "change_7d": 0,
@@ -32,19 +32,11 @@
      "id": "exalted",
      "name": "Exalted Orb",
      "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-     "divine": 1.0,
-     "volume": 0.17,
-     "change_7d": 0,
+     "divine": 0.0,
+     "volume": 0.0,
+     "change_7d": null,
      "change_24h": null,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0
-     ]
+     "spark": []
     }
    ]
   },
@@ -138,7 +130,7 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-13T12:58+07:00",
+ "updated": "2026-12-14T04:44+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
