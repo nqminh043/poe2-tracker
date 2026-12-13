@@ -1,19 +1,27 @@
 {
- "updated": "2026-12-12T21:52+07:00",
+ "updated": "2026-12-13T12:59+07:00",
  "items": [
   {
    "icon": "🚀",
    "text": "PoE 2 bản 1.0 đã mở lúc 03:00 12/12. Giá mấy ngày đầu thay đổi rất nhanh: bán sớm đồ nhặt được, đừng tích trữ."
   },
   {
+   "icon": "💱",
+   "text": "1 Divine = 75 Exalted, tăng 53% so với 24 giờ trước (Conquerors of Wraeclast)."
+  },
+  {
+   "icon": "📈",
+   "text": "Essence of Hysteria tăng 543% trong 24 giờ, giờ khoảng 1.2 Divine."
+  },
+  {
    "icon": "📰",
-   "text": "Tin chính thức mới nhất: Path of Exile 2 Full Release - Mystery Box",
-   "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688561"
+   "text": "Tin chính thức mới nhất: Path of Exile 2 1.0 Full Release is Here!",
+   "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688651"
   },
   {
    "icon": "▶️",
-   "text": "Video nên xem: Deleting Bosses After Nerfs But... | Day 1 Shadow Traps Update - Path of Exile 2 (Fubgun)",
-   "url": "https://www.youtube.com/watch?v=3z3VySzHt-U"
+   "text": "Video nên xem: The Best Early Divines Farm, Expedition Alch & Go - Path of Exile 2 (Fubgun)",
+   "url": "https://www.youtube.com/watch?v=HwzXFKAIh_g"
   }
  ]
 }
