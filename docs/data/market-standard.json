@@ -1,6 +1,6 @@
 {
  "league": "Standard",
- "primary": "exalted",
+ "primary": "chaos",
  "exalted_per_divine": null,
  "chaos_per_divine": null,
  "groups": [
@@ -9,7 +9,62 @@
    "label": "Currency",
    "mechanic": null,
    "hint": null,
-   "items": []
+   "items": [
+    {
+     "id": "chaos",
+     "name": "Chaos Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+     "divine": 1.0,
+     "volume": 0.17,
+     "change_7d": 500,
+     "change_24h": 500.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      null,
+      500
+     ]
+    },
+    {
+     "id": "chance",
+     "name": "Orb of Chance",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
+     "divine": 1.0,
+     "volume": 0.17,
+     "change_7d": 0,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "id": "exalted",
+     "name": "Exalted Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
+     "divine": 0.1667,
+     "volume": 0.17,
+     "change_7d": -83.33,
+     "change_24h": -83.3,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      null,
+      -83.33
+     ]
+    }
+   ]
   },
   {
    "type": "Ritual",
@@ -51,7 +106,26 @@
    "label": "Abyssal Bones (Abyss)",
    "mechanic": "Abyss",
    "hint": "Nhánh Abyss trên cây atlas",
-   "items": []
+   "items": [
+    {
+     "id": "gnawed-jawbone",
+     "name": "Gnawed Jawbone",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png",
+     "divine": 0.1667,
+     "volume": 0.03,
+     "change_7d": 0,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
+     ]
+    }
+   ]
   },
   {
    "type": "SoulCores",
@@ -101,7 +175,7 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-14T21:16+07:00",
+ "updated": "2026-12-15T19:02+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
