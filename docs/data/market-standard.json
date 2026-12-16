@@ -1,6 +1,6 @@
 {
  "league": "Standard",
- "primary": "chaos",
+ "primary": "exalted",
  "exalted_per_divine": null,
  "chaos_per_divine": null,
  "groups": [
@@ -11,29 +11,137 @@
    "hint": null,
    "items": [
     {
-     "id": "chaos",
-     "name": "Chaos Orb",
-     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-     "divine": 1.0,
-     "volume": 0.17,
-     "change_7d": 500,
-     "change_24h": 500.0,
+     "id": "divine",
+     "name": "Divine Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
+     "divine": 1.0002,
+     "volume": 0.5,
+     "change_7d": 10.5,
+     "change_24h": null,
      "spark": [
       null,
       null,
       null,
       null,
-      0,
       null,
-      500
+      null,
+      10.5
      ]
     },
     {
-     "id": "chance",
-     "name": "Orb of Chance",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-     "divine": 1.0,
+     "id": "gcp",
+     "name": "Gemcutter's Prism",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
+     "divine": 0.204,
      "volume": 0.17,
+     "change_7d": -1.92,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -1.92
+     ]
+    },
+    {
+     "id": "artificers",
+     "name": "Artificer's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
+     "divine": 0.06,
+     "volume": 0.01,
+     "change_7d": 100,
+     "change_24h": 100.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      100
+     ]
+    },
+    {
+     "id": "exalted",
+     "name": "Exalted Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
+     "divine": 0.06,
+     "volume": 0.5,
+     "change_7d": -10.5,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -10.5
+     ]
+    },
+    {
+     "id": "chaos",
+     "name": "Chaos Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+     "divine": 0.06,
+     "volume": 0.03,
+     "change_7d": 0,
+     "change_24h": -75.4,
+     "spark": [
+      null,
+      null,
+      null,
+      0,
+      null,
+      306.7,
+      0
+     ]
+    },
+    {
+     "id": "lesser-jewellers-orb",
+     "name": "Lesser Jeweller's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
+     "divine": 0.06,
+     "volume": 0.06,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      null,
+      null,
+      0,
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "id": "regal",
+     "name": "Regal Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
+     "divine": 0.06,
+     "volume": 0.01,
+     "change_7d": 25,
+     "change_24h": 25.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      25
+     ]
+    },
+    {
+     "id": "scrap",
+     "name": "Armourer's Scrap",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
+     "divine": 0.012,
+     "volume": 0.04,
      "change_7d": 0,
      "change_24h": null,
      "spark": [
@@ -44,24 +152,6 @@
       null,
       null,
       0
-     ]
-    },
-    {
-     "id": "exalted",
-     "name": "Exalted Orb",
-     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-     "divine": 0.1667,
-     "volume": 0.17,
-     "change_7d": -83.33,
-     "change_24h": -83.3,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      0,
-      null,
-      -83.33
      ]
     }
    ]
@@ -106,26 +196,7 @@
    "label": "Abyssal Bones (Abyss)",
    "mechanic": "Abyss",
    "hint": "Nhánh Abyss trên cây atlas",
-   "items": [
-    {
-     "id": "gnawed-jawbone",
-     "name": "Gnawed Jawbone",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png",
-     "divine": 0.1667,
-     "volume": 0.03,
-     "change_7d": 0,
-     "change_24h": null,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0
-     ]
-    }
-   ]
+   "items": []
   },
   {
    "type": "SoulCores",
@@ -153,7 +224,26 @@
    "label": "Uncut Gem",
    "mechanic": null,
    "hint": null,
-   "items": []
+   "items": [
+    {
+     "id": "uncut-skill-gem-9",
+     "name": "Uncut Skill Gem (Level 9)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.06,
+     "volume": 0.01,
+     "change_7d": 0,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0
+     ]
+    }
+   ]
   },
   {
    "type": "PrecursorTablets",
@@ -175,7 +265,7 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-15T19:02+07:00",
+ "updated": "2026-12-16T12:58+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
