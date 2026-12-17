@@ -1,16 +1,103 @@
 {
- "updated": "2026-12-17T00:18+07:00",
+ "updated": "2026-12-17T07:10+07:00",
  "items": [
+  {
+   "id": "rjPZVydtcK8",
+   "title": "TRAPS ARE GETTING HUGE BUFFS - What It Means for My Shrapnel Trapper | PoE2 1.0",
+   "channel": "Goratha",
+   "url": "https://www.youtube.com/watch?v=rjPZVydtcK8",
+   "thumb": "https://i.ytimg.com/vi/rjPZVydtcK8/mqdefault.jpg",
+   "published": "2026-12-17T06:44+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "GGG just posted what they're working on and traps are getting a lot of buffs.",
+    "Going over how this affects my Shrapnel Trapper, plus the other trap changes like Rearm, Detonate, and the new Scattered Fragments…",
+    "These changes aren't live yet, I'll do an updated video once they're in and I've had time to test them."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "QmjO2UF_RQM",
+   "title": "🔴[LIVE] PoE 2 - Poison Whirling Blades Blasting Endgame",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=QmjO2UF_RQM",
+   "thumb": "https://i.ytimg.com/vi/QmjO2UF_RQM/mqdefault.jpg",
+   "published": "2026-12-17T06:15+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "iBhgnuU_Pb0",
+   "title": "Do you NEED to use tools to be most efficient in PoE2?",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=iBhgnuU_Pb0",
+   "thumb": "https://i.ytimg.com/vi/iBhgnuU_Pb0/mqdefault.jpg",
+   "published": "2026-12-17T05:15+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "utgM8VkHW-I",
    "title": "Guide updated, bow shadow, !build - poe2",
    "channel": "Fubgun",
    "url": "https://www.youtube.com/watch?v=utgM8VkHW-I",
    "thumb": "https://i.ytimg.com/vi/utgM8VkHW-I/mqdefault.jpg",
-   "published": "2026-12-16T21:47+07:00",
+   "published": "2026-12-17T04:07+07:00",
    "tags": [
     "build"
    ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "ZxXDV5TBFvI",
+   "title": "Where's My Shield? | Path of Exile 2",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=ZxXDV5TBFvI",
+   "thumb": "https://i.ytimg.com/vi/ZxXDV5TBFvI/mqdefault.jpg",
+   "published": "2026-12-17T03:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "zhEqJPoNNBs",
+   "title": "Gas Arrow Shadow, The Best Bow Build in 1.0 - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=zhEqJPoNNBs",
+   "thumb": "https://i.ytimg.com/vi/zhEqJPoNNBs/mqdefault.jpg",
+   "published": "2026-12-17T02:08+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [
+    "Read the full guide"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "ftvtCh_IIi4",
+   "title": "I voice acted a monster in PoE 2",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=ftvtCh_IIi4",
+   "thumb": "https://i.ytimg.com/vi/ftvtCh_IIi4/mqdefault.jpg",
+   "published": "2026-12-17T00:45+07:00",
+   "tags": [],
    "points": [],
    "level": "mid",
    "short": false
@@ -40,24 +127,8 @@
    "short": false
   },
   {
-   "id": "tMi3S1YeBDY",
-   "title": "🔴[LIVE] PoE 2 - Poison Whirling Blades Blasting Endgame",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=tMi3S1YeBDY",
-   "thumb": "https://i.ytimg.com/vi/tMi3S1YeBDY/mqdefault.jpg",
-   "published": "2026-12-16T15:22+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "7141yuMIGyI",
-   "title": "[LIVE] CASTLE HUNTING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch",
+   "title": "[LIVE] Lil Sis Salsinator Take Over - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=7141yuMIGyI",
    "thumb": "https://i.ytimg.com/vi/7141yuMIGyI/mqdefault.jpg",
@@ -640,18 +711,6 @@
    "short": false
   },
   {
-   "id": "_CCIiTK-MhI",
-   "title": "Zealots are STILL the #1 Spectre in PoE2 ...from what we've tested.",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=_CCIiTK-MhI",
-   "thumb": "https://i.ytimg.com/vi/_CCIiTK-MhI/mqdefault.jpg",
-   "published": "2026-12-13T00:55+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "M9OUANIbCe4",
    "title": "They Fixed the Remnant Snapshot - Poison Bow Chayula UPDATED | PoE2 1.0",
    "channel": "Goratha",
@@ -779,21 +838,6 @@
    "points": [
     "Quick guide for chayula monk (chonk) traps for for the 1.0 Launch of PoE2!"
    ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "GahO1wpslg8",
-   "title": "My Atlas Progression Guide for 1.0 - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=GahO1wpslg8",
-   "thumb": "https://i.ytimg.com/vi/GahO1wpslg8/mqdefault.jpg",
-   "published": "2026-12-11T20:31+07:00",
-   "tags": [
-    "farm",
-    "news"
-   ],
-   "points": [],
    "level": "new",
    "short": false
   },
