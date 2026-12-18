@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-18T02:46+07:00",
+ "updated": "2026-12-18T07:40+07:00",
  "items": [
+  {
+   "source": "Tin chính thức PoE 2 (Steam)",
+   "title": "1.0 Loading Screens",
+   "url": "https://store.steampowered.com/news/app/2694490/view/295712334915043788",
+   "date": "2026-12-18T06:00+07:00",
+   "points": [
+    "Path of Exile 2's loading screens feature artwork created and directed by the fantastic and talented artists on our team.",
+    "We've gathered a collection of new high-resolution loading screen artwork from Acts One through Six for you to use as desktop wallpapers.",
+    "And there’s more where that came from!"
+   ],
+   "tags": [
+    "news"
+   ],
+   "level": "mid"
+  },
+  {
+   "source": "Tin chính thức PoE 2 (Steam)",
+   "title": "Path of Exile 2 Full Release - What We Are Working On",
+   "url": "https://store.steampowered.com/news/app/2694490/view/295712334915043786",
+   "date": "2026-12-18T03:48+07:00",
+   "points": [
+    "It's been four days since Path of Exile 2 went into 1.0, and what a release it has been!",
+    "But of course we have to look at what kind of improvements we can make to some areas of the game that we have been getting feedback on,…",
+    "Conqueror's League The first set of important changes are to the new Conquerors of Wraeclast league content."
+   ],
+   "tags": [],
+   "level": "mid"
+  },
+  {
+   "source": "IGN",
+   "title": "Path of Exile 2's First Major Patch After 1.0 Launch Has Nearly 100 Bug Fixes",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZ2xTQkotc1V4UWNab1lRN3hITkVkOVNCa1JDRVRCbGR5NW80SkxxOWVSRFA2dTRqVnN5UjR2V3daLXZrdThpbUhWNkE4cEN0Z1ZwWjNoRWlKakxEbmVXeEd1Y1Y2VGZTY1p3Z09XSEJUQ0pHN19Ed2RYWjBSdURKaXZQWVAzcDg5dmZpUGZ5d0VYUzhvM1diaTl3?oc=5",
+   "date": "2026-12-18T02:10+07:00",
+   "points": [],
+   "tags": [
+    "news"
+   ],
+   "level": "mid"
+  },
   {
    "source": "IGN",
    "title": "World First Path of Exile 2 Level 100 Character Comes After 92 Hours of Grinding and Hundreds of Exalted Orbs",
@@ -112,6 +151,17 @@
    "level": "mid"
   },
   {
+   "source": "Eurogamer",
+   "title": "Path of Exile 2 breaks player records as full 1.0 launch arrives, reaching nearly 1 million concurrent players across all platforms",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5BZXUySlhJRHpHR3NYU19vTDNFM3dYYVlRWXlLQ0NYMmVwV0xSdE5BTFlSbDZSR2oyTnplWXdSbnB4RTlWYjNvQW5SOTYtVURUdGlRTGlmQVBERHppMU84dTR6MUZDQ01LbmdnZkt0RS1CTHNwbGhaZDB1VkZBQQ?oc=5",
+   "date": "2026-12-14T17:13+07:00",
+   "points": [],
+   "tags": [
+    "news"
+   ],
+   "level": "mid"
+  },
+  {
    "source": "Tin chính thức PoE 2 (Steam)",
    "title": "958,000 Concurrent Players!",
    "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688756",
@@ -150,15 +200,6 @@
    ],
    "tags": [],
    "level": "mid"
-  },
-  {
-   "source": "PC Gamer",
-   "title": "How to use the Knight Sword in Path of Exile 2",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE00ZkJtZEQ5VTM4SXdUY0RXN0lNckdLS21aVVRKT0ZiamJzNUxibjFFc2plaFB0TVUwV3RRS1VxOFJRb1NqYVgwOTFDTmRUZkJqZUQzUVR4bVRxT1Z6ZUthMWdqZ3M3VGR5bm0tcEl3Wl94NkRMektYWndjTXVwRkU?oc=5",
-   "date": "2026-12-13T01:23+07:00",
-   "points": [],
-   "tags": [],
-   "level": "new"
   },
   {
    "source": "Tin chính thức PoE 2 (Steam)",
@@ -234,32 +275,6 @@
     "Embody the Twilight Order with this ornate Avatar, with radiant flames culminating in a brilliant celestial glow.",
     "Participation Times Dec 11, 2026, 11AM PST Dec 25, 2026, 5PM PST How do I participate?",
     "Receive your exclusive Saviour avatar!"
-   ],
-   "tags": [],
-   "level": "mid"
-  },
-  {
-   "source": "Tin chính thức PoE 2 (Steam)",
-   "title": "Path of Exile 2: Item Names in English for International Clients",
-   "url": "https://store.steampowered.com/news/app/2694490/view/561424071056687119",
-   "date": "2026-12-10T11:20+07:00",
-   "points": [
-    "One of the most frequent requests we've received from our international community is the ability to view item names in English while…",
-    "With the Full Release, we're introducing an option to display item names and other in-game terminology in English while keeping the rest…",
-    "Whether you're looking up information or discussing items with the wider Path of Exile community, this option should make it much easier…"
-   ],
-   "tags": [],
-   "level": "mid"
-  },
-  {
-   "source": "Tin chính thức PoE 2 (Steam)",
-   "title": "Path of Exile 2: The Game Awards 2026 Twitch Drops",
-   "url": "https://store.steampowered.com/news/app/2694490/view/561424071056687117",
-   "date": "2026-12-10T08:30+07:00",
-   "points": [
-    "Tune in to The Game Awards ceremony on December 10th PST to earn the Stained Glass Portal Effect and begin your adventures in the Full…",
-    "Step through a dazzling rift of resplendent energy with The Stained Glass Portal Effect, which can be earned by watching The Game Awards…",
-    "Refracting brilliant hues of violet, pink and gold, this effect creates a mesmerising gateway to your next destination."
    ],
    "tags": [],
    "level": "mid"
