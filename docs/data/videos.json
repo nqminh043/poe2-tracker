@@ -1,6 +1,61 @@
 {
- "updated": "2026-12-19T01:32+07:00",
+ "updated": "2026-12-19T05:03+07:00",
  "items": [
+  {
+   "id": "gB6-DAHOlkk",
+   "title": "Path of Exile 2 Army mechanic explained!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=gB6-DAHOlkk",
+   "thumb": "https://i.ytimg.com/vi/gB6-DAHOlkk/mqdefault.jpg",
+   "published": "2026-12-19T04:54+07:00",
+   "tags": [],
+   "points": [
+    "Build your own base, explore the vast deserts, and see if you have what it takes to survive on Arrakis.",
+    "Zizaran explains the league mechanic of Path of Exile Conquerors of Wraeclast."
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "kj18xCkJo9o",
+   "title": "I'm REALLY Enjoying Softcore for the first time in PoE2",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=kj18xCkJo9o",
+   "thumb": "https://i.ytimg.com/vi/kj18xCkJo9o/mqdefault.jpg",
+   "published": "2026-12-19T03:15+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "AX3VzqWcnuU",
+   "title": "🔴[LIVE] PoE 2 - MAGEBLOOD - Poison Whilrling Blades Infiltrator DAY 5",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=AX3VzqWcnuU",
+   "thumb": "https://i.ytimg.com/vi/AX3VzqWcnuU/mqdefault.jpg",
+   "published": "2026-12-19T03:04+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "U8PO-dth8Y0",
+   "title": "Prayge Decompose | Path of Exile 2",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=U8PO-dth8Y0",
+   "thumb": "https://i.ytimg.com/vi/U8PO-dth8Y0/mqdefault.jpg",
+   "published": "2026-12-19T02:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "LYMtFmIZDbA",
    "title": "Ice Shot Deadeye 1.0 Update, New Endgame & Flame of Hope Setup - Path of Exile 2",
@@ -11,13 +66,15 @@
    "tags": [
     "news"
    ],
-   "points": [],
-   "level": "adv",
+   "points": [
+    "League start guide for ice shot: outube.com/watch?v=OBQQ1RGUwNs"
+   ],
+   "level": "mid",
    "short": false
   },
   {
    "id": "JiTd9Ro_pQQ",
-   "title": "[LIVE] !DEMON MAGUS SRS + CASTLE HUNTING  - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Lil Sis taking over (Ghazzy Zzz)  - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=JiTd9Ro_pQQ",
    "thumb": "https://i.ytimg.com/vi/JiTd9Ro_pQQ/mqdefault.jpg",
@@ -78,22 +135,6 @@
     "Picked up this beauty from the new hideout mechanic."
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "AX3VzqWcnuU",
-   "title": "🔴[LIVE] PoE 2 - MAGEBLOOD - Poison Whilrling Blades Infiltrator DAY 5",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=AX3VzqWcnuU",
-   "thumb": "https://i.ytimg.com/vi/AX3VzqWcnuU/mqdefault.jpg",
-   "published": "2026-12-18T13:47+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "new",
    "short": false
   },
   {
@@ -973,23 +1014,6 @@
     "Planner is a placeholder for now and will be updated 3 hours before leaguestart once the datamine is done!"
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "aF2UHkJyMnc",
-   "title": "Absolute Madness | PoE2 Uniques BUFFED for Patch 1.0",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=aF2UHkJyMnc",
-   "thumb": "https://i.ytimg.com/vi/aF2UHkJyMnc/mqdefault.jpg",
-   "published": "2026-12-10T02:28+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Path of Exile 2 Patch 1.0 buffed a TON of uniques and some of these reworks are absolutely broken.",
-    "Pragmatism, Meginord's Girdle, Belly of the Beast, Redemption, Doryani's Prototype, Dreadfist, Pandemonius, Serpent's Egg, Zerphi's…"
-   ],
-   "level": "mid",
    "short": false
   },
   {
