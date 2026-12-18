@@ -1,6 +1,70 @@
 {
- "updated": "2026-12-18T10:11+07:00",
+ "updated": "2026-12-18T16:42+07:00",
  "items": [
+  {
+   "id": "m6bLhtZe5Ck",
+   "title": "Mageblood?? - PoE 2 1.0",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=m6bLhtZe5Ck",
+   "thumb": "https://i.ytimg.com/vi/m6bLhtZe5Ck/mqdefault.jpg",
+   "published": "2026-12-18T16:17+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Picked up this beauty from the new hideout mechanic."
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "AX3VzqWcnuU",
+   "title": "🔴[LIVE] PoE 2 - MAGEBLOOD - Poison Whilrling Blades Infiltrator DAY 5",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=AX3VzqWcnuU",
+   "thumb": "https://i.ytimg.com/vi/AX3VzqWcnuU/mqdefault.jpg",
+   "published": "2026-12-18T13:47+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "kw4BRUr9OXM",
+   "title": "[LIVE] !DEMON MAGUS SRS + CASTLE HUNTING  - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=kw4BRUr9OXM",
+   "thumb": "https://i.ytimg.com/vi/kw4BRUr9OXM/mqdefault.jpg",
+   "published": "2026-12-18T10:52+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
+    "💗 BIG THANKS TO MY EDITOR!"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "0vQdWqoo4HQ",
+   "title": "new patch, more mid league nerfs !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=0vQdWqoo4HQ",
+   "thumb": "https://i.ytimg.com/vi/0vQdWqoo4HQ/mqdefault.jpg",
+   "published": "2026-12-18T10:19+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "z69_3El_wWM",
    "title": "Much needed bug fixes in POE2!",
@@ -104,21 +168,6 @@
    "short": false
   },
   {
-   "id": "0vQdWqoo4HQ",
-   "title": "new patch, more mid league nerfs !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=0vQdWqoo4HQ",
-   "thumb": "https://i.ytimg.com/vi/0vQdWqoo4HQ/mqdefault.jpg",
-   "published": "2026-12-17T22:31+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "rYOSpxTjIis",
    "title": "🟪 24/7 SUBATHON! 🟪 POE 2 LAUNCH! 🟪",
    "channel": "Zizaran",
@@ -127,23 +176,6 @@
    "published": "2026-12-17T13:41+07:00",
    "tags": [],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "WCqeta2G8Uc",
-   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=WCqeta2G8Uc",
-   "thumb": "https://i.ytimg.com/vi/WCqeta2G8Uc/mqdefault.jpg",
-   "published": "2026-12-17T12:39+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
-    "💗 BIG THANKS TO MY EDITOR!"
-   ],
    "level": "mid",
    "short": false
   },
@@ -742,24 +774,6 @@
    "short": false
   },
   {
-   "id": "LymD6s_eIv4",
-   "title": "🔴[LIVE] PoE 2 FULL LAUNCH! League Start Day 1.5",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=LymD6s_eIv4",
-   "thumb": "https://i.ytimg.com/vi/LymD6s_eIv4/mqdefault.jpg",
-   "published": "2026-12-13T04:24+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "🔴[LIVE] PoE 2 FULL LAUNCH!"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "tvvSkCz8La0",
    "title": "Better Than the Bugged Build? | Path of Exile 2",
    "channel": "Palsteron",
@@ -822,24 +836,6 @@
     "Quick Recap for CHONK Traps through Act 4."
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "lU0STkwqNNU",
-   "title": "🔴[LIVE] PoE 2 FULL LAUNCH! League Start Day 1",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=lU0STkwqNNU",
-   "thumb": "https://i.ytimg.com/vi/lU0STkwqNNU/mqdefault.jpg",
-   "published": "2026-12-12T07:04+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "🔴[LIVE] PoE 2 FULL LAUNCH!"
-   ],
-   "level": "new",
    "short": false
   },
   {
