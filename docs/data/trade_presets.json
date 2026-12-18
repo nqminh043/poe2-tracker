@@ -1,5 +1,5 @@
 {
- "v": 2,
+ "v": 3,
  "updated": "2026-12-18 (trưa)",
  "note": "Gợi ý gốc cho trang Tìm đồ trade (docs/trade.html). Người dùng sửa trên trang, bản sửa lưu trong trình duyệt. Thêm món mới ở đây với id mới thì trang tự thêm vào danh sách của người dùng.",
  "groups": {
@@ -106,15 +106,53 @@
    ]
   },
   {
-   "id": "waystone-t15",
+   "id": "waystone-t15-v2",
    "g": "setup",
-   "n": "Waystone (Tier 15)",
+   "n": "Waystone (Tier 15) an toàn cho Concoction",
    "type": "Waystone (Tier 15)",
    "price": {
     "max": 5,
     "cur": "exalted"
    },
-   "note": "Mua thêm khi thiếu map. Trên trang trade mở mục Map/Waystone filters để lọc Waystone drop chance cao (Maxroll khuyên 90%+ cho Tablet farm). Tránh mod hại Ignite: Monster Elemental Resistances, Ailment Threshold, reduced Flask Charges."
+   "note": "Mua thêm khi thiếu map. Đã loại mod hại Ignite/Concoction và chỉ lấy waystone chưa corrupt. Bấm Sửa để đặt Waystone drop chance tối thiểu (Maxroll khuyên 90%+ cho Tablet farm).",
+   "wf": {
+    "tmin": "",
+    "tmax": "",
+    "bonus": "",
+    "iir": "",
+    "pack": "",
+    "cor": "false"
+   },
+   "mods": [
+    {
+     "id": "explicit.stat_1054098949",
+     "t": "#% Monster Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1898978455",
+     "t": "Monster Damage Penetrates #% Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1994551050",
+     "t": "Monsters have #% increased Ailment Threshold",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_2549889921",
+     "t": "Players gain #% reduced Flask Charges",
+     "min": "",
+     "max": "",
+     "not": true
+    }
+   ]
   },
   {
    "id": "delirium-tablet",

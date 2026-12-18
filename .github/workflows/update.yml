@@ -30,6 +30,11 @@ jobs:
         run: python scripts/update.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Xu hướng farm (làm mới mỗi 12 giờ)
+        if: always()
+        run: python scripts/farm_trends.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       - name: Cập nhật dữ liệu Tra cứu (gem, unique, mod) và bản dịch tiếng Việt
         if: always()
         run: python scripts/build_lookup.py
@@ -39,6 +44,9 @@ jobs:
       - name: Cập nhật danh sách mod trade
         if: always()
         run: python scripts/update_trade_stats.py
+      - name: Danh sách mod có sẵn của Tablet và Waystone
+        if: always()
+        run: python scripts/build_mod_pools.py
       - name: Cập nhật loot filter NeverSink
         if: always()
         run: python scripts/update_filters.py
