@@ -57,6 +57,11 @@ textarea{height:140px;font:12px/1.4 ui-monospace,monospace;background:var(--surf
 .sug button:hover,.sug button:focus{background:var(--accent-soft)}
 .sec{font-size:13px;font-weight:700;margin:12px 0 2px}
 details summary{cursor:pointer;font-weight:600}
+.trend{border:2px solid var(--accent)}
+.trend.alert{background:var(--warn-bg)}
+.trtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.trtab td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}
+.up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
 @media (max-width:640px){.bar{position:static}.grid{grid-template-columns:1fr 1fr}.grid .w2{grid-column:1/-1}.mrow{grid-template-columns:1fr 64px 64px;}.mrow .opt{grid-column:1/3}.mrow .x{justify-self:end}input,select{font-size:16px}}
 </style>
 </head>
@@ -77,6 +82,7 @@ details summary{cursor:pointer;font-weight:600}
   <b>Mua thẳng bằng nhân vật của bạn:</b> mở game trên máy tính và <a href="https://www.pathofexile.com/login" target="_blank" rel="noopener">đăng nhập pathofexile.com</a> bằng cùng tài khoản, trên cùng trình duyệt. Bấm <b>Mở trade ↗</b>, trang trade mở sẵn chế độ <b>Instant Buyout</b> (chỉ hiện món mua ngay được), ở món muốn mua bấm nút mua nhanh (Secure Item / Travel to Hideout): nhân vật được đưa thẳng tới hideout người bán và mở cửa sổ mua, kể cả khi người bán offline. Muốn xem cả món phải nhắn người bán: bấm Sửa, đổi "Cách mua".
   <p class="meta" style="margin-top:4px">Trang này không tự đăng nhập hay tự mua thay bạn được: GGG không mở chức năng mua cho app ngoài, và tool tự mua vi phạm điều khoản, có thể bị khoá tài khoản.</p>
 </div>
+<div id="trendBox"></div>
 <div id="warnBox"></div>
 <div id="list"><p class="meta">Đang tải…</p></div>
 
@@ -319,8 +325,35 @@ async function loadUniques() {
   $("#dlType").innerHTML = [...cur, ...bases.map(b => b.n)].map(n => `<option value="${esc(n)}">`).join("");
 }
 
+const pctH = (x) => `<span class="${x >= 0 ? "up" : "down"}">${x >= 0 ? "+" : ""}${Math.round(x)}%</span>`;
+const fmtT = (iso) => { try { return new Date(iso).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit"}); } catch { return iso; } };
+const quickUrl = (type, mods) => tradeUrl({type, mods: (mods || []).map(([id, min]) => ({id, min: min ?? ""}))});
+function renderTrends(T) {
+  if (!T || !T.mechanics) { $("#trendBox").innerHTML = ""; return; }
+  const p = T.plan, best = T.mechanics[0];
+  const itemRow = (r) => `<tr><td>${esc(r.n)}</td><td style="white-space:nowrap">${fmtPrice(r.d)}</td><td>${pctH(r.ch)}</td><td><a href="${esc(quickUrl(r.n))}" target="_blank" rel="noopener">trade ↗</a></td></tr>`;
+  let h = `<div class="card trend${p ? " alert" : ""}"><h3 style="margin:0 0 2px;font-size:16px">📈 Xu hướng farm <span class="meta" style="font-weight:400">tự cập nhật mỗi ${T.hours || 12} giờ</span></h3>
+    <p class="meta" style="margin:0 0 6px">Cập nhật ${esc(fmtT(T.updated))}, giá poe.ninja, ${esc(T.basis || "")}${T.prev ? ` (lần trước ${esc(fmtT(T.prev))})` : ""}.</p>`;
+  if (p) {
+    h += `<p style="margin:6px 0 2px"><b>⚠️ Biến động lớn → đề xuất: ${esc(p.title)}</b></p>
+      <ul class="mods">${p.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+      <div class="sec">Cách setup</div><ol class="mods">${p.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="sec">Cần mua</div><div class="acts" style="margin-top:4px">${p.buy.map(b => `<a class="btn sm" href="${esc(quickUrl(b.type, b.mods))}" target="_blank" rel="noopener">${esc(b.n)} ↗</a>`).join("")}</div>
+      ${p.sell && p.sell.length ? `<div class="sec">Món đáng nhặt để bán</div><p class="note">${p.sell.map(esc).join(", ")}</p>` : ""}
+      <p class="meta" style="margin-top:6px">Hướng dẫn đầy đủ: <a href="${esc(p.guide)}" target="_blank" rel="noopener">${esc(p.guide.replace(/^https:\/\//, ""))}</a>. Đề xuất do trang tự viết theo quy tắc, không phải lời khuyên chắc chắn đúng; char yếu thì giữ Waystone 5 mod.</p>`;
+  } else if (best) {
+    h += `<p class="note">Chưa có biến động lớn. Cơ chế đang tăng nhiều nhất: <b>${esc(best.name)}</b> ${pctH(best.ch)}. Cứ giữ phương án farm hiện tại.</p>`;
+  }
+  h += `<details style="margin-top:8px"><summary>Từng cơ chế farm</summary><table class="trtab"><tbody>${T.mechanics.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${pctH(m.ch)}</td><td class="meta">${m.top.slice(0, 3).map(t => esc(t.n)).join(", ")}</td></tr>`).join("")}</tbody></table>
+    <p class="meta" style="margin-top:4px">% là trung bình theo giá trị giao dịch của các món thuộc cơ chế đó.</p></details>
+    <details><summary>Món tăng mạnh nhất</summary><table class="trtab"><tbody>${T.rising.map(itemRow).join("")}</tbody></table></details>
+    <details><summary>Món giảm mạnh nhất (bán sớm nếu đang giữ)</summary><table class="trtab"><tbody>${T.falling.map(itemRow).join("")}</tbody></table></details></div>`;
+  $("#trendBox").innerHTML = h;
+}
+let TR = null;
 async function main() {
-  const [presets, stats, extra, lg, mk] = await Promise.all([get("trade_presets"), get("trade_stats"), get("trade_stats_extra"), get("leagues"), get("market-season")]);
+  const [presets, stats, extra, lg, mk, tr] = await Promise.all([get("trade_presets"), get("trade_stats"), get("trade_stats_extra"), get("leagues"), get("market-season"), get("farm_trends")]);
+  TR = tr;
   P = presets || {groups: {mine: "Của tôi"}, items: []};
   if (!P.groups.mine) P.groups.mine = "Của tôi";
   $("#presetDate").textContent = P.updated || "";
@@ -338,11 +371,11 @@ async function main() {
   $("#league").value = leagues.some(l => l.id === sv) ? sv : def.id;
   if (mk) { exPerDiv = mk.exalted_per_divine || 0; window._mkNames = [];
     for (const g of mk.groups || []) for (const x of g.items || []) { priceMap[x.name.toLowerCase()] = x.divine; window._mkNames.push(x.name); } }
-  initState(); sortItems(); render();
+  initState(); sortItems(); render(); renderTrends(TR);
 }
 
 // sự kiện
-$("#league").addEventListener("change", () => { try { localStorage.setItem("tradeLeague", league()); } catch {} if (editing != null) readDraft(); render(); });
+$("#league").addEventListener("change", () => { try { localStorage.setItem("tradeLeague", league()); } catch {} if (editing != null) readDraft(); render(); renderTrends(TR); });
 $("#groups").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { grp = b.dataset.g; render(); } });
 $("#addBtn").addEventListener("click", () => {
   state.items.unshift({id: newId(), g: "mine", n: "", mods: [], need: 1}); save();
