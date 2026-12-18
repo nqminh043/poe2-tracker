@@ -16,26 +16,26 @@
      "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
      "divine": 0.99978,
      "volume": 1.5,
-     "change_7d": 67.96,
-     "change_24h": 0.0,
+     "change_7d": 65.22,
+     "change_24h": 8.5,
      "spark": [
       null,
       null,
       null,
       0,
-      73.69,
-      67.88,
-      67.96
+      68.12,
+      52.23,
+      65.22
      ]
     },
     {
      "id": "chance",
      "name": "Orb of Chance",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-     "divine": 0.23682,
-     "volume": 0.08,
-     "change_7d": -60,
-     "change_24h": 499.7,
+     "divine": 0.14209,
+     "volume": 0.12,
+     "change_7d": -76.0,
+     "change_24h": 259.8,
      "spark": [
       null,
       null,
@@ -43,7 +43,7 @@
       -33.33,
       -93.33,
       null,
-      -60
+      -76.0
      ]
     },
     {
@@ -71,15 +71,33 @@
      "divine": 0.06315,
      "volume": 0.05,
      "change_7d": -53.85,
-     "change_24h": -18.5,
+     "change_24h": -21.0,
      "spark": [
       null,
       null,
       null,
       0,
-      -57.93,
-      -43.38,
+      -71.15,
+      -41.59,
       -53.85
+     ]
+    },
+    {
+     "id": "chaos",
+     "name": "Chaos Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+     "divine": 0.06236,
+     "volume": 0.25,
+     "change_7d": 58.33,
+     "change_24h": 151.2,
+     "spark": [
+      0,
+      0,
+      210.0,
+      250.0,
+      33.33,
+      -36.96,
+      58.33
      ]
     },
     {
@@ -88,34 +106,16 @@
      "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
      "divine": 0.03947,
      "volume": 1.5,
-     "change_7d": -41.12,
-     "change_24h": -0.6,
+     "change_7d": -39.5,
+     "change_24h": -8.5,
      "spark": [
       null,
       null,
       null,
       0,
-      -42.09,
-      -40.77,
-      -41.12
-     ]
-    },
-    {
-     "id": "chaos",
-     "name": "Chaos Orb",
-     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-     "divine": 0.03947,
-     "volume": 0.02,
-     "change_7d": 0,
-     "change_24h": 51.3,
-     "spark": [
-      0,
-      0,
-      210.0,
-      500,
-      22.22,
-      -33.89,
-      0
+      -39.55,
+      -33.91,
+      -39.5
      ]
     },
     {
@@ -141,16 +141,16 @@
      "name": "Lesser Jeweller's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
      "divine": 0.03947,
-     "volume": 0.03,
+     "volume": 0.01,
      "change_7d": 0,
-     "change_24h": 28.6,
+     "change_24h": 65.9,
      "spark": [
-      null,
       0,
       null,
+      null,
       0,
-      -40.0,
-      -22.25,
+      -35.49,
+      -39.71,
       0
      ]
     },
@@ -159,16 +159,16 @@
      "name": "Artificer's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
      "divine": 0.02631,
-     "volume": 0.03,
+     "volume": 0.04,
      "change_7d": -11.11,
-     "change_24h": -52.4,
+     "change_24h": -54.4,
      "spark": [
       null,
       null,
       null,
       0,
       18.52,
-      86.67,
+      95.0,
       -11.11
      ]
     },
@@ -196,34 +196,52 @@
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
      "divine": 0.01316,
      "volume": 0.07,
-     "change_7d": -58.33,
-     "change_24h": -9.7,
+     "change_7d": -50.0,
+     "change_24h": -23.5,
      "spark": [
       null,
       null,
       0,
-      25,
-      -65.28,
-      -53.87,
-      -58.33
+      50.0,
+      -58.33,
+      -34.64,
+      -50.0
+     ]
+    },
+    {
+     "id": "transmute",
+     "name": "Orb of Transmutation",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
+     "divine": 0.00226,
+     "volume": 0.04,
+     "change_7d": 60.0,
+     "change_24h": -40.7,
+     "spark": [
+      null,
+      null,
+      null,
+      0,
+      35.88,
+      169.8,
+      60.0
      ]
     },
     {
      "id": "aug",
      "name": "Orb of Augmentation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-     "divine": 0.00289,
-     "volume": 0.02,
-     "change_7d": 9.76,
-     "change_24h": 102.7,
+     "divine": 0.00213,
+     "volume": 0.05,
+     "change_7d": -19.23,
+     "change_24h": 45.9,
      "spark": [
       null,
       null,
       0,
       -62.5,
-      -48.57,
-      -45.85,
-      9.76
+      -47.5,
+      -44.63,
+      -19.23
      ]
     }
    ]
@@ -294,7 +312,26 @@
    "label": "Soul Core",
    "mechanic": null,
    "hint": null,
-   "items": []
+   "items": [
+    {
+     "id": "soul-core-of-tacati",
+     "name": "Soul Core of Tacati",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png",
+     "divine": 0.03947,
+     "volume": 0.01,
+     "change_7d": -93.55,
+     "change_24h": -93.5,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      -93.55
+     ]
+    }
+   ]
   },
   {
    "type": "Runes",
@@ -392,7 +429,7 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-19T00:44+07:00",
+ "updated": "2026-12-19T01:31+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
