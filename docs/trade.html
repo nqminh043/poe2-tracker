@@ -74,7 +74,7 @@ details summary{cursor:pointer;font-weight:600}
   <button class="btn sm" id="addBtn">+ Thêm món</button>
 </div>
 <div class="card" style="background:var(--accent-soft)">
-  <b>Mua thẳng bằng nhân vật của bạn:</b> mở game trên máy tính và <a href="https://www.pathofexile.com/login" target="_blank" rel="noopener">đăng nhập pathofexile.com</a> bằng cùng tài khoản, trên cùng trình duyệt. Bấm <b>Mở trade ↗</b>, rồi ở món muốn mua bấm nút mua nhanh của trang trade (Secure Item / Travel to Hideout): nhân vật được đưa thẳng tới hideout người bán và mở cửa sổ mua, kể cả khi người bán offline. Món không có nút đó thì bấm Whisper để nhắn người bán.
+  <b>Mua thẳng bằng nhân vật của bạn:</b> mở game trên máy tính và <a href="https://www.pathofexile.com/login" target="_blank" rel="noopener">đăng nhập pathofexile.com</a> bằng cùng tài khoản, trên cùng trình duyệt. Bấm <b>Mở trade ↗</b>, trang trade mở sẵn chế độ <b>Instant Buyout</b> (chỉ hiện món mua ngay được), ở món muốn mua bấm nút mua nhanh (Secure Item / Travel to Hideout): nhân vật được đưa thẳng tới hideout người bán và mở cửa sổ mua, kể cả khi người bán offline. Muốn xem cả món phải nhắn người bán: bấm Sửa, đổi "Cách mua".
   <p class="meta" style="margin-top:4px">Trang này không tự đăng nhập hay tự mua thay bạn được: GGG không mở chức năng mua cho app ngoài, và tool tự mua vi phạm điều khoản, có thể bị khoá tài khoản.</p>
 </div>
 <div id="warnBox"></div>
@@ -121,6 +121,8 @@ const CATS = [["", "Bất kỳ"], ["accessory.ring", "Ring"], ["accessory.amulet
   ["weapon.bow", "Bow"], ["weapon.crossbow", "Crossbow"], ["weapon.spear", "Spear"], ["weapon.warstaff", "Quarterstaff"],
   ["weapon.staff", "Staff"], ["weapon.wand", "Wand"], ["weapon.sceptre", "Sceptre"], ["weapon.onemace", "One Hand Mace"], ["weapon.twomace", "Two Hand Mace"]];
 const RARS = [["", "Bất kỳ"], ["nonunique", "Không phải unique"], ["rare", "Rare"], ["magic", "Magic"], ["normal", "Normal"], ["unique", "Unique"]];
+const STATUS = [["securable", "Instant Buyout (mua ngay)"], ["available", "Instant Buyout + gặp trực tiếp"], ["online", "Gặp trực tiếp (online)"], ["any", "Bất kỳ"]];
+const stOf = (it) => it.st || (it.any ? "any" : "securable");
 const CURS = [["", "Quy ra Exalted"], ["divine", "Divine"], ["exalted", "Exalted"], ["chaos", "Chaos"]];
 // pseudo dự phòng khi chưa có file trade_stats_extra.json
 const PSEUDO = [["pseudo.pseudo_total_life", "+# total maximum Life"], ["pseudo.pseudo_total_mana", "+# total maximum Mana"],
@@ -151,7 +153,7 @@ function initState() {
 
 function league() { return $("#league").value || "Standard"; }
 function buildQuery(it) {
-  const q = {query: {status: {option: it.any ? "any" : "online"}, stats: []}, sort: {price: "asc"}};
+  const q = {query: {status: {option: stOf(it)}, stats: []}, sort: {price: "asc"}};
   if (it.name) q.query.name = it.name.trim();
   if (it.type) q.query.type = it.type.trim();
   const tf = {}, mf = {}, rf = {}, fl = {};
@@ -191,7 +193,7 @@ function viewCard(it, i) {
   const pr = priceMap[(it.type || "").toLowerCase()];
   const what = [it.name ? `<span class="uni">${esc(it.name)}</span>` : "", it.type ? esc(it.type) : "", it.cat ? esc(label(CATS, it.cat)) : "",
     it.rar ? esc(label(RARS, it.rar)) : "", +it.ilvl ? `item level ≥ ${+it.ilvl}` : "",
-    it.price && +it.price.max ? `giá ≤ ${+it.price.max} ${esc(label(CURS, it.price.cur))}` : ""].filter(Boolean).join(" · ");
+    stOf(it) !== "securable" ? esc("Cách mua: " + label(STATUS, stOf(it))) : "", it.price && +it.price.max ? `giá ≤ ${+it.price.max} ${esc(label(CURS, it.price.cur))}` : ""].filter(Boolean).join(" · ");
   const mods = it.mods || [], req = mods.filter(m => !m.opt), opt = mods.filter(m => m.opt);
   return `<div class="card" data-i="${i}">
     <div class="top"><h3>${esc(it.n || it.name || it.type || "Món chưa đặt tên")}</h3>${pr != null ? `<span class="price">poe.ninja ~${fmtPrice(pr)}</span>` : ""}</div>
@@ -234,7 +236,7 @@ function editCard(it, i) {
       <label>Loại đồ<select data-f="cat">${opts(CATS, it.cat)}</select></label>
       <label>Độ hiếm<select data-f="rar">${opts(RARS, it.rar)}</select></label>
       <label>Item level tối thiểu<input type="number" data-f="ilvl" min="0" max="100" value="${esc(it.ilvl ?? "")}"></label>
-      <label>Người bán<select data-f="any"><option value="">Đang online</option><option value="1"${it.any ? " selected" : ""}>Cả offline</option></select></label>
+      <label>Cách mua<select data-f="st">${opts(STATUS, stOf(it))}</select></label>
       <label>Giá tối đa<input type="number" data-f="pmax" step="any" min="0" value="${esc(it.price && it.price.max || "")}" placeholder="bỏ trống = không giới hạn"></label>
       <label>Tính giá bằng<select data-f="pcur">${opts(CURS, it.price && it.price.cur)}</select></label>
     </div>
@@ -276,7 +278,7 @@ function readDraft() {
   const c = $(".card.edit"); if (!c) return;
   const v = (f) => $(`[data-f="${f}"]`, c).value;
   Object.assign(draft, {n: v("n").trim(), g: v("g"), note: v("note").trim(), name: v("name").trim(), type: v("type").trim(), cat: v("cat"), rar: v("rar"),
-    ilvl: v("ilvl"), any: !!v("any"), need: +v("need") || 1});
+    ilvl: v("ilvl"), st: v("st"), need: +v("need") || 1}); delete draft.any;
   draft.price = +v("pmax") ? {max: +v("pmax"), cur: v("pcur")} : null;
   c.querySelectorAll(".mrow").forEach(r => { const m = draft.mods[+r.dataset.j]; if (!m) return;
     m.min = $(".mn", r).value; m.max = $(".mx", r).value; m.opt = $(".mo", r).checked; });
