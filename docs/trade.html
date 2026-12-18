@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14120f">
+<title>Tìm đồ trên trade · PoE 2 Tracker</title>
+<meta name="description" content="Danh sách đồ gợi ý để tìm trên trang trade PoE 2, sửa được mod và giá, bấm là mở trang trade với bộ lọc điền sẵn.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{
+  --bg:#f6f3ee;--surface:#fff;--surface2:#efe9df;--text:#1f1b16;--muted:#6b6257;--line:#e2dacd;
+  --accent:#9a6b1f;--accent-soft:#f3e6cc;--up:#1d7a46;--down:#b3372b;--warn-bg:#fff4d6;--warn:#7a5600;--uni:#a3541b;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14120f;--surface:#1d1a16;--surface2:#26221c;--text:#ece6dc;--muted:#a39a8d;--line:#332e26;
+    --accent:#d9b46a;--accent-soft:#3a3020;--up:#5cc98a;--down:#ef7a6c;--warn-bg:#3a2f12;--warn:#f2cf7a;--uni:#e8955a}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+header{padding:18px 0 6px}
+h1{font-size:22px;margin:0 0 2px}
+.meta{color:var(--muted);font-size:13px}
+.warn{background:var(--warn-bg);color:var(--warn);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;font-size:14px;padding:8px 13px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.sm{font-size:13px;padding:5px 10px}
+.btn.danger{background:none;color:var(--down);border:1px solid var(--line)}
+select,input[type=text],input[type=number],textarea{font:inherit;font-size:14px;color:var(--text);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0;width:100%}
+textarea{height:140px;font:12px/1.4 ui-monospace,monospace;background:var(--surface2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.edit{border:2px solid var(--accent)}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.top h3{margin:0;font-size:16px}
+.uni{color:var(--uni)}
+.price{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.note{margin:4px 0 6px;font-size:14px}
+.mods{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.mods li{margin:2px 0}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);margin-left:4px;vertical-align:1px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin:8px 0}
+.grid label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.grid .w2{grid-column:span 2}.grid .w3{grid-column:1/-1}
+.mrow{display:grid;grid-template-columns:1fr 78px 78px auto auto;gap:6px;align-items:center;margin:6px 0;position:relative}
+.mrow .opt{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.mrow .x{border:0;background:none;color:var(--down);font-size:18px;cursor:pointer;padding:0 4px}
+.mrow .bad{border-color:var(--down)}
+.sug{position:absolute;left:0;right:0;top:100%;z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:280px;overflow:auto}
+.sug button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);font:inherit;font-size:13.5px;padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+.sug button:hover,.sug button:focus{background:var(--accent-soft)}
+.sec{font-size:13px;font-weight:700;margin:12px 0 2px}
+details summary{cursor:pointer;font-weight:600}
+@media (max-width:640px){.bar{position:static}.grid{grid-template-columns:1fr 1fr}.grid .w2{grid-column:1/-1}.mrow{grid-template-columns:1fr 64px 64px;}.mrow .opt{grid-column:1/3}.mrow .x{justify-self:end}input,select{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="meta" style="margin:0 0 4px"><a href="./">← PoE 2 Tracker</a></p>
+  <h1>🔎 Tìm đồ trên trade</h1>
+  <p class="meta">Danh sách đồ mình gợi ý cho bạn (đồ farm để bán và đồ cho build Explosive Concoction). Bấm <b>Mở trade ↗</b> để mở trang trade chính thức với bộ lọc điền sẵn. Bấm <b>Sửa</b> để đổi mod, giá trị tối thiểu, giá tối đa… Bản sửa lưu ngay trong trình duyệt của bạn.</p>
+</header>
+<div class="bar">
+  <label class="meta" style="display:flex;gap:6px;align-items:center">League <select id="league" style="width:auto"></select></label>
+  <div class="chips" id="groups"></div>
+  <span style="flex:1"></span>
+  <button class="btn sm" id="addBtn">+ Thêm món</button>
+</div>
+<div class="card" style="background:var(--accent-soft)">
+  <b>Mua thẳng bằng nhân vật của bạn:</b> mở game trên máy tính và <a href="https://www.pathofexile.com/login" target="_blank" rel="noopener">đăng nhập pathofexile.com</a> bằng cùng tài khoản, trên cùng trình duyệt. Bấm <b>Mở trade ↗</b>, rồi ở món muốn mua bấm nút mua nhanh của trang trade (Secure Item / Travel to Hideout): nhân vật được đưa thẳng tới hideout người bán và mở cửa sổ mua, kể cả khi người bán offline. Món không có nút đó thì bấm Whisper để nhắn người bán.
+  <p class="meta" style="margin-top:4px">Trang này không tự đăng nhập hay tự mua thay bạn được: GGG không mở chức năng mua cho app ngoài, và tool tự mua vi phạm điều khoản, có thể bị khoá tài khoản.</p>
+</div>
+<div id="warnBox"></div>
+<div id="list"><p class="meta">Đang tải…</p></div>
+
+<details class="card" style="margin-top:20px">
+  <summary>Sao lưu, chuyển sang máy khác, khôi phục</summary>
+  <p class="meta" style="margin:8px 0">Danh sách của bạn chỉ nằm trong trình duyệt này. Muốn dùng trên điện thoại: bấm "Sao chép danh sách", gửi đoạn chữ sang điện thoại, dán vào ô dưới rồi bấm "Nhập".</p>
+  <textarea id="io" placeholder="Dán danh sách đã sao chép vào đây"></textarea>
+  <div class="acts">
+    <button class="btn ghost sm" id="expBtn">Sao chép danh sách</button>
+    <button class="btn ghost sm" id="impBtn">Nhập (thay danh sách hiện tại)</button>
+    <button class="btn danger sm" id="resetBtn">Khôi phục gợi ý gốc</button>
+  </div>
+  <p class="meta" id="ioMsg" style="margin-top:6px"></p>
+</details>
+
+<div class="card">
+  <h3 style="margin:0 0 4px;font-size:15px">Mẹo dùng</h3>
+  <ul class="mods" style="font-size:13.5px">
+    <li>Mod <b>bắt buộc</b>: món nào cũng phải có. Mod <b>tuỳ chọn</b>: chỉ cần có đủ số lượng bạn đặt ở ô "Cần ít nhất".</li>
+    <li>Mod có 2 số (vd. "Adds # to # Fire damage"): trang trade so theo <b>trung bình</b> 2 số, nên nhập min theo trung bình.</li>
+    <li>Mod có chữ "total" (pseudo) là tổng của mọi dòng trên món, vd. tổng kháng lửa từ cả dòng riêng và dòng "all Elemental Resistances".</li>
+    <li>Đồ stack được (Omen, xương, Forgemark…) bán nhanh và rẻ hơn qua Currency Exchange trong game; trang trade dùng để xem giá người khác đang treo.</li>
+    <li>Giá poe.ninja trên thẻ chỉ để tham khảo, cập nhật mỗi 3 giờ.</li>
+  </ul>
+</div>
+<p class="meta">Danh sách mod lấy từ trang trade chính thức, tự cập nhật. Gợi ý gốc soạn ngày <span id="presetDate"></span>; ý tưởng chi tiết xem tab Lời khuyên và trang <a href="builds.html">Build meta</a>.</p>
+</div>
+
+<datalist id="dlType"></datalist>
+<datalist id="dlUni"></datalist>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function get(name) { try { const r = await fetch(`data/${name}.json?t=${Date.now()}`); return r.ok ? r.json() : null; } catch { return null; } }
+
+const KEY = "tradeItems";
+const CATS = [["", "Bất kỳ"], ["accessory.ring", "Ring"], ["accessory.amulet", "Amulet"], ["accessory.belt", "Belt"],
+  ["armour.helmet", "Helmet"], ["armour.chest", "Body Armour"], ["armour.gloves", "Gloves"], ["armour.boots", "Boots"],
+  ["armour.shield", "Shield"], ["armour.buckler", "Buckler"], ["armour.focus", "Focus"], ["armour.quiver", "Quiver"],
+  ["flask.life", "Life Flask"], ["flask.mana", "Mana Flask"], ["jewel", "Jewel"],
+  ["weapon.bow", "Bow"], ["weapon.crossbow", "Crossbow"], ["weapon.spear", "Spear"], ["weapon.warstaff", "Quarterstaff"],
+  ["weapon.staff", "Staff"], ["weapon.wand", "Wand"], ["weapon.sceptre", "Sceptre"], ["weapon.onemace", "One Hand Mace"], ["weapon.twomace", "Two Hand Mace"]];
+const RARS = [["", "Bất kỳ"], ["nonunique", "Không phải unique"], ["rare", "Rare"], ["magic", "Magic"], ["normal", "Normal"], ["unique", "Unique"]];
+const CURS = [["", "Quy ra Exalted"], ["divine", "Divine"], ["exalted", "Exalted"], ["chaos", "Chaos"]];
+// pseudo dự phòng khi chưa có file trade_stats_extra.json
+const PSEUDO = [["pseudo.pseudo_total_life", "+# total maximum Life"], ["pseudo.pseudo_total_mana", "+# total maximum Mana"],
+  ["pseudo.pseudo_total_energy_shield", "+# total maximum Energy Shield"],
+  ["pseudo.pseudo_total_elemental_resistance", "+#% total Elemental Resistance"], ["pseudo.pseudo_total_fire_resistance", "+#% total to Fire Resistance"],
+  ["pseudo.pseudo_total_cold_resistance", "+#% total to Cold Resistance"], ["pseudo.pseudo_total_lightning_resistance", "+#% total to Lightning Resistance"],
+  ["pseudo.pseudo_total_chaos_resistance", "+#% total to Chaos Resistance"]];
+const KIND_VN = {explicit: "", pseudo: "tổng", implicit: "implicit"};
+
+let P = null, ST = [], idText = {}, priceMap = {}, exPerDiv = 0, leagues = [], state = null, grp = "all", editing = null, draft = null, uniBase = {};
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const newId = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+function initState() {
+  const presets = (P && P.items) || [];
+  state = load();
+  if (!state || !Array.isArray(state.items)) state = {items: clone(presets), seen: presets.map(p => p.id)};
+  else { // gợi ý mới thêm vào file thì thêm cho người dùng
+    const seen = new Set(state.seen || []);
+    for (const p of presets) if (!seen.has(p.id)) { state.items.push(clone(p)); seen.add(p.id); }
+    state.seen = [...seen];
+  }
+  save();
+}
+
+function league() { return $("#league").value || "Standard"; }
+function buildQuery(it) {
+  const q = {query: {status: {option: it.any ? "any" : "online"}, stats: []}, sort: {price: "asc"}};
+  if (it.name) q.query.name = it.name.trim();
+  if (it.type) q.query.type = it.type.trim();
+  const tf = {}, mf = {}, rf = {}, fl = {};
+  if (it.cat) tf.category = {option: it.cat};
+  if (it.rar) tf.rarity = {option: it.rar};
+  if (+it.ilvl) mf.ilvl = {min: +it.ilvl};
+  if (it.price && +it.price.max) rf.price = Object.assign({max: +it.price.max}, it.price.cur ? {option: it.price.cur} : {});
+  if (Object.keys(tf).length) fl.type_filters = {filters: tf};
+  if (Object.keys(mf).length) fl.misc_filters = {filters: mf};
+  if (Object.keys(rf).length) fl.trade_filters = {filters: rf};
+  if (Object.keys(fl).length) q.query.filters = fl;
+  const f = (m) => { const o = {id: m.id}, v = {}; if (m.min !== "" && m.min != null && !isNaN(+m.min)) v.min = +m.min; if (m.max !== "" && m.max != null && !isNaN(+m.max)) v.max = +m.max; if (Object.keys(v).length) o.value = v; return o; };
+  const mods = (it.mods || []).filter(m => m.id);
+  const req = mods.filter(m => !m.opt), opt = mods.filter(m => m.opt);
+  q.query.stats.push({type: "and", filters: req.map(f)});
+  if (opt.length) q.query.stats.push({type: "count", value: {min: Math.max(1, Math.min(opt.length, +it.need || 1))}, filters: opt.map(f)});
+  return q;
+}
+const tradeUrl = (it) => `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league())}?q=${encodeURIComponent(JSON.stringify(buildQuery(it)))}`;
+
+function fmtPrice(div) {
+  if (div == null) return "";
+  if (div >= 1) return `${div >= 100 ? Math.round(div) : div.toFixed(1)} Div`;
+  if (exPerDiv) { const e = div * exPerDiv; return `${e >= 10 ? Math.round(e) : e.toFixed(1)} Ex`; }
+  return `${div.toFixed(3)} Div`;
+}
+const label = (arr, v) => (arr.find(a => a[0] === (v || "")) || [, v])[1];
+const modText = (m) => idText[m.id] ? idText[m.id].t : (m.t || m.id);
+function modLine(m) {
+  const r = [m.min, m.max].map(x => (x === "" || x == null) ? null : x);
+  const range = r[0] != null && r[1] != null ? ` (${r[0]}–${r[1]})` : r[0] != null ? ` (≥ ${r[0]})` : r[1] != null ? ` (≤ ${r[1]})` : "";
+  const k = idText[m.id] ? idText[m.id].k : (String(m.id).split(".")[0]);
+  return `<li>${esc(modText(m))}<b>${esc(range)}</b>${KIND_VN[k] ? `<span class="tag">${KIND_VN[k]}</span>` : ""}</li>`;
+}
+
+function viewCard(it, i) {
+  const pr = priceMap[(it.type || "").toLowerCase()];
+  const what = [it.name ? `<span class="uni">${esc(it.name)}</span>` : "", it.type ? esc(it.type) : "", it.cat ? esc(label(CATS, it.cat)) : "",
+    it.rar ? esc(label(RARS, it.rar)) : "", +it.ilvl ? `item level ≥ ${+it.ilvl}` : "",
+    it.price && +it.price.max ? `giá ≤ ${+it.price.max} ${esc(label(CURS, it.price.cur))}` : ""].filter(Boolean).join(" · ");
+  const mods = it.mods || [], req = mods.filter(m => !m.opt), opt = mods.filter(m => m.opt);
+  return `<div class="card" data-i="${i}">
+    <div class="top"><h3>${esc(it.n || it.name || it.type || "Món chưa đặt tên")}</h3>${pr != null ? `<span class="price">poe.ninja ~${fmtPrice(pr)}</span>` : ""}</div>
+    ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+    <p class="meta" style="margin:0">${what || "Chưa chọn loại đồ"}</p>
+    ${req.length ? `<ul class="mods">${req.map(modLine).join("")}</ul>` : ""}
+    ${opt.length ? `<p class="meta" style="margin:4px 0 0">Thêm ít nhất ${Math.max(1, Math.min(opt.length, +it.need || 1))} trong:</p><ul class="mods">${opt.map(modLine).join("")}</ul>` : ""}
+    <div class="acts">
+      <a class="btn" href="${esc(tradeUrl(it))}" target="_blank" rel="noopener">Mở trade ↗</a>
+      <button class="btn ghost" data-act="edit">Sửa</button>
+      <button class="btn ghost" data-act="dup">Nhân bản</button>
+      <button class="btn ghost" data-act="up" title="Đưa lên đầu">↑</button>
+    </div>
+  </div>`;
+}
+
+function opts(arr, v) { return arr.map(([k, t]) => `<option value="${esc(k)}"${(v || "") === k ? " selected" : ""}>${esc(t)}</option>`).join(""); }
+function modRow(m, j) {
+  const known = !!idText[m.id];
+  return `<div class="mrow" data-j="${j}">
+    <input type="text" class="mt${m.id && !known && ST.length ? " bad" : ""}" value="${esc(m.id ? modText(m) : "")}" placeholder="Gõ để tìm mod, vd: fire damage" autocomplete="off">
+    <input type="number" class="mn" step="any" value="${esc(m.min ?? "")}" placeholder="min">
+    <input type="number" class="mx" step="any" value="${esc(m.max ?? "")}" placeholder="max">
+    <label class="opt"><input type="checkbox" class="mo"${m.opt ? " checked" : ""}> tuỳ chọn</label>
+    <button class="x" data-act="delmod" title="Xoá mod">×</button>
+  </div>`;
+}
+function editCard(it, i) {
+  const groups = Object.entries((P && P.groups) || {});
+  return `<div class="card edit" data-i="${i}">
+    <div class="grid">
+      <label class="w2">Tên hiển thị<input type="text" data-f="n" value="${esc(it.n)}"></label>
+      <label>Nhóm<select data-f="g">${opts(groups, it.g || "mine")}</select></label>
+      <label class="w3">Ghi chú<input type="text" data-f="note" value="${esc(it.note)}"></label>
+    </div>
+    <div class="sec">Tìm món gì</div>
+    <div class="grid">
+      <label>Tên unique (nếu có)<input type="text" data-f="name" list="dlUni" value="${esc(it.name)}" placeholder="vd: Keelhaul"></label>
+      <label>Loại gốc / tên currency<input type="text" data-f="type" list="dlType" value="${esc(it.type)}" placeholder="vd: Omen of Light, Ruby"></label>
+      <label>Loại đồ<select data-f="cat">${opts(CATS, it.cat)}</select></label>
+      <label>Độ hiếm<select data-f="rar">${opts(RARS, it.rar)}</select></label>
+      <label>Item level tối thiểu<input type="number" data-f="ilvl" min="0" max="100" value="${esc(it.ilvl ?? "")}"></label>
+      <label>Người bán<select data-f="any"><option value="">Đang online</option><option value="1"${it.any ? " selected" : ""}>Cả offline</option></select></label>
+      <label>Giá tối đa<input type="number" data-f="pmax" step="any" min="0" value="${esc(it.price && it.price.max || "")}" placeholder="bỏ trống = không giới hạn"></label>
+      <label>Tính giá bằng<select data-f="pcur">${opts(CURS, it.price && it.price.cur)}</select></label>
+    </div>
+    <div class="sec">Mod</div>
+    <div class="mods-ed">${(it.mods || []).map(modRow).join("")}</div>
+    <div class="acts" style="align-items:center">
+      <button class="btn ghost sm" data-act="addmod">+ Thêm mod</button>
+      <label class="meta" style="display:flex;gap:6px;align-items:center">Cần ít nhất <input type="number" data-f="need" min="1" style="width:64px" value="${esc(it.need || 1)}"> mod tuỳ chọn</label>
+    </div>
+    ${!ST.length ? `<p class="warn">Chưa tải được danh sách mod của trang trade, nên chưa tìm mod được.</p>` : ""}
+    <div class="acts" style="margin-top:14px">
+      <button class="btn" data-act="save">Lưu</button>
+      <a class="btn ghost" data-act="try" href="#" target="_blank" rel="noopener">Thử mở trade ↗</a>
+      <button class="btn ghost" data-act="cancel">Huỷ</button>
+      <span style="flex:1"></span>
+      <button class="btn danger" data-act="del">Xoá món</button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const groups = Object.entries((P && P.groups) || {});
+  const used = new Set(state.items.map(it => it.g || "mine"));
+  $("#groups").innerHTML = [["all", "Tất cả"], ...groups.filter(([k]) => used.has(k))].map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="${grp === k}">${esc(t)}</button>`).join("");
+  let html = "", last = null;
+  state.items.forEach((it, i) => {
+    const g = it.g || "mine";
+    if (grp !== "all" && g !== grp && editing !== i) return;
+    if (grp === "all" && g !== last) { html += `<h2 style="font-size:16px;margin:18px 0 4px">${esc((P && P.groups[g]) || g)}</h2>`; last = g; }
+    html += editing === i ? editCard(draft, i) : viewCard(it, i);
+  });
+  $("#list").innerHTML = html || `<p class="meta">Chưa có món nào. Bấm "+ Thêm món".</p>`;
+  if (editing != null) { const c = $(`.card.edit`); if (c) { syncTry(); } }
+}
+// sắp theo nhóm để tiêu đề nhóm không lặp
+function sortItems() { const order = Object.keys((P && P.groups) || {}); state.items.sort((a, b) => order.indexOf(a.g || "mine") - order.indexOf(b.g || "mine")); }
+
+function readDraft() {
+  const c = $(".card.edit"); if (!c) return;
+  const v = (f) => $(`[data-f="${f}"]`, c).value;
+  Object.assign(draft, {n: v("n").trim(), g: v("g"), note: v("note").trim(), name: v("name").trim(), type: v("type").trim(), cat: v("cat"), rar: v("rar"),
+    ilvl: v("ilvl"), any: !!v("any"), need: +v("need") || 1});
+  draft.price = +v("pmax") ? {max: +v("pmax"), cur: v("pcur")} : null;
+  c.querySelectorAll(".mrow").forEach(r => { const m = draft.mods[+r.dataset.j]; if (!m) return;
+    m.min = $(".mn", r).value; m.max = $(".mx", r).value; m.opt = $(".mo", r).checked; });
+}
+function syncTry() { const a = $('.card.edit [data-act="try"]'); if (a) a.href = tradeUrl(draft); }
+function startEdit(i) {
+  if (editing != null && editing !== i && !confirmLeave()) return;
+  editing = i; draft = clone(state.items[i]); draft.mods = draft.mods || []; render();
+  $(".card.edit").scrollIntoView({block: "start", behavior: "smooth"});
+  loadUniques();
+}
+function confirmLeave() { return true; }
+function stopEdit() { editing = null; draft = null; render(); }
+
+// tìm mod
+function searchStats(q) {
+  const w = q.toLowerCase().replace(/[+#%]/g, " ").split(/\s+/).filter(Boolean); if (!w.length) return [];
+  const out = [];
+  for (const s of ST) { const l = s.l; if (w.every(x => l.includes(x))) { out.push(s); if (out.length > 400) break; } }
+  out.sort((a, b) => (a.k === "pseudo" ? -1 : 0) - (b.k === "pseudo" ? -1 : 0) || a.t.length - b.t.length);
+  return out.slice(0, 14);
+}
+function showSug(input) {
+  const row = input.closest(".mrow"); row.querySelector(".sug")?.remove();
+  const res = searchStats(input.value); if (!res.length) return;
+  const box = document.createElement("div"); box.className = "sug";
+  box.innerHTML = res.map(s => `<button type="button" data-id="${esc(s.id)}">${esc(s.t)}${KIND_VN[s.k] ? `<span class="tag">${KIND_VN[s.k]}</span>` : ""}</button>`).join("");
+  row.appendChild(box);
+}
+
+async function loadUniques() {
+  if (loadUniques.done) return; loadUniques.done = true;
+  const lk = await get("lookup"); if (!lk) return;
+  const uni = lk.items.filter(x => x.k === "uni"), bases = lk.items.filter(x => x.k === "base");
+  uni.forEach(u => uniBase[u.n.toLowerCase()] = u.b);
+  $("#dlUni").innerHTML = uni.map(u => `<option value="${esc(u.n)}">${esc(u.b)}</option>`).join("");
+  const cur = Object.keys(priceMap).length ? [...new Set(window._mkNames || [])] : [];
+  $("#dlType").innerHTML = [...cur, ...bases.map(b => b.n)].map(n => `<option value="${esc(n)}">`).join("");
+}
+
+async function main() {
+  const [presets, stats, extra, lg, mk] = await Promise.all([get("trade_presets"), get("trade_stats"), get("trade_stats_extra"), get("leagues"), get("market-season")]);
+  P = presets || {groups: {mine: "Của tôi"}, items: []};
+  if (!P.groups.mine) P.groups.mine = "Của tôi";
+  $("#presetDate").textContent = P.updated || "";
+  const add = (t, id, k) => { if (!idText[id]) { idText[id] = {t, k}; ST.push({t, id, k, l: t.toLowerCase()}); } };
+  const ex = extra || {};
+  for (const [t, id] of Object.entries(ex.pseudo || {})) add(t, id, "pseudo");
+  if (!ex.pseudo) for (const [id, t] of PSEUDO) add(t, id, "pseudo");
+  for (const [t, id] of Object.entries(stats || {})) add(t, id, "explicit");
+  for (const [t, id] of Object.entries(ex.implicit || {})) add(t, id, "implicit");
+  if (!stats) $("#warnBox").innerHTML = `<p class="warn">Chưa tải được danh sách mod của trang trade. Nút Mở trade vẫn chạy với mod đã lưu.</p>`;
+  leagues = (lg && lg.list) || [{id: "Standard", label: "Standard"}];
+  let sv = null; try { sv = localStorage.getItem("tradeLeague"); } catch {}
+  $("#league").innerHTML = leagues.map(l => `<option value="${esc(l.id)}">${esc(l.label)}</option>`).join("");
+  const def = leagues.find(l => l.slug === ((lg && lg.default) || "season")) || leagues[0];
+  $("#league").value = leagues.some(l => l.id === sv) ? sv : def.id;
+  if (mk) { exPerDiv = mk.exalted_per_divine || 0; window._mkNames = [];
+    for (const g of mk.groups || []) for (const x of g.items || []) { priceMap[x.name.toLowerCase()] = x.divine; window._mkNames.push(x.name); } }
+  initState(); sortItems(); render();
+}
+
+// sự kiện
+$("#league").addEventListener("change", () => { try { localStorage.setItem("tradeLeague", league()); } catch {} if (editing != null) readDraft(); render(); });
+$("#groups").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { grp = b.dataset.g; render(); } });
+$("#addBtn").addEventListener("click", () => {
+  state.items.unshift({id: newId(), g: "mine", n: "", mods: [], need: 1}); save();
+  if (grp !== "all" && grp !== "mine") grp = "all";
+  sortItems(); startEdit(state.items.findIndex(x => x.g === "mine" && !x.n && !x.type && !x.name && !(x.mods || []).length));
+});
+$("#list").addEventListener("click", e => {
+  const card = e.target.closest(".card"); if (!card) return;
+  const i = +card.dataset.i, act = e.target.closest("[data-act]")?.dataset.act;
+  const sug = e.target.closest(".sug button");
+  if (sug) { readDraft(); const r = sug.closest(".mrow"), m = draft.mods[+r.dataset.j];
+    m.id = sug.dataset.id; m.t = idText[m.id].t; render(); syncTry(); return; }
+  if (!act) return;
+  if (act === "edit") return startEdit(i);
+  if (act === "dup") { const c = clone(state.items[i]); c.id = newId(); c.n = (c.n || "") + " (bản sao)"; c.g = "mine"; state.items.push(c); save(); sortItems(); render(); return; }
+  if (act === "up") { const [x] = state.items.splice(i, 1); state.items.unshift(x); save(); sortItems(); render(); return; }
+  if (act === "try") { readDraft(); syncTry(); return; }
+  readDraft();
+  if (act === "addmod") { draft.mods.push({id: "", t: "", min: "", max: "", opt: false}); render(); $(".card.edit .mrow:last-child .mt")?.focus(); return; }
+  if (act === "delmod") { draft.mods.splice(+e.target.closest(".mrow").dataset.j, 1); render(); return; }
+  if (act === "cancel") { const it = state.items[i]; if (!it.n && !it.type && !it.name && !(it.mods || []).length) { state.items.splice(i, 1); save(); } return stopEdit(); }
+  if (act === "del") { if (confirm(`Xoá "${draft.n || draft.type || "món này"}"?`)) { state.items.splice(i, 1); save(); stopEdit(); } return; }
+  if (act === "save") {
+    draft.mods = draft.mods.filter(m => m.id);
+    if (!draft.n) draft.n = draft.name || draft.type || "Món của tôi";
+    state.items[i] = draft; save(); editing = null; draft = null; sortItems(); render(); return;
+  }
+});
+$("#list").addEventListener("input", e => {
+  if (e.target.classList.contains("mt")) { const r = e.target.closest(".mrow"); readDraft(); draft.mods[+r.dataset.j].id = ""; e.target.classList.remove("bad"); showSug(e.target); return; }
+  if (e.target.dataset.f === "name") { const b = uniBase[e.target.value.trim().toLowerCase()]; if (b) { $('.card.edit [data-f="type"]').value = b; $('.card.edit [data-f="rar"]').value = "unique"; } }
+  if (editing != null) { readDraft(); syncTry(); }
+});
+$("#list").addEventListener("change", () => { if (editing != null) { readDraft(); syncTry(); } });
+document.addEventListener("click", e => { if (!e.target.closest(".mrow")) document.querySelectorAll(".sug").forEach(s => s.remove()); });
+$("#list").addEventListener("keydown", e => {
+  if (e.target.classList.contains("mt") && e.key === "Enter") { e.preventDefault(); $(".sug button", e.target.closest(".mrow"))?.click(); }
+});
+
+$("#expBtn").addEventListener("click", async () => {
+  const s = JSON.stringify({tradeItems: state}); $("#io").value = s;
+  try { await navigator.clipboard.writeText(s); $("#ioMsg").textContent = "Đã sao chép. Dán vào ô này trên máy kia rồi bấm Nhập."; }
+  catch { $("#io").select(); $("#ioMsg").textContent = "Đã hiện danh sách trong ô trên, hãy tự sao chép."; }
+});
+$("#impBtn").addEventListener("click", () => {
+  try { const d = JSON.parse($("#io").value); const s = d.tradeItems || d; if (!Array.isArray(s.items)) throw 0;
+    state = s; save(); editing = null; sortItems(); render(); $("#ioMsg").textContent = `Đã nhập ${s.items.length} món.`; }
+  catch { $("#ioMsg").textContent = "Đoạn chữ không đúng định dạng, hãy sao chép lại."; }
+});
+$("#resetBtn").addEventListener("click", () => {
+  if (!confirm("Xoá mọi chỉnh sửa và món bạn tự thêm, quay về danh sách gợi ý gốc?")) return;
+  try { localStorage.removeItem(KEY); } catch {} editing = null; initState(); sortItems(); render(); $("#ioMsg").textContent = "Đã khôi phục gợi ý gốc.";
+});
+main();
+</script>
+</body>
+</html>

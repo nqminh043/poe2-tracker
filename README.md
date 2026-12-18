@@ -19,6 +19,7 @@ Trên điện thoại: mở link, bấm **Chia sẻ → Thêm vào màn hình ch
 | Craft | Tập craft: chọn đồ gốc và item level, bấm Transmute, Augment, Alchemy, Regal, Exalted, Chaos, Annul, Essence như trong game. Đếm currency đã tiêu theo giá hiện tại, đánh dấu ★ mod đáng tiền theo meta, nút mở trang trade với sẵn đồ vừa craft. Tỉ lệ ra mod là ước lượng. |
 | Tra cứu | Tra gem, unique, mod craft, rune, soul core, đồ gốc như poe2db; nút chuyển **Bản gốc / Tiếng Việt**; tự cập nhật khi game có bản mới. |
 | Công cụ | Link công cụ miễn phí và tình trạng từng nguồn dữ liệu. |
+| Trang **Tìm đồ trên trade** (`trade.html`, link ở đầu trang) | Danh sách đồ gợi ý (đồ farm để bán, đồ cho build), giá poe.ninja kèm theo. Bấm **Sửa** để đổi tên unique, loại đồ, độ hiếm, item level, giá tối đa, thêm/bớt mod (gõ vài chữ là gợi ý mod của trang trade, đặt min/max, bắt buộc hoặc tuỳ chọn). **Mở trade** mở trang trade chính thức với bộ lọc điền sẵn. Bản sửa lưu trong trình duyệt; có nút sao chép danh sách sang máy khác. Gợi ý gốc nằm ở `docs/data/trade_presets.json`: thêm món với `id` mới thì trang tự thêm cho bạn, không mất bản đã sửa. |
 
 Lời khuyên được viết tự động theo quy tắc từ số liệu giá của [poe.ninja](https://poe.ninja/poe2/economy). Đây là gợi ý, không phải lời khuyên chắc chắn đúng.
 
