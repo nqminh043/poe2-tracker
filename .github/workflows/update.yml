@@ -44,6 +44,9 @@ jobs:
       - name: Cập nhật danh sách mod trade
         if: always()
         run: python scripts/update_trade_stats.py
+      - name: Danh sách mod có sẵn của Tablet và Waystone
+        if: always()
+        run: python scripts/build_mod_pools.py
       - name: Cập nhật loot filter NeverSink
         if: always()
         run: python scripts/update_filters.py

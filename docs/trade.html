@@ -50,6 +50,7 @@ textarea{height:140px;font:12px/1.4 ui-monospace,monospace;background:var(--surf
 .grid .w2{grid-column:span 2}.grid .w3{grid-column:1/-1}
 .mrow{display:grid;grid-template-columns:1fr 78px 78px auto auto;gap:6px;align-items:center;margin:6px 0;position:relative}
 .mrow .opt{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.mrow .rng{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:-3px}
 .mrow .x{border:0;background:none;color:var(--down);font-size:18px;cursor:pointer;padding:0 4px}
 .mrow .bad{border-color:var(--down)}
 .sug{position:absolute;left:0;right:0;top:100%;z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:280px;overflow:auto}
@@ -62,7 +63,7 @@ details summary{cursor:pointer;font-weight:600}
 .trtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
 .trtab td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:top}
 .up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
-@media (max-width:640px){.bar{position:static}.grid{grid-template-columns:1fr 1fr}.grid .w2{grid-column:1/-1}.mrow{grid-template-columns:1fr 64px 64px;}.mrow .opt{grid-column:1/3}.mrow .x{justify-self:end}input,select{font-size:16px}}
+@media (max-width:640px){.bar{position:static}.grid{grid-template-columns:1fr 1fr}.grid .w2{grid-column:1/-1}.mrow{grid-template-columns:1fr 64px 64px;}.mrow .mo{grid-column:1/3}.mrow .x{justify-self:end}input,select{font-size:16px}}
 </style>
 </head>
 <body>
@@ -123,7 +124,7 @@ const KEY = "tradeItems";
 const CATS = [["", "Bất kỳ"], ["accessory.ring", "Ring"], ["accessory.amulet", "Amulet"], ["accessory.belt", "Belt"],
   ["armour.helmet", "Helmet"], ["armour.chest", "Body Armour"], ["armour.gloves", "Gloves"], ["armour.boots", "Boots"],
   ["armour.shield", "Shield"], ["armour.buckler", "Buckler"], ["armour.focus", "Focus"], ["armour.quiver", "Quiver"],
-  ["flask.life", "Life Flask"], ["flask.mana", "Mana Flask"], ["jewel", "Jewel"],
+  ["flask.life", "Life Flask"], ["flask.mana", "Mana Flask"], ["jewel", "Jewel"], ["map.waystone", "Waystone"],
   ["weapon.bow", "Bow"], ["weapon.crossbow", "Crossbow"], ["weapon.spear", "Spear"], ["weapon.warstaff", "Quarterstaff"],
   ["weapon.staff", "Staff"], ["weapon.wand", "Wand"], ["weapon.sceptre", "Sceptre"], ["weapon.onemace", "One Hand Mace"], ["weapon.twomace", "Two Hand Mace"]];
 const RARS = [["", "Bất kỳ"], ["nonunique", "Không phải unique"], ["rare", "Rare"], ["magic", "Magic"], ["normal", "Normal"], ["unique", "Unique"]];
@@ -164,6 +165,14 @@ function buildQuery(it) {
   if (it.type) q.query.type = it.type.trim();
   const tf = {}, mf = {}, rf = {}, fl = {};
   if (it.cat) tf.category = {option: it.cat};
+  if (isWay(it)) { // waystone: lọc theo tier của trang trade thay vì tên
+    const w = it.wf || {}, tm = /Tier (\d+)/i.exec(it.type || ""); delete q.query.type; tf.category = {option: "map.waystone"};
+    const mpf = {}, lo = +w.tmin || (tm ? +tm[1] : 0), hi = +w.tmax || (tm && !+w.tmin ? +tm[1] : 0);
+    if (lo || hi) mpf.map_tier = Object.assign({}, lo ? {min: lo} : {}, hi ? {max: hi} : {});
+    if (+w.bonus) mpf.map_bonus = {min: +w.bonus}; if (+w.iir) mpf.map_iir = {min: +w.iir}; if (+w.pack) mpf.map_packsize = {min: +w.pack};
+    if (Object.keys(mpf).length) fl.map_filters = {filters: mpf};
+    if (w.cor) mf.corrupted = {option: w.cor};
+  }
   if (it.rar) tf.rarity = {option: it.rar};
   if (+it.ilvl) mf.ilvl = {min: +it.ilvl};
   if (it.price && +it.price.max) rf.price = Object.assign({max: +it.price.max}, it.price.cur ? {option: it.price.cur} : {});
@@ -171,10 +180,13 @@ function buildQuery(it) {
   if (Object.keys(mf).length) fl.misc_filters = {filters: mf};
   if (Object.keys(rf).length) fl.trade_filters = {filters: rf};
   if (Object.keys(fl).length) q.query.filters = fl;
-  const f = (m) => { const o = {id: m.id}, v = {}; if (m.min !== "" && m.min != null && !isNaN(+m.min)) v.min = +m.min; if (m.max !== "" && m.max != null && !isNaN(+m.max)) v.max = +m.max; if (Object.keys(v).length) o.value = v; return o; };
+  const f = (m) => { const o = {id: m.id}, v = {}; let lo = (m.min !== "" && m.min != null && !isNaN(+m.min)) ? +m.min : null, hi = (m.max !== "" && m.max != null && !isNaN(+m.max)) ? +m.max : null;
+    if (m.neg) [lo, hi] = [hi == null ? null : -hi, lo == null ? null : -lo]; // mod "reduced" = số âm trên trade
+    if (lo != null) v.min = lo; if (hi != null) v.max = hi; if (Object.keys(v).length) o.value = v; return o; };
   const mods = (it.mods || []).filter(m => m.id);
-  const req = mods.filter(m => !m.opt), opt = mods.filter(m => m.opt);
+  const req = mods.filter(m => kindOf(m) === "req"), opt = mods.filter(m => kindOf(m) === "opt"), no = mods.filter(m => kindOf(m) === "not");
   q.query.stats.push({type: "and", filters: req.map(f)});
+  if (no.length) q.query.stats.push({type: "not", filters: no.map(m => ({id: m.id}))});
   if (opt.length) q.query.stats.push({type: "count", value: {min: Math.max(1, Math.min(opt.length, +it.need || 1))}, filters: opt.map(f)});
   return q;
 }
@@ -187,7 +199,7 @@ function fmtPrice(div) {
   return `${div.toFixed(3)} Div`;
 }
 const label = (arr, v) => (arr.find(a => a[0] === (v || "")) || [, v])[1];
-const modText = (m) => idText[m.id] ? idText[m.id].t : (m.t || m.id);
+const modText = (m) => m.neg ? (m.t || m.id) : idText[m.id] ? idText[m.id].t : (m.t || m.id);
 function modLine(m) {
   const r = [m.min, m.max].map(x => (x === "" || x == null) ? null : x);
   const range = r[0] != null && r[1] != null ? ` (${r[0]}–${r[1]})` : r[0] != null ? ` (≥ ${r[0]})` : r[1] != null ? ` (≤ ${r[1]})` : "";
@@ -200,12 +212,16 @@ function viewCard(it, i) {
   const what = [it.name ? `<span class="uni">${esc(it.name)}</span>` : "", it.type ? esc(it.type) : "", it.cat ? esc(label(CATS, it.cat)) : "",
     it.rar ? esc(label(RARS, it.rar)) : "", +it.ilvl ? `item level ≥ ${+it.ilvl}` : "",
     stOf(it) !== "securable" ? esc("Cách mua: " + label(STATUS, stOf(it))) : "", it.price && +it.price.max ? `giá ≤ ${+it.price.max} ${esc(label(CURS, it.price.cur))}` : ""].filter(Boolean).join(" · ");
-  const mods = it.mods || [], req = mods.filter(m => !m.opt), opt = mods.filter(m => m.opt);
+  const mods = it.mods || [], req = mods.filter(m => kindOf(m) === "req"), opt = mods.filter(m => kindOf(m) === "opt"), no = mods.filter(m => kindOf(m) === "not");
+  const w = it.wf || {}, wl = isWay(it) ? [+w.tmin || +w.tmax ? `Tier ${+w.tmin || 1}–${+w.tmax || 16}` : "", +w.bonus ? `Waystone drop chance ≥ ${+w.bonus}%` : "", +w.iir ? `Item Rarity ≥ ${+w.iir}%` : "",
+    +w.pack ? `Pack Size ≥ ${+w.pack}%` : "", w.cor === "true" ? "đã corrupt" : w.cor === "false" ? "chưa corrupt" : ""].filter(Boolean).join(" · ") : "";
   return `<div class="card" data-i="${i}">
     <div class="top"><h3>${esc(it.n || it.name || it.type || "Món chưa đặt tên")}</h3>${pr != null ? `<span class="price">poe.ninja ~${fmtPrice(pr)}</span>` : ""}</div>
     ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
     <p class="meta" style="margin:0">${what || "Chưa chọn loại đồ"}</p>
     ${req.length ? `<ul class="mods">${req.map(modLine).join("")}</ul>` : ""}
+    ${wl ? `<p class="meta" style="margin:2px 0 0">${esc(wl)}</p>` : ""}
+    ${no.length ? `<p class="meta" style="margin:4px 0 0">Không có mod:</p><ul class="mods">${no.map(m => `<li>${esc(modText(m))}</li>`).join("")}</ul>` : ""}
     ${opt.length ? `<p class="meta" style="margin:4px 0 0">Thêm ít nhất ${Math.max(1, Math.min(opt.length, +it.need || 1))} trong:</p><ul class="mods">${opt.map(modLine).join("")}</ul>` : ""}
     <div class="acts">
       <a class="btn" href="${esc(tradeUrl(it))}" target="_blank" rel="noopener">Mở trade ↗</a>
@@ -218,14 +234,32 @@ function viewCard(it, i) {
 
 function opts(arr, v) { return arr.map(([k, t]) => `<option value="${esc(k)}"${(v || "") === k ? " selected" : ""}>${esc(t)}</option>`).join(""); }
 function modRow(m, j) {
-  const known = !!idText[m.id];
+  const known = !!idText[m.id], pm = poolMod(m), lim = pm && pm.lo != null ? ` min="${pm.lo}" max="${pm.hi}"` : "";
   return `<div class="mrow" data-j="${j}">
     <input type="text" class="mt${m.id && !known && ST.length ? " bad" : ""}" value="${esc(m.id ? modText(m) : "")}" placeholder="Gõ để tìm mod, vd: fire damage" autocomplete="off">
-    <input type="number" class="mn" step="any" value="${esc(m.min ?? "")}" placeholder="min">
-    <input type="number" class="mx" step="any" value="${esc(m.max ?? "")}" placeholder="max">
-    <label class="opt"><input type="checkbox" class="mo"${m.opt ? " checked" : ""}> tuỳ chọn</label>
+    <input type="number" class="mn" step="any"${lim} value="${esc(m.min ?? "")}" placeholder="${pm && pm.lo != null ? pm.lo : "min"}"${m.not ? " disabled" : ""}>
+    <input type="number" class="mx" step="any"${lim} value="${esc(m.max ?? "")}" placeholder="${pm && pm.hi != null ? pm.hi : "max"}"${m.not ? " disabled" : ""}>
+    <select class="mo" title="Loại điều kiện"><option value="req"${kindOf(m) === "req" ? " selected" : ""}>Bắt buộc</option><option value="opt"${kindOf(m) === "opt" ? " selected" : ""}>Tuỳ chọn</option><option value="not"${kindOf(m) === "not" ? " selected" : ""}>Không muốn</option></select>
     <button class="x" data-act="delmod" title="Xoá mod">×</button>
+    ${pm && pm.lo != null && !m.not ? `<span class="rng">Khoảng có thể ra: ${pm.lo}–${pm.hi}</span>` : ""}
   </div>`;
+}
+function poolSelect(it) {
+  const p = poolOf(it); if (!p) return `<p class="meta" style="margin:2px 0 4px">Gõ vài chữ tiếng Anh vào ô mod để tìm. Với Tablet và Waystone, ghi đúng tên ở ô "Loại gốc" (vd. Irradiated Tablet, Waystone (Tier 15)) để có danh sách mod có sẵn.</p>`;
+  const opt = p.mods.map(m => `<option value="${MP.mods.indexOf(m)}">${esc(m.t)}${m.lo != null ? ` (${m.lo}–${m.hi})` : ""}${m.d ? " [Desecrated]" : ""}</option>`).join("");
+  return `<select class="poolsel" style="margin:4px 0 6px"><option value="">+ Chọn mod có sẵn cho ${esc(p.name)} (${p.mods.length} mod)…</option>${opt}</select>
+    ${p.name === "Waystone" ? `<div class="acts" style="margin:0 0 6px"><button class="btn ghost sm" data-act="ignite">Tránh mod hại Ignite/Concoction</button></div>` : ""}`;
+}
+function wayFields(it) {
+  const w = it.wf || {}, tiers = [["", "–"], ...Array.from({length: 16}, (_, i) => [String(i + 1), String(i + 1)])];
+  return `<div class="sec">Lọc Waystone</div><div class="grid">
+    <label>Tier từ<select data-w="tmin">${opts(tiers, w.tmin)}</select></label>
+    <label>Tier đến<select data-w="tmax">${opts(tiers, w.tmax)}</select></label>
+    <label>Corrupt<select data-w="cor">${opts([["", "Bất kỳ"], ["false", "Chưa corrupt"], ["true", "Đã corrupt"]], w.cor)}</select></label>
+    <label>Waystone drop chance ≥ %<input type="number" data-w="bonus" min="0" max="500" value="${esc(w.bonus || "")}"></label>
+    <label>Item Rarity ≥ %<input type="number" data-w="iir" min="0" max="500" value="${esc(w.iir || "")}"></label>
+    <label>Pack Size ≥ %<input type="number" data-w="pack" min="0" max="200" value="${esc(w.pack || "")}"></label>
+  </div><p class="meta" style="margin:-2px 0 4px">Bỏ trống Tier thì lấy theo tên (vd. Waystone (Tier 15) = chỉ tier 15).</p>`;
 }
 function editCard(it, i) {
   const groups = Object.entries((P && P.groups) || {});
@@ -246,7 +280,9 @@ function editCard(it, i) {
       <label>Giá tối đa<input type="number" data-f="pmax" step="any" min="0" value="${esc(it.price && it.price.max || "")}" placeholder="bỏ trống = không giới hạn"></label>
       <label>Tính giá bằng<select data-f="pcur">${opts(CURS, it.price && it.price.cur)}</select></label>
     </div>
+    ${isWay(it) ? wayFields(it) : ""}
     <div class="sec">Mod</div>
+    ${poolSelect(it)}
     <div class="mods-ed">${(it.mods || []).map(modRow).join("")}</div>
     <div class="acts" style="align-items:center">
       <button class="btn ghost sm" data-act="addmod">+ Thêm mod</button>
@@ -287,7 +323,9 @@ function readDraft() {
     ilvl: v("ilvl"), st: v("st"), need: +v("need") || 1}); delete draft.any;
   draft.price = +v("pmax") ? {max: +v("pmax"), cur: v("pcur")} : null;
   c.querySelectorAll(".mrow").forEach(r => { const m = draft.mods[+r.dataset.j]; if (!m) return;
-    m.min = $(".mn", r).value; m.max = $(".mx", r).value; m.opt = $(".mo", r).checked; });
+    m.min = $(".mn", r).value; m.max = $(".mx", r).value; const k = $(".mo", r).value; m.opt = k === "opt"; m.not = k === "not"; if (!m.not) delete m.not; });
+  if (isWay(draft)) { const g = (f) => { const e = $(`[data-w="${f}"]`, c); return e ? e.value : ""; };
+    draft.wf = {tmin: g("tmin"), tmax: g("tmax"), bonus: g("bonus"), iir: g("iir"), pack: g("pack"), cor: g("cor")}; }
 }
 function syncTry() { const a = $('.card.edit [data-act="try"]'); if (a) a.href = tradeUrl(draft); }
 function startEdit(i) {
@@ -350,10 +388,15 @@ function renderTrends(T) {
     <details><summary>Món giảm mạnh nhất (bán sớm nếu đang giữ)</summary><table class="trtab"><tbody>${T.falling.map(itemRow).join("")}</tbody></table></details></div>`;
   $("#trendBox").innerHTML = h;
 }
-let TR = null;
+let TR = null, MP = null;
+const isWay = (it) => /^Waystone/i.test(it.type || "") || it.cat === "map.waystone";
+function poolOf(it) { if (!MP) return null; const k = isWay(it) ? "Waystone" : (it.type || "").trim(); const ix = MP.pools[k]; return ix ? {name: k, mods: ix.map(i => MP.mods[i])} : null; }
+function poolMod(m) { if (!MP || !m.id) return null; return MP.mods.find(x => x.id === m.id && !!x.neg === !!m.neg) || null; }
+const kindOf = (m) => m.not ? "not" : m.opt ? "opt" : "req";
+const IGNITE_BAD = ["Monster Elemental Resistances", "increased Ailment Threshold", "reduced Flask Charges", "Monster Damage Penetrates"];
 async function main() {
-  const [presets, stats, extra, lg, mk, tr] = await Promise.all([get("trade_presets"), get("trade_stats"), get("trade_stats_extra"), get("leagues"), get("market-season"), get("farm_trends")]);
-  TR = tr;
+  const [presets, stats, extra, lg, mk, tr, mp] = await Promise.all([get("trade_presets"), get("trade_stats"), get("trade_stats_extra"), get("leagues"), get("market-season"), get("farm_trends"), get("mod_pools")]);
+  TR = tr; MP = mp && mp.pools ? mp : null;
   P = presets || {groups: {mine: "Của tôi"}, items: []};
   if (!P.groups.mine) P.groups.mine = "Của tôi";
   $("#presetDate").textContent = P.updated || "";
@@ -394,6 +437,7 @@ $("#list").addEventListener("click", e => {
   if (act === "up") { const [x] = state.items.splice(i, 1); state.items.unshift(x); save(); sortItems(); render(); return; }
   if (act === "try") { readDraft(); syncTry(); return; }
   readDraft();
+  if (act === "ignite") { const p = poolOf(draft); if (p) for (const k of IGNITE_BAD) { const m = p.mods.find(x => x.t.includes(k)); if (m && !draft.mods.some(x => x.id === m.id)) draft.mods.push({id: m.id, t: m.t, min: "", max: "", not: true}); } render(); return; }
   if (act === "addmod") { draft.mods.push({id: "", t: "", min: "", max: "", opt: false}); render(); $(".card.edit .mrow:last-child .mt")?.focus(); return; }
   if (act === "delmod") { draft.mods.splice(+e.target.closest(".mrow").dataset.j, 1); render(); return; }
   if (act === "cancel") { const it = state.items[i]; if (!it.n && !it.type && !it.name && !(it.mods || []).length) { state.items.splice(i, 1); save(); } return stopEdit(); }
@@ -409,7 +453,19 @@ $("#list").addEventListener("input", e => {
   if (e.target.dataset.f === "name") { const b = uniBase[e.target.value.trim().toLowerCase()]; if (b) { $('.card.edit [data-f="type"]').value = b; $('.card.edit [data-f="rar"]').value = "unique"; } }
   if (editing != null) { readDraft(); syncTry(); }
 });
-$("#list").addEventListener("change", () => { if (editing != null) { readDraft(); syncTry(); } });
+$("#list").addEventListener("change", (e) => {
+  if (editing == null) return;
+  const t = e.target;
+  if (t.classList.contains("poolsel") && t.value !== "") { readDraft(); const m = MP.mods[+t.value];
+    if (!draft.mods.some(x => x.id === m.id && !!x.neg === !!m.neg)) draft.mods.push(Object.assign({id: m.id, t: m.t, min: m.lo ?? "", max: ""}, m.neg ? {neg: true} : {}));
+    render(); return; }
+  if ((t.classList.contains("mn") || t.classList.contains("mx")) && t.value !== "") { // giữ trong khoảng có thể ra
+    const lo = t.min !== "" ? +t.min : null, hi = t.max !== "" ? +t.max : null; let v = +t.value;
+    if (lo != null && v < lo) v = lo; if (hi != null && v > hi) v = hi; if (v !== +t.value) { t.value = v; t.classList.add("bad"); setTimeout(() => t.classList.remove("bad"), 1200); } }
+  readDraft();
+  if (t.classList.contains("mo") || t.dataset.f === "type" || t.dataset.f === "cat") { render(); return; }
+  syncTry();
+});
 document.addEventListener("click", e => { if (!e.target.closest(".mrow")) document.querySelectorAll(".sug").forEach(s => s.remove()); });
 $("#list").addEventListener("keydown", e => {
   if (e.target.classList.contains("mt") && e.key === "Enter") { e.preventDefault(); $(".sug button", e.target.closest(".mrow"))?.click(); }
