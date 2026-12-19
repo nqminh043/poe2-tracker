@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-20T02:08+07:00",
+ "updated": "2026-12-20T06:54+07:00",
  "items": [
+  {
+   "id": "gPNiknlCpXw",
+   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=gPNiknlCpXw",
+   "thumb": "https://i.ytimg.com/vi/gPNiknlCpXw/mqdefault.jpg",
+   "published": "2026-12-20T06:22+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
+    "💗 BIG THANKS TO MY EDITOR!"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "Qr6FVUrMmCA",
+   "title": "Why no CRAFTING GUIDE for specific items in PoE2?",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=Qr6FVUrMmCA",
+   "thumb": "https://i.ytimg.com/vi/Qr6FVUrMmCA/mqdefault.jpg",
+   "published": "2026-12-20T05:45+07:00",
+   "tags": [
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "z2AnBDPHNQQ",
+   "title": "🔴[LIVE] PoE 2 - Pushing Poison Whilrling Blades to the Limit",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=z2AnBDPHNQQ",
+   "thumb": "https://i.ytimg.com/vi/z2AnBDPHNQQ/mqdefault.jpg",
+   "published": "2026-12-20T05:22+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "IpKHGape1jQ",
    "title": "Second Mageblood of the League! PoE2 1.0",
@@ -81,22 +128,6 @@
    "short": false
   },
   {
-   "id": "z2AnBDPHNQQ",
-   "title": "🔴[LIVE] PoE 2 - Pushing Poison Whilrling Blades to the Limit",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=z2AnBDPHNQQ",
-   "thumb": "https://i.ytimg.com/vi/z2AnBDPHNQQ/mqdefault.jpg",
-   "published": "2026-12-19T14:55+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "zAFe1QGcxr0",
    "title": "PoE 2 Budget Crafting a Physical Dagger with Forgemarks",
    "channel": "Lolcohol",
@@ -124,23 +155,6 @@
    "tags": [],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "1NShfugXjiE",
-   "title": "[LIVE] SPECTRE MEGA BUDGET - CASTLE HUNTING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=1NShfugXjiE",
-   "thumb": "https://i.ytimg.com/vi/1NShfugXjiE/mqdefault.jpg",
-   "published": "2026-12-19T13:27+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
-    "💗 BIG THANKS TO MY EDITOR!"
-   ],
-   "level": "new",
    "short": false
   },
   {
@@ -766,22 +780,6 @@
    "published": "2026-12-15T02:00+07:00",
    "tags": [],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "Kq3lU9xGCN8",
-   "title": "There's a NEW SECRET Ascendancy Unlock for Ritualist in PoE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=Kq3lU9xGCN8",
-   "thumb": "https://i.ytimg.com/vi/Kq3lU9xGCN8/mqdefault.jpg",
-   "published": "2026-12-15T01:52+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Check out @KallTorak !"
-   ],
    "level": "mid",
    "short": false
   },
