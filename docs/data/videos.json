@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-19T05:03+07:00",
+ "updated": "2026-12-19T12:19+07:00",
  "items": [
+  {
+   "id": "2R93ps4lTW0",
+   "title": "all guides updates, crafting soon !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=2R93ps4lTW0",
+   "thumb": "https://i.ytimg.com/vi/2R93ps4lTW0/mqdefault.jpg",
+   "published": "2026-12-19T09:10+07:00",
+   "tags": [
+    "build",
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "F5t722lnsGU",
+   "title": "Castle League Mechanic in Path of Exile 2 - FULLY EXPLAINED!",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=F5t722lnsGU",
+   "thumb": "https://i.ytimg.com/vi/F5t722lnsGU/mqdefault.jpg",
+   "published": "2026-12-19T05:04+07:00",
+   "tags": [],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "gB6-DAHOlkk",
    "title": "Path of Exile 2 Army mechanic explained!",
@@ -86,21 +113,6 @@
     "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
     "💗 BIG THANKS TO MY EDITOR!"
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "2R93ps4lTW0",
-   "title": "all guides updates, crafting soon !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=2R93ps4lTW0",
-   "thumb": "https://i.ytimg.com/vi/2R93ps4lTW0/mqdefault.jpg",
-   "published": "2026-12-18T22:23+07:00",
-   "tags": [
-    "build",
-    "craft"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -769,21 +781,6 @@
    "short": false
   },
   {
-   "id": "PE9ubqKeqow",
-   "title": "Crafting is kinda NUTS now in PoE2 1.0",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=PE9ubqKeqow",
-   "thumb": "https://i.ytimg.com/vi/PE9ubqKeqow/mqdefault.jpg",
-   "published": "2026-12-14T05:50+07:00",
-   "tags": [
-    "craft",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "M9MY8FjJo_U",
    "title": "One Support to Save the Build | Path of Exile 2",
    "channel": "Palsteron",
@@ -830,20 +827,6 @@
     "Impale Traps swap feels great during endgame progression."
    ],
    "level": "adv",
-   "short": false
-  },
-  {
-   "id": "CfrDk73TEJc",
-   "title": "day 2 - shadow league start !guide - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=CfrDk73TEJc",
-   "thumb": "https://i.ytimg.com/vi/CfrDk73TEJc/mqdefault.jpg",
-   "published": "2026-12-13T18:46+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "new",
    "short": false
   },
   {

@@ -14,44 +14,26 @@
      "id": "divine",
      "name": "Divine Orb",
      "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
-     "divine": 0.9999,
-     "volume": 1.33,
-     "change_7d": 55.66,
-     "change_24h": 12.8,
+     "divine": 0.99995,
+     "volume": 2.83,
+     "change_7d": 16.32,
+     "change_24h": -8.8,
      "spark": [
       null,
       null,
       null,
       0,
-      41.55,
-      38.02,
-      55.66
+      41.11,
+      27.61,
+      16.32
      ]
     },
     {
-     "id": "chance",
-     "name": "Orb of Chance",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
-     "divine": 0.0789,
-     "volume": 0.08,
-     "change_7d": -85.56,
-     "change_24h": 116.5,
-     "spark": [
-      null,
-      null,
-      0,
-      -33.33,
-      -93.33,
-      null,
-      -85.56
-     ]
-    },
-    {
-     "id": "annul",
-     "name": "Orb of Annulment",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
-     "divine": 0.07272,
-     "volume": 0.01,
+     "id": "perfect-jewellers-orb",
+     "name": "Perfect Jeweller's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDMiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ac6398e6a0/CurrencyRerollSocketNumbers03.png",
+     "divine": 0.8718,
+     "volume": 0.15,
      "change_7d": 0,
      "change_24h": 0.0,
      "spark": [
@@ -65,139 +47,211 @@
      ]
     },
     {
-     "id": "chaos",
-     "name": "Chaos Orb",
-     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-     "divine": 0.0629,
-     "volume": 0.27,
-     "change_7d": 73.08,
-     "change_24h": 55.0,
+     "id": "greater-jewellers-orb",
+     "name": "Greater Jeweller's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7dd6ee75be/CurrencyRerollSocketNumbers02.png",
+     "divine": 0.13818,
+     "volume": 0.28,
+     "change_7d": -13.64,
+     "change_24h": -47.2,
      "spark": [
-      0,
-      0,
-      335.0,
       null,
-      60.0,
-      11.65,
-      73.08
+      null,
+      0,
+      36.36,
+      12.5,
+      63.64,
+      -13.64
      ]
     },
     {
-     "id": "gcp",
-     "name": "Gemcutter's Prism",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lHZW1RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f4bace18d7/CurrencyGemQuality.png",
-     "divine": 0.05454,
+     "id": "annul",
+     "name": "Orb of Annulment",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQW5udWxsT3JiIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2daba8ccca/AnnullOrb.png",
+     "divine": 0.13077,
      "volume": 0.02,
-     "change_7d": -56.52,
-     "change_24h": -23.5,
+     "change_7d": 50,
+     "change_24h": 50.0,
      "spark": [
       null,
       null,
       null,
+      null,
+      null,
       0,
-      -59.24,
-      -43.14,
-      -56.52
+      50
+     ]
+    },
+    {
+     "id": "chance",
+     "name": "Orb of Chance",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9VbmlxdWUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/93c6cc8d5b/CurrencyUpgradeToUnique.png",
+     "divine": 0.10897,
+     "volume": 0.07,
+     "change_7d": -83.33,
+     "change_24h": -75.0,
+     "spark": [
+      null,
+      null,
+      0,
+      -63.33,
+      null,
+      -33.33,
+      -83.33
      ]
     },
     {
      "id": "exalted",
      "name": "Exalted Orb",
      "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-     "divine": 0.03636,
-     "volume": 1.33,
-     "change_7d": -37.79,
-     "change_24h": -11.4,
+     "divine": 0.04359,
+     "volume": 2.83,
+     "change_7d": -22.42,
+     "change_24h": 9.1,
      "spark": [
       null,
       null,
       null,
       0,
-      -31.38,
-      -29.75,
-      -37.79
+      -32.73,
+      -28.9,
+      -22.42
+     ]
+    },
+    {
+     "id": "etcher",
+     "name": "Arcanist's Etcher",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25NYWdpY1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/516e8f1131/CurrencyWeaponMagicQuality.png",
+     "divine": 0.04359,
+     "volume": 0.15,
+     "change_7d": -77.78,
+     "change_24h": -77.8,
+     "spark": [
+      null,
+      null,
+      0,
+      null,
+      null,
+      null,
+      -77.78
+     ]
+    },
+    {
+     "id": "bauble",
+     "name": "Glassblower's Bauble",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lGbGFza1F1YWxpdHkiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1cec279e01/CurrencyFlaskQuality.png",
+     "divine": 0.04359,
+     "volume": 0.04,
+     "change_7d": 900,
+     "change_24h": 900.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      null,
+      900
+     ]
+    },
+    {
+     "id": "vaal",
+     "name": "Vaal Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lWYWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72bc84396c/CurrencyVaal.png",
+     "divine": 0.04359,
+     "volume": 0.01,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      0,
+      0
      ]
     },
     {
      "id": "lesser-jewellers-orb",
      "name": "Lesser Jeweller's Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxTb2NrZXROdW1iZXJzMDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0b9a43ed8/CurrencyRerollSocketNumbers01.png",
-     "divine": 0.03077,
-     "volume": 0.07,
-     "change_7d": -15.38,
-     "change_24h": 48.0,
+     "divine": 0.02397,
+     "volume": 0.08,
+     "change_7d": -45.0,
+     "change_24h": -6.4,
      "spark": [
       0,
       null,
       null,
       0,
-      -7.99,
-      -42.84,
-      -15.38
-     ]
-    },
-    {
-     "id": "artificers",
-     "name": "Artificer's Orb",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
-     "divine": 0.02424,
-     "volume": 0.04,
-     "change_7d": 33.33,
-     "change_24h": -56.5,
-     "spark": [
-      null,
-      null,
-      null,
-      0,
-      101.9,
-      206.7,
-      33.33
+      -12.12,
+      -41.24,
+      -45.0
      ]
     },
     {
      "id": "whetstone",
      "name": "Blacksmith's Whetstone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lXZWFwb25RdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/18715ea7be/CurrencyWeaponQuality.png",
-     "divine": 0.02055,
-     "volume": 0.08,
-     "change_7d": 3.62,
-     "change_24h": -1.9,
+     "divine": 0.02179,
+     "volume": 0.15,
+     "change_7d": -7.59,
+     "change_24h": -10.3,
      "spark": [
       null,
       null,
       null,
       null,
       0,
-      5.63,
-      3.62
+      2.97,
+      -7.59
+     ]
+    },
+    {
+     "id": "chaos",
+     "name": "Chaos Orb",
+     "icon": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+     "divine": 0.01453,
+     "volume": 0.03,
+     "change_7d": -66.67,
+     "change_24h": -73.0,
+     "spark": [
+      0,
+      null,
+      335.0,
+      0,
+      66.67,
+      23.26,
+      -66.67
      ]
     },
     {
      "id": "regal",
      "name": "Regal Orb",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlTWFnaWNUb1JhcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e8fb148e80/CurrencyUpgradeMagicToRare.png",
-     "divine": 0.01212,
-     "volume": 0.06,
-     "change_7d": -50.0,
-     "change_24h": -8.3,
+     "divine": 0.01189,
+     "volume": 0.07,
+     "change_7d": -59.09,
+     "change_24h": 63.6,
      "spark": [
       null,
       null,
       0,
-      50.0,
-      -54.0,
-      -45.45,
-      -50.0
+      -25.0,
+      -40.91,
+      -75.0,
+      -59.09
      ]
     },
     {
      "id": "scrap",
      "name": "Armourer's Scrap",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBcm1vdXJRdWFsaXR5Iiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d5868f596d/CurrencyArmourQuality.png",
-     "divine": 0.01212,
-     "volume": 0.04,
-     "change_7d": -16.67,
-     "change_24h": -66.7,
+     "divine": 0.0109,
+     "volume": 0.03,
+     "change_7d": -37.5,
+     "change_24h": -75.0,
      "spark": [
       null,
       null,
@@ -205,17 +259,35 @@
       0,
       null,
       150,
-      -16.67
+      -37.5
+     ]
+    },
+    {
+     "id": "artificers",
+     "name": "Artificer's Orb",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRFcXVpcG1lbnRTb2NrZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5131fd4774/CurrencyAddEquipmentSocket.png",
+     "divine": 0.00727,
+     "volume": 0.01,
+     "change_7d": -3.7,
+     "change_24h": null,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -3.7
      ]
     },
     {
      "id": "aug",
      "name": "Orb of Augmentation",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lBZGRNb2RUb01hZ2ljIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c8ad0ddc84/CurrencyAddModToMagic.png",
-     "divine": 0.00202,
-     "volume": 0.03,
-     "change_7d": -16.67,
-     "change_24h": 45.0,
+     "divine": 0.0017,
+     "volume": 0.05,
+     "change_7d": -41.67,
+     "change_24h": 1.5,
      "spark": [
       null,
       null,
@@ -223,25 +295,7 @@
       -62.5,
       -49.05,
       -42.52,
-      -16.67
-     ]
-    },
-    {
-     "id": "transmute",
-     "name": "Orb of Transmutation",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lVcGdyYWRlVG9NYWdpYyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f8e1ff9f8/CurrencyUpgradeToMagic.png",
-     "divine": 0.00191,
-     "volume": 0.09,
-     "change_7d": 47.37,
-     "change_24h": -41.7,
-     "spark": [
-      null,
-      null,
-      null,
-      0,
-      59.74,
-      152.7,
-      47.37
+      -41.67
      ]
     }
    ]
@@ -258,26 +312,7 @@
    "label": "Essence",
    "mechanic": "Essence",
    "hint": "Nhánh Essence trên cây atlas; waystone nhiều mod",
-   "items": [
-    {
-     "id": "greater-essence-of-abrasion",
-     "name": "Greater Essence of Abrasion",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXNzZW5jZS9HcmVhdGVyUGh5c2ljYWxFc3NlbmNlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a28c932def/GreaterPhysicalEssence.png",
-     "divine": 0.0629,
-     "volume": 0.01,
-     "change_7d": 0,
-     "change_24h": null,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      0
-     ]
-    }
-   ]
+   "items": []
   },
   {
    "type": "Breach",
@@ -307,20 +342,56 @@
    "hint": "Nhánh Abyss trên cây atlas",
    "items": [
     {
+     "id": "gnawed-collarbone",
+     "name": "Gnawed Collarbone",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkQ2xhdmljbGUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ff42f1ab47/GnawedClavicle.png",
+     "divine": 0.17436,
+     "volume": 0.03,
+     "change_7d": 166.7,
+     "change_24h": -20.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      233.3,
+      166.7
+     ]
+    },
+    {
      "id": "gnawed-jawbone",
      "name": "Gnawed Jawbone",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkSmF3Ym9uZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6d343a5e8d/GnawedJawbone.png",
-     "divine": 0.07272,
-     "volume": 0.02,
+     "divine": 0.08718,
+     "volume": 0.01,
      "change_7d": 100,
      "change_24h": 100.0,
      "spark": [
       null,
       null,
       0,
-      -16.67,
+      -33.33,
       0,
       0,
+      100
+     ]
+    },
+    {
+     "id": "gnawed-rib",
+     "name": "Gnawed Rib",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQWJ5c3MvR25hd2VkUmlicyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0581454e6/GnawedRibs.png",
+     "divine": 0.08718,
+     "volume": 0.01,
+     "change_7d": 100,
+     "change_24h": 100.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      null,
       100
      ]
     }
@@ -331,52 +402,14 @@
    "label": "Soul Core",
    "mechanic": null,
    "hint": null,
-   "items": [
-    {
-     "id": "soul-core-of-tacati",
-     "name": "Soul Core of Tacati",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL0dyZWF0ZXJTb3VsQ29yZUNoYW9zIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cd9c4fb0a7/GreaterSoulCoreChaos.png",
-     "divine": 0.03636,
-     "volume": 0.01,
-     "change_7d": -93.55,
-     "change_24h": -93.5,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      0,
-      -93.55
-     ]
-    }
-   ]
+   "items": []
   },
   {
    "type": "Runes",
    "label": "Rune",
    "mechanic": null,
    "hint": null,
-   "items": [
-    {
-     "id": "greater-iron-rune",
-     "name": "Greater Iron Rune",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmVUaWVyMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5fdc6a72ed/EnhanceRuneTier2.png",
-     "divine": 0.25452,
-     "volume": 0.04,
-     "change_7d": -12.5,
-     "change_24h": -12.5,
-     "spark": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      0,
-      -12.5
-     ]
-    }
-   ]
+   "items": []
   },
   {
    "type": "Fragments",
@@ -392,11 +425,29 @@
    "hint": null,
    "items": [
     {
-     "id": "uncut-skill-gem-19",
-     "name": "Uncut Skill Gem (Level 19)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.50904,
-     "volume": 0.08,
+     "id": "uncut-spirit-gem-10",
+     "name": "Uncut Spirit Gem (Level 10)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+     "divine": 0.08718,
+     "volume": 0.01,
+     "change_7d": 100,
+     "change_24h": 100.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      100
+     ]
+    },
+    {
+     "id": "uncut-spirit-gem-17",
+     "name": "Uncut Spirit Gem (Level 17)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+     "divine": 0.08718,
+     "volume": 0.01,
      "change_7d": 0,
      "change_24h": null,
      "spark": [
@@ -413,7 +464,7 @@
      "id": "uncut-skill-gem-14",
      "name": "Uncut Skill Gem (Level 14)",
      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
-     "divine": 0.03636,
+     "divine": 0.04359,
      "volume": 0.01,
      "change_7d": 0,
      "change_24h": null,
@@ -428,20 +479,74 @@
      ]
     },
     {
-     "id": "uncut-support-gem-5",
-     "name": "Uncut Support Gem (Level 5)",
-     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
-     "divine": 0.03636,
-     "volume": 0.1,
-     "change_7d": -80,
-     "change_24h": -60.0,
+     "id": "uncut-spirit-gem-4",
+     "name": "Uncut Spirit Gem (Level 4)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtQnVmZiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ab25e9aa3b/UncutSkillGemBuff.png",
+     "divine": 0.04359,
+     "volume": 0.01,
+     "change_7d": -90,
+     "change_24h": -90.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      -90
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-17",
+     "name": "Uncut Skill Gem (Level 17)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.04359,
+     "volume": 0.01,
+     "change_7d": 0,
+     "change_24h": 0.0,
      "spark": [
       null,
       null,
       null,
       null,
       0,
-      -50.0,
+      null,
+      0
+     ]
+    },
+    {
+     "id": "uncut-skill-gem-18",
+     "name": "Uncut Skill Gem (Level 18)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFNraWxsR2VtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/97f0ceba15/UncutSkillGem.png",
+     "divine": 0.04359,
+     "volume": 0.04,
+     "change_7d": 0,
+     "change_24h": 0.0,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "uncut-support-gem-5",
+     "name": "Uncut Support Gem (Level 5)",
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9VbmN1dFN1cHBvcnRHZW0iLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1ffe1c951/UncutSupportGem.png",
+     "divine": 0.04359,
+     "volume": 0.01,
+     "change_7d": -80,
+     "change_24h": -63.6,
+     "spark": [
+      null,
+      null,
+      null,
+      null,
+      0,
+      -45.0,
       -80
      ]
     }
@@ -467,7 +572,7 @@
  "source": "poe.ninja",
  "slug": "standard",
  "note": "league vĩnh viễn, giá thường khác mùa hiện tại",
- "updated": "2026-12-19T05:03+07:00",
+ "updated": "2026-12-19T12:18+07:00",
  "thresholds": {
   "min_volume": 10.0,
   "h24": 20.0,
