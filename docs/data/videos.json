@@ -1,6 +1,85 @@
 {
- "updated": "2026-12-19T19:18+07:00",
+ "updated": "2026-12-20T02:08+07:00",
  "items": [
+  {
+   "id": "IpKHGape1jQ",
+   "title": "Second Mageblood of the League! PoE2 1.0",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=IpKHGape1jQ",
+   "thumb": "https://i.ytimg.com/vi/IpKHGape1jQ/mqdefault.jpg",
+   "published": "2026-12-20T01:43+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "You know what's better than one Mageblood?"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "21Sd4V1YLns",
+   "title": "How to Craft a High-DPS Physical Bow for 1.0 on a Budget - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=21Sd4V1YLns",
+   "thumb": "https://i.ytimg.com/vi/21Sd4V1YLns/mqdefault.jpg",
+   "published": "2026-12-20T00:31+07:00",
+   "tags": [
+    "craft",
+    "news"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "cyJKJ2S5c64",
+   "title": "Crafting gear, expedition farmer !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=cyJKJ2S5c64",
+   "thumb": "https://i.ytimg.com/vi/cyJKJ2S5c64/mqdefault.jpg",
+   "published": "2026-12-19T23:09+07:00",
+   "tags": [
+    "build",
+    "farm",
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "jROFFM1aAGs",
+   "title": "How to FARM the NEW Castles in PoE2",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=jROFFM1aAGs",
+   "thumb": "https://i.ytimg.com/vi/jROFFM1aAGs/mqdefault.jpg",
+   "published": "2026-12-19T22:44+07:00",
+   "tags": [
+    "farm"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "LWTuJyAirXg",
+   "title": "Ultimate PoE2 Expedition Guide for Patch 1.0",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=LWTuJyAirXg",
+   "thumb": "https://i.ytimg.com/vi/LWTuJyAirXg/mqdefault.jpg",
+   "published": "2026-12-19T19:27+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Full Guide to Expedition for PoE2 Patch 1.0.",
+    "Expedition Tablet Regex",
+    "Magic: \"(xped)\" \"nca|ndo|^uniq|ant$\""
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "z2AnBDPHNQQ",
    "title": "🔴[LIVE] PoE 2 - Pushing Poison Whilrling Blades to the Limit",
@@ -679,22 +758,6 @@
    "short": false
   },
   {
-   "id": "ylkhkb0D7nw",
-   "title": "🔴[LIVE] PoE 2 Full Screen Poison Whirling Blades",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=ylkhkb0D7nw",
-   "thumb": "https://i.ytimg.com/vi/ylkhkb0D7nw/mqdefault.jpg",
-   "published": "2026-12-15T02:23+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "ty9_kHFuTXY",
    "title": "Can't Get Any Worse, Right? | Path of Exile 2",
    "channel": "Palsteron",
@@ -720,21 +783,6 @@
     "Check out @KallTorak !"
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "J8eQQMGDiXo",
-   "title": "What To Do After the Campaign in PoE2 1.0 - Quick Endgame Atlas Guide",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=J8eQQMGDiXo",
-   "thumb": "https://i.ytimg.com/vi/J8eQQMGDiXo/mqdefault.jpg",
-   "published": "2026-12-15T00:00+07:00",
-   "tags": [
-    "farm",
-    "news"
-   ],
-   "points": [],
-   "level": "adv",
    "short": false
   },
   {
@@ -780,21 +828,6 @@
     "Big changes since Day 1, I'm now running Vestige of Darkness to Blind, which works with the Stolen Sight Ascendancy node.",
     "Also picked up Releasing Toxin for the Cloud Vipers, and Living Lightning is now linked to Dart Traps (you need flat damage on a ring to…"
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "hn118Bfq03c",
-   "title": "Why I Swapped to Gas Arrow Infiltrator, Full 1.0 Build Guide - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=hn118Bfq03c",
-   "thumb": "https://i.ytimg.com/vi/hn118Bfq03c/mqdefault.jpg",
-   "published": "2026-12-14T08:52+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -979,24 +1012,6 @@
     "Classes Guide: COMING SOON"
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "qxH1Yp_a9Vw",
-   "title": "My PoE 2 Shadow Leaguestart Plans for Patch 1.0 | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=qxH1Yp_a9Vw",
-   "thumb": "https://i.ytimg.com/vi/qxH1Yp_a9Vw/mqdefault.jpg",
-   "published": "2026-12-10T09:22+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "[Pre-Nerfed] My PoE2 Shadow Leaguestart Build Guide for Patch 1.0!",
-    "This is the full plan for my Shadow Trapper Starter.",
-    "Planner is a placeholder for now and will be updated 3 hours before leaguestart once the datamine is done!"
-   ],
-   "level": "new",
    "short": false
   },
   {
