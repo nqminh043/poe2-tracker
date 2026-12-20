@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:54+07:00",
+ "updated": "2026-12-20T12:09+07:00",
  "items": [
   {
    "id": "gPNiknlCpXw",
@@ -20,7 +20,7 @@
   },
   {
    "id": "Qr6FVUrMmCA",
-   "title": "Why no CRAFTING GUIDE for specific items in PoE2?",
+   "title": "Why I dont teach crafting this way in PoE2",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=Qr6FVUrMmCA",
    "thumb": "https://i.ytimg.com/vi/Qr6FVUrMmCA/mqdefault.jpg",
@@ -181,21 +181,6 @@
    "published": "2026-12-19T05:04+07:00",
    "tags": [],
    "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "gB6-DAHOlkk",
-   "title": "Path of Exile 2 Army mechanic explained!",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=gB6-DAHOlkk",
-   "thumb": "https://i.ytimg.com/vi/gB6-DAHOlkk/mqdefault.jpg",
-   "published": "2026-12-19T04:54+07:00",
-   "tags": [],
-   "points": [
-    "Build your own base, explore the vast deserts, and see if you have what it takes to survive on Arrakis.",
-    "Zizaran explains the league mechanic of Path of Exile Conquerors of Wraeclast."
-   ],
    "level": "new",
    "short": false
   },
@@ -420,24 +405,6 @@
    "short": false
   },
   {
-   "id": "rjPZVydtcK8",
-   "title": "TRAPS ARE GETTING HUGE BUFFS - What It Means for My Shrapnel Trapper | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=rjPZVydtcK8",
-   "thumb": "https://i.ytimg.com/vi/rjPZVydtcK8/mqdefault.jpg",
-   "published": "2026-12-17T06:44+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "GGG just posted what they're working on and traps are getting a lot of buffs.",
-    "Going over how this affects my Shrapnel Trapper, plus the other trap changes like Rearm, Detonate, and the new Scattered Fragments…",
-    "These changes aren't live yet, I'll do an updated video once they're in and I've had time to test them."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "QmjO2UF_RQM",
    "title": "🔴[LIVE] PoE 2 - Poison Whirling Blades Blasting Endgame",
    "channel": "Lolcohol",
@@ -542,24 +509,6 @@
    "tags": [],
    "points": [],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "RpJjQ0L1xds",
-   "title": "Decree of Acuity is BROKEN on Traps - Shrapnel Trapper Day 3 UPDATE | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=RpJjQ0L1xds",
-   "thumb": "https://i.ytimg.com/vi/RpJjQ0L1xds/mqdefault.jpg",
-   "published": "2026-12-16T10:10+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Day 3 update on the Shrapnel Trapper, this one is mostly new tech.",
-    "Decree of Acuity reverses Blind on you, which combined with Stolen Sight is really strong, and I go over how Blind effect stacking works…",
-    "Also added Armour Explosion and Uruk's Smelting to Dart Trap, it helps a lot with clear."
-   ],
-   "level": "mid",
    "short": false
   },
   {
@@ -812,24 +761,6 @@
    "short": false
   },
   {
-   "id": "DGbWltX1xkk",
-   "title": "Goratha's Shrapnel Trapper Day 2 UPDATE - Found Some CRAZY Tech?! | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=DGbWltX1xkk",
-   "thumb": "https://i.ytimg.com/vi/DGbWltX1xkk/mqdefault.jpg",
-   "published": "2026-12-14T09:59+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Day 2 update on the Shrapnel Trapper.",
-    "Big changes since Day 1, I'm now running Vestige of Darkness to Blind, which works with the Stolen Sight Ascendancy node.",
-    "Also picked up Releasing Toxin for the Cloud Vipers, and Living Lightning is now linked to Dart Traps (you need flat damage on a ring to…"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "M9MY8FjJo_U",
    "title": "One Support to Save the Build | Path of Exile 2",
    "channel": "Palsteron",
@@ -871,41 +802,6 @@
     "build"
    ],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "M9OUANIbCe4",
-   "title": "They Fixed the Remnant Snapshot - Poison Bow Chayula UPDATED | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=M9OUANIbCe4",
-   "thumb": "https://i.ytimg.com/vi/M9OUANIbCe4/mqdefault.jpg",
-   "published": "2026-12-12T22:00+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "The Remnant snapshot tech on Poison Bow Chayula got stealth nerfed in 1.0.",
-    "In this video I go over the solutions on the tree and some of the options, I will be updating this asap whenever I find what I think is…"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "zk3FPfCBkfs",
-   "title": "Goratha's Day 1 Infiltrator Trapper - This Trap Combo is CRAZY?! | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=zk3FPfCBkfs",
-   "thumb": "https://i.ytimg.com/vi/zk3FPfCBkfs/mqdefault.jpg",
-   "published": "2026-12-12T21:45+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Day 1 update on the Infiltrator Trap Shadow.",
-    "Shrapnel Trap ended up being the big winner so far, it's doing a lot more of the work than I expected going in.",
-    "For clear I'm using Dart Traps from the first Ascendancy node linked to Chain and Bursting Plague."
-   ],
    "level": "mid",
    "short": false
   },
@@ -959,44 +855,6 @@
    "short": false
   },
   {
-   "id": "PsQltf46lLQ",
-   "title": "Goratha's Disciple of Varashta Plant League Start - Updated for PoE2 1.0!",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=PsQltf46lLQ",
-   "thumb": "https://i.ytimg.com/vi/PsQltf46lLQ/mqdefault.jpg",
-   "published": "2026-12-11T13:10+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Updating the Disciple of Varashta Plant build for PoE2 1.0.",
-    "The passive tree changed a lot this patch, most of the crit got removed off the tree and impale chance isn't on it anymore, so the build…",
-    "Dreadfist makes crits impale with it, so the plants stack impales on their own."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "yiwegiykosI",
-   "title": "Goratha's PoE2 1.0 League Start Plans - Infiltrator Shadow Traps & Impale Combos",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=yiwegiykosI",
-   "thumb": "https://i.ytimg.com/vi/yiwegiykosI/mqdefault.jpg",
-   "published": "2026-12-11T00:30+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "This is my league start plan for the Shadow in PoE2 1.0.",
-    "My first character is going Infiltrator with Traps.",
-    "There's no passive tree out yet so this isn't a finished build."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "v_U4k9koKrc",
    "title": "100 PoE 2 Tips and Tricks | Beginner to Advanced",
    "channel": "Palsteron",
@@ -1024,25 +882,6 @@
    ],
    "points": [
     "Overview of my plans, thoughts, and tips and tricks on starting as Shadow/Traps for the 1.0 Launch of PoE2!"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "NqopSENIwiQ",
-   "title": "PoE2 1.0 League Starter - Acolyte of Chayula Got BUFFED, Poison Bow is BACK",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=NqopSENIwiQ",
-   "thumb": "https://i.ytimg.com/vi/NqopSENIwiQ/mqdefault.jpg",
-   "published": "2026-12-09T13:21+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Updating the Poison Bow Acolyte of Chayula for PoE2 1.0, going over all the changes for the build and what I'm doing differently this…",
-    "Acolyte of Chayula is getting a few big buffs, and chaos bow skills and poison in general got a bit stronger too, so overall this is…",
-    "The two changes that hurt are the bleed chance supports getting removed, which breaks the old Herald of Blood interaction, and crit…"
    ],
    "level": "new",
    "short": false
