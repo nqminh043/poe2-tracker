@@ -1,6 +1,49 @@
 {
- "updated": "2026-12-20T19:26+07:00",
+ "updated": "2026-12-21T02:21+07:00",
  "items": [
+  {
+   "id": "DF4vmony-Bw",
+   "title": "That's NOT \"Resurrect at Checkpoint\" | Path of Exile 2",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=DF4vmony-Bw",
+   "thumb": "https://i.ytimg.com/vi/DF4vmony-Bw/mqdefault.jpg",
+   "published": "2026-12-21T02:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "FNwMWK9-rWs",
+   "title": "Testing new strats !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=FNwMWK9-rWs",
+   "thumb": "https://i.ytimg.com/vi/FNwMWK9-rWs/mqdefault.jpg",
+   "published": "2026-12-20T22:30+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "jt-5tFldjmo",
+   "title": "The Best Builds To Play in 1.0 - Week one Meta - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=jt-5tFldjmo",
+   "thumb": "https://i.ytimg.com/vi/jt-5tFldjmo/mqdefault.jpg",
+   "published": "2026-12-20T22:27+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [
+    "Builds used in this Video:"
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "siH_f5GUtkw",
    "title": "PoE2 is SO GOOD, but it needs harder endgame content",
@@ -710,20 +753,6 @@
    "short": false
   },
   {
-   "id": "jM8nttdLOHI",
-   "title": "1.0 infiltrator Bows !guide - poe2 part 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=jM8nttdLOHI",
-   "thumb": "https://i.ytimg.com/vi/jM8nttdLOHI/mqdefault.jpg",
-   "published": "2026-12-15T03:03+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "4CswK7P6aQs",
    "title": "How to use the NEW Crafting Currency in PoE2 1.0",
    "channel": "GhazzyTV",
@@ -780,20 +809,6 @@
    "points": [
     "Couldn't make PoE2 traps work to be satisfying enough."
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "GeeyJI8uZHc",
-   "title": "1.0 infiltrator Bows !guide - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=GeeyJI8uZHc",
-   "thumb": "https://i.ytimg.com/vi/GeeyJI8uZHc/mqdefault.jpg",
-   "published": "2026-12-14T18:29+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -980,22 +995,6 @@
     "There's no passive tree out yet so this isn't a finished build."
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "v_U4k9koKrc",
-   "title": "100 PoE 2 Tips and Tricks | Beginner to Advanced",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=v_U4k9koKrc",
-   "thumb": "https://i.ytimg.com/vi/v_U4k9koKrc/mqdefault.jpg",
-   "published": "2026-12-10T20:28+07:00",
-   "tags": [],
-   "points": [
-    "100x PoE2 Tips and Tricks for both Beginners and Veterans of Path of Exile 2.",
-    "Full Beginner Series",
-    "Classes Guide: COMING SOON"
-   ],
-   "level": "mid",
    "short": false
   },
   {
