@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-21T02:22+07:00",
+ "updated": "2026-12-21T07:25+07:00",
  "items": [
+  {
+   "source": "Tin chính thức PoE 2 (Steam)",
+   "title": "ExileCon 2026: Behind The Scenes",
+   "url": "https://store.steampowered.com/news/app/2694490/view/295712334915044530",
+   "date": "2026-12-21T03:07+07:00",
+   "points": [
+    "While we've shared many of the highlights from the event, there's a whole other side to ExileCon that you may not have seen.",
+    "From the preparations leading up to the convention to the moments in between, a tremendous amount of work went into bringing ExileCon to…",
+    "Today, we're taking you behind the scenes for a glimpse of what went on beyond the show floor, the people who made it all happen, and…"
+   ],
+   "tags": [],
+   "level": "mid"
+  },
   {
    "source": "GamesRadar+",
    "title": "Grinding Gear Games smashes Path of Exile 2 hotfix button within hours of players discovering hilariously simple invincibility build",
@@ -245,19 +258,6 @@
    ],
    "tags": [],
    "level": "adv"
-  },
-  {
-   "source": "Tin chính thức PoE 2 (Steam)",
-   "title": "Path of Exile 2 Full Release Discord Quest",
-   "url": "https://store.steampowered.com/news/app/2694490/view/561424071056687687",
-   "date": "2026-12-11T03:08+07:00",
-   "points": [
-    "Embody the Twilight Order with this ornate Avatar, with radiant flames culminating in a brilliant celestial glow.",
-    "Participation Times Dec 11, 2026, 11AM PST Dec 25, 2026, 5PM PST How do I participate?",
-    "Receive your exclusive Saviour avatar!"
-   ],
-   "tags": [],
-   "level": "mid"
   }
  ]
 }

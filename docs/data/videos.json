@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-21T02:21+07:00",
+ "updated": "2026-12-21T07:25+07:00",
  "items": [
+  {
+   "id": "OhQrjq2TlPA",
+   "title": "What's the funniest bug you've found in PoE2?",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=OhQrjq2TlPA",
+   "thumb": "https://i.ytimg.com/vi/OhQrjq2TlPA/mqdefault.jpg",
+   "published": "2026-12-21T06:30+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "DF4vmony-Bw",
    "title": "That's NOT \"Resurrect at Checkpoint\" | Path of Exile 2",
@@ -74,13 +86,12 @@
   },
   {
    "id": "gPNiknlCpXw",
-   "title": "[LIVE] NEW BUILD & CASTLE HUNTING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=gPNiknlCpXw",
    "thumb": "https://i.ytimg.com/vi/gPNiknlCpXw/mqdefault.jpg",
    "published": "2026-12-20T06:22+07:00",
    "tags": [
-    "build",
     "news"
    ],
    "points": [
@@ -550,18 +561,6 @@
    "short": false
   },
   {
-   "id": "ftvtCh_IIi4",
-   "title": "I voice acted a monster in PoE 2",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=ftvtCh_IIi4",
-   "thumb": "https://i.ytimg.com/vi/ftvtCh_IIi4/mqdefault.jpg",
-   "published": "2026-12-17T00:45+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "GKPi8eIWBhA",
    "title": "when you try to loot in Path of Exile 2",
    "channel": "GhazzyTV",
@@ -571,18 +570,6 @@
    "tags": [],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "dHx6NDFiDj8",
-   "title": "Is PoE2 too hard for new players?",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=dHx6NDFiDj8",
-   "thumb": "https://i.ytimg.com/vi/dHx6NDFiDj8/mqdefault.jpg",
-   "published": "2026-12-16T20:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
    "short": false
   },
   {
