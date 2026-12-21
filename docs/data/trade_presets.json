@@ -1,6 +1,6 @@
 {
- "v": 3,
- "updated": "2026-12-18 (trưa)",
+ "v": 4,
+ "updated": "2026-12-21",
  "note": "Gợi ý gốc cho trang Tìm đồ trade (docs/trade.html). Người dùng sửa trên trang, bản sửa lưu trong trình duyệt. Thêm món mới ở đây với id mới thì trang tự thêm vào danh sách của người dùng.",
  "groups": {
   "setup": "Mua để setup farm",
@@ -155,6 +155,274 @@
    ]
   },
   {
+   "id": "logbook-buy",
+   "g": "setup",
+   "n": "Expedition Logbook (mua để đi biển)",
+   "type": "Expedition Logbook",
+   "price": {
+    "max": 0.2,
+    "cur": "divine"
+   },
+   "note": "Vốn duy nhất của vòng đi biển (setup Logbook + Grand Expedition, 20-21/12). Giá ~0,13 div, mỗi vùng mở ra có ít nhất 1 Grand Expedition nên mua vẫn lời. Mua nhiều thì dùng Currency Exchange trong game sẽ rẻ hơn."
+  },
+  {
+   "id": "expedition-tablet-logbook",
+   "g": "setup",
+   "n": "Expedition Tablet ra nhiều Logbook",
+   "type": "Expedition Tablet",
+   "need": 1,
+   "note": "Dùng ở map thường để kiếm Logbook: 2 Expedition Tablet mỗi map. Cần ít nhất 1 trong các mod dưới; bấm Sửa để chuyển mod sang Bắt buộc nếu muốn chắc.",
+   "mods": [
+    {
+     "id": "explicit.stat_1083387327",
+     "t": "#% increased Quantity of Expedition Logbooks dropped by Runic Monsters in Map",
+     "min": 15,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_1640965354",
+     "t": "Map contains #% increased number of Runic Monster Markers",
+     "min": 15,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_779964546",
+     "t": "Expeditions have #% Surpassing chance to Duplicate Runic Monsters in Map",
+     "min": 30,
+     "opt": true
+    }
+   ]
+  },
+  {
+   "id": "expedition-tablet-remnant",
+   "g": "setup",
+   "n": "Expedition Tablet thêm Remnant (bản tối đa)",
+   "type": "Expedition Tablet",
+   "need": 1,
+   "note": "Cho bản Expedition tối đa: 3 Expedition Tablet với thêm Remnant, thêm Runic Modifier, Explosive to hơn.",
+   "mods": [
+    {
+     "id": "explicit.stat_3653794255",
+     "t": "Expeditions have #% Surpassing chance to contain an additional Verisium Remnant",
+     "min": 30,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_3871299443",
+     "t": "Verisium Remnants have #% chance to add an additional Runic Modifier in Map",
+     "min": 25,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_3039133122",
+     "t": "#% increased Expedition Explosive Area of Effect in Map",
+     "min": 5,
+     "opt": true
+    }
+   ]
+  },
+  {
+   "id": "forgotten-by-time",
+   "g": "setup",
+   "n": "Forgotten By Time (unique, nhân đôi Runic Monster)",
+   "name": "Forgotten By Time",
+   "type": "Expedition Tablet",
+   "rar": "unique",
+   "note": "Unique Expedition Tablet nhân đôi Runic Monster, tốt nhất để farm Logbook. poe.ninja chưa có giá, xem giá trên trang trade."
+  },
+  {
+   "id": "abyss-tablet-omen",
+   "g": "setup",
+   "n": "Abyss Tablet farm Omen (Amanamu)",
+   "type": "Abyss Tablet",
+   "need": 1,
+   "note": "2 Abyss Tablet rẻ cho farm omen: thêm Rare Monster từ Abyss và Monster Effectiveness. Farm rương (Ulaman) thì dùng thẻ Abyss Tablet cho farm rương.",
+   "mods": [
+    {
+     "id": "explicit.stat_243380454",
+     "t": "# additional Rare Monsters are spawned from Abysses in Map",
+     "min": 2,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_2065500219",
+     "t": "Monsters have #% increased Effectiveness",
+     "min": 10,
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_3793155082",
+     "t": "Map has #% increased number of Rare Monsters",
+     "min": 25,
+     "opt": true
+    }
+   ]
+  },
+  {
+   "id": "unforeseen-consequences",
+   "g": "setup",
+   "n": "Unforeseen Consequences (unique, thêm 14–18 Abyss)",
+   "name": "Unforeseen Consequences",
+   "type": "Abyss Tablet",
+   "rar": "unique",
+   "price": {
+    "max": 1.5,
+    "cur": "divine"
+   },
+   "note": "Ô tablet thứ 3 của bản Abyss tối đa: map thành Overrun. Chỉ dùng khi build đủ trâu (char Life thấp nên cẩn thận). Giá ~0,9 div (21/12)."
+  },
+  {
+   "id": "omen-sinistral-necromancy",
+   "g": "setup",
+   "n": "Omen of Sinistral Necromancy",
+   "type": "Omen of Sinistral Necromancy",
+   "price": {
+    "max": 0.5,
+    "cur": "divine"
+   },
+   "note": "Dùng cùng bone để Desecrate prefix lên Waystone, reveal ở Well of Souls, nhắm 'Area is overrun by the Abyssal' hoặc 'Abysses lead to an Abyssal Boss'. Giá ~0,33 div."
+  },
+  {
+   "id": "breach-tablet-flow",
+   "g": "setup",
+   "n": "Breach Tablet nhiều Hiveblood (of the Flow)",
+   "type": "Breach Tablet",
+   "note": "Mod quan trọng nhất cho Breach 1.0 là thêm Hiveblood (of the Flow, tìm loại ~60%). Muốn thêm Wombgift hoặc level Wombgift thì bấm Sửa, chọn từ danh sách mod có sẵn.",
+   "mods": [
+    {
+     "id": "explicit.stat_2778285247",
+     "t": "#% increased Quantity of Hiveblood found in Map",
+     "min": 45
+    }
+   ]
+  },
+  {
+   "id": "wraeclast-besieged",
+   "g": "setup",
+   "n": "Wraeclast Besieged (unique Breach, +120 giây)",
+   "name": "Wraeclast Besieged",
+   "type": "Breach Tablet",
+   "rar": "unique",
+   "note": "Unique Breach Tablet cộng 120 giây timer. Rất rẻ (~0,05 div)."
+  },
+  {
+   "id": "waystone-t16-safe",
+   "g": "setup",
+   "n": "Waystone (Tier 16) an toàn cho Concoction",
+   "type": "Waystone (Tier 16)",
+   "price": {
+    "max": 15,
+    "cur": "exalted"
+   },
+   "note": "Cho Breach (T15–16, layout thoáng) hoặc khi muốn juice hơn T15. Đã loại mod hại Ignite/Concoction, chỉ lấy waystone chưa corrupt.",
+   "wf": {
+    "tmin": "",
+    "tmax": "",
+    "bonus": "",
+    "iir": "",
+    "pack": "",
+    "cor": "false"
+   },
+   "mods": [
+    {
+     "id": "explicit.stat_1054098949",
+     "t": "#% Monster Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1898978455",
+     "t": "Monster Damage Penetrates #% Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1994551050",
+     "t": "Monsters have #% increased Ailment Threshold",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_2549889921",
+     "t": "Players gain #% reduced Flask Charges",
+     "min": "",
+     "max": "",
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "waystone-t15-abyss",
+   "g": "setup",
+   "n": "Waystone (Tier 15) có mod Desecrated Abyss",
+   "type": "Waystone (Tier 15)",
+   "note": "Waystone đã có sẵn mod Abyss (thay cho việc tự Desecrate bằng Omen of Sinistral Necromancy). Cần ít nhất 1 mod Abyss; vẫn loại mod hại Concoction.",
+   "need": 1,
+   "wf": {
+    "tmin": "",
+    "tmax": "",
+    "bonus": "",
+    "iir": "",
+    "pack": "",
+    "cor": "false"
+   },
+   "mods": [
+    {
+     "id": "explicit.stat_2741291867",
+     "t": "Area is overrun by the Abyssal",
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_2399592398",
+     "t": "Abysses lead to an Abyssal Boss",
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_360553763",
+     "t": "Abyssal Monsters have increased Difficulty and Reward for each closed Pit",
+     "opt": true
+    },
+    {
+     "id": "explicit.stat_1054098949",
+     "t": "#% Monster Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1898978455",
+     "t": "Monster Damage Penetrates #% Elemental Resistances",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_1994551050",
+     "t": "Monsters have #% increased Ailment Threshold",
+     "min": "",
+     "max": "",
+     "not": true
+    },
+    {
+     "id": "explicit.stat_2549889921",
+     "t": "Players gain #% reduced Flask Charges",
+     "min": "",
+     "max": "",
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "omen-chaotic-quantity",
+   "g": "setup",
+   "n": "Omen of Chaotic Quantity (bản tối đa, đắt)",
+   "type": "Omen of Chaotic Quantity",
+   "note": "Dùng trước lần Chaos lên Waystone để ra mod Item Quantity. Rất ít người bán, giá nhảy mạnh (~22 div ngày 21/12). Chỉ mua khi chạy bản tối đa."
+  },
+  {
    "id": "delirium-tablet",
    "g": "farm",
    "n": "Delirium Tablet",
@@ -251,6 +519,27 @@
    "n": "Expedition Logbook",
    "type": "Expedition Logbook",
    "note": "Rẻ nhưng bán nhanh."
+  },
+  {
+   "id": "breachlord-sac",
+   "g": "farm",
+   "n": "Breachlord Sac",
+   "type": "Breachlord Sac",
+   "note": "Món bán chính của Breach (~5,3 div)."
+  },
+  {
+   "id": "amanamus-gaze",
+   "g": "farm",
+   "n": "Amanamu's Gaze",
+   "type": "Amanamu's Gaze",
+   "note": "Rơi khi chọn Abyssal Eyes ở Vile Treasures (~6,5 div)."
+  },
+  {
+   "id": "tecrods-gaze",
+   "g": "farm",
+   "n": "Tecrod's Gaze",
+   "type": "Tecrod's Gaze",
+   "note": "Đang tăng mạnh (~20 div, +500% 7 ngày)."
   },
   {
    "id": "keelhaul",
