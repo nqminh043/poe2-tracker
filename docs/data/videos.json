@@ -1,6 +1,52 @@
 {
- "updated": "2026-12-21T17:42+07:00",
+ "updated": "2026-12-22T04:06+07:00",
  "items": [
+  {
+   "id": "6QoaeNprIXw",
+   "title": "Crafting High end gear for my Gas Arrow Build - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=6QoaeNprIXw",
+   "thumb": "https://i.ytimg.com/vi/6QoaeNprIXw/mqdefault.jpg",
+   "published": "2026-12-22T01:06+07:00",
+   "tags": [
+    "build",
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "I6rF0nX8y1A",
+   "title": "potential patch today !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=I6rF0nX8y1A",
+   "thumb": "https://i.ytimg.com/vi/I6rF0nX8y1A/mqdefault.jpg",
+   "published": "2026-12-21T22:54+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "iR7vpfyOkiM",
+   "title": "Why You Keep Dying With 6000 ES - PoE 2 1.0 #pathofexile2 #poe2  #gaming",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=iR7vpfyOkiM",
+   "thumb": "https://i.ytimg.com/vi/iR7vpfyOkiM/mqdefault.jpg",
+   "published": "2026-12-21T19:00+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "PoE Defences are like Onions."
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "FtllyIK5P_0",
    "title": "🔴[LIVE] PoE 2 - Hunting Magebloods",
@@ -47,13 +93,12 @@
   },
   {
    "id": "if3QHHw5qKc",
-   "title": "[LIVE] NEW BUILD & Castle Hunting - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Aniimo #ad - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=if3QHHw5qKc",
    "thumb": "https://i.ytimg.com/vi/if3QHHw5qKc/mqdefault.jpg",
    "published": "2026-12-21T12:58+07:00",
    "tags": [
-    "build",
     "news"
    ],
    "points": [
@@ -457,18 +502,6 @@
    "short": false
   },
   {
-   "id": "niYEX1KQvjk",
-   "title": "DO NOT download any Vibecoded tools in PoE2",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=niYEX1KQvjk",
-   "thumb": "https://i.ytimg.com/vi/niYEX1KQvjk/mqdefault.jpg",
-   "published": "2026-12-18T01:52+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "xyw_bUlKs2k",
    "title": "I GOT A MAGEBLOOD for the first time in POE2",
    "channel": "GhazzyTV",
@@ -641,20 +674,6 @@
    "short": false
   },
   {
-   "id": "iqU-YlRv8Ok",
-   "title": "Big upgrades today !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=iqU-YlRv8Ok",
-   "thumb": "https://i.ytimg.com/vi/iqU-YlRv8Ok/mqdefault.jpg",
-   "published": "2026-12-16T06:27+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "E_SfMRhlzvE",
    "title": "These Flying Wasps OBLITERATE EVERYTHING!! - PoE2 Spectre Infernalist Build Guide",
    "channel": "GhazzyTV",
@@ -696,21 +715,6 @@
    "tags": [],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "bWgTECplAQQ",
-   "title": "Updated Atlas & Tree Guide for 1.0 - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=bWgTECplAQQ",
-   "thumb": "https://i.ytimg.com/vi/bWgTECplAQQ/mqdefault.jpg",
-   "published": "2026-12-15T21:44+07:00",
-   "tags": [
-    "farm",
-    "news"
-   ],
-   "points": [],
-   "level": "new",
    "short": false
   },
   {
