@@ -1,13 +1,29 @@
 {
- "updated": "2026-12-22T09:42+07:00",
+ "updated": "2026-12-22T17:20+07:00",
  "items": [
   {
-   "id": "K5iYwNJG048",
-   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "id": "U-S6Ko6VL4U",
+   "title": "🔴[LIVE] PoE 2 - Whirling Blades - God Mode Activated",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=U-S6Ko6VL4U",
+   "thumb": "https://i.ytimg.com/vi/U-S6Ko6VL4U/mqdefault.jpg",
+   "published": "2026-12-22T16:20+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "JDcBZEDDshs",
+   "title": "[LIVE] SKELETON REAVERS & CASTLE HUNTING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=K5iYwNJG048",
-   "thumb": "https://i.ytimg.com/vi/K5iYwNJG048/mqdefault.jpg",
-   "published": "2026-12-22T06:10+07:00",
+   "url": "https://www.youtube.com/watch?v=JDcBZEDDshs",
+   "thumb": "https://i.ytimg.com/vi/JDcBZEDDshs/mqdefault.jpg",
+   "published": "2026-12-22T14:45+07:00",
    "tags": [
     "news"
    ],
@@ -15,6 +31,37 @@
     "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
     "💗 BIG THANKS TO MY EDITOR!"
    ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "l7jhf9Y5Xjg",
+   "title": "Big Mirror craft today, patch later? !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=l7jhf9Y5Xjg",
+   "thumb": "https://i.ytimg.com/vi/l7jhf9Y5Xjg/mqdefault.jpg",
+   "published": "2026-12-22T14:44+07:00",
+   "tags": [
+    "build",
+    "craft",
+    "news"
+   ],
+   "points": [],
+   "level": "adv",
+   "short": false
+  },
+  {
+   "id": "I6rF0nX8y1A",
+   "title": "potential patch today !build - poe2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=I6rF0nX8y1A",
+   "thumb": "https://i.ytimg.com/vi/I6rF0nX8y1A/mqdefault.jpg",
+   "published": "2026-12-22T10:38+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
    "level": "mid",
    "short": false
   },
@@ -44,21 +91,6 @@
    "tags": [
     "build",
     "craft"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "I6rF0nX8y1A",
-   "title": "potential patch today !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=I6rF0nX8y1A",
-   "thumb": "https://i.ytimg.com/vi/I6rF0nX8y1A/mqdefault.jpg",
-   "published": "2026-12-21T22:54+07:00",
-   "tags": [
-    "build",
-    "news"
    ],
    "points": [],
    "level": "mid",
@@ -684,24 +716,6 @@
     "build"
    ],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "sELKk1LwVwc",
-   "title": "PoE 2 - This TRIPLED my Whirling Blades Damage - Day 3 Build Update",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=sELKk1LwVwc",
-   "thumb": "https://i.ytimg.com/vi/sELKk1LwVwc/mqdefault.jpg",
-   "published": "2026-12-16T02:14+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Day 3 of my Poison Whirling Blades Infiltrator Build in Path of Exile 2, and Coward’s Legacy gave the build its biggest damage jump yet.",
-    "I’ll show you what changed in the low-life setup, how I’m getting full Armour Break with Whirling Blades, and why the upcoming Atsak’s…",
-    "PoE 2 - This TRIPLED my Whirling Blades Damage - Day 3 Build Update"
-   ],
    "level": "mid",
    "short": false
   },
