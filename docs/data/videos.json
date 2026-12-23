@@ -1,9 +1,39 @@
 {
- "updated": "2026-12-23T02:23+07:00",
+ "updated": "2026-12-23T08:26+07:00",
  "items": [
   {
+   "id": "U-S6Ko6VL4U",
+   "title": "🔴[LIVE] PoE 2 - Whirling Blades - God Mode Activated",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=U-S6Ko6VL4U",
+   "thumb": "https://i.ytimg.com/vi/U-S6Ko6VL4U/mqdefault.jpg",
+   "published": "2026-12-23T06:56+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "MU7l-Sujm-8",
+   "title": "100m+ DPS, Final Update for Gas Arrow Infiltrator, Full Build Guide - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=MU7l-Sujm-8",
+   "thumb": "https://i.ytimg.com/vi/MU7l-Sujm-8/mqdefault.jpg",
+   "published": "2026-12-23T02:27+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
    "id": "NTyg-84zDas",
-   "title": "Path of Exile 2 Launch - This is my FAVOURITE Season of all time",
+   "title": "I have never had this much fun in Path of Exile 2.",
    "channel": "Zizaran",
    "url": "https://www.youtube.com/watch?v=NTyg-84zDas",
    "thumb": "https://i.ytimg.com/vi/NTyg-84zDas/mqdefault.jpg",
@@ -50,24 +80,8 @@
    "short": false
   },
   {
-   "id": "U-S6Ko6VL4U",
-   "title": "🔴[LIVE] PoE 2 - Whirling Blades - God Mode Activated",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=U-S6Ko6VL4U",
-   "thumb": "https://i.ytimg.com/vi/U-S6Ko6VL4U/mqdefault.jpg",
-   "published": "2026-12-22T16:20+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "JDcBZEDDshs",
-   "title": "[LIVE] SKELETON REAVERS & CASTLE HUNTING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=JDcBZEDDshs",
    "thumb": "https://i.ytimg.com/vi/JDcBZEDDshs/mqdefault.jpg",
@@ -687,23 +701,6 @@
    "published": "2026-12-17T03:00+07:00",
    "tags": [],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "zhEqJPoNNBs",
-   "title": "Gas Arrow Shadow, The Best Bow Build in 1.0 - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=zhEqJPoNNBs",
-   "thumb": "https://i.ytimg.com/vi/zhEqJPoNNBs/mqdefault.jpg",
-   "published": "2026-12-17T02:08+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Read the full guide"
-   ],
    "level": "mid",
    "short": false
   },
