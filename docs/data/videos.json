@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-24T17:28+07:00",
+ "updated": "2026-12-25T01:48+07:00",
  "items": [
+  {
+   "id": "QTUktzoauLk",
+   "title": "The First Major Patch for Path of Exile 2 Launch - 1.0.1",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=QTUktzoauLk",
+   "thumb": "https://i.ytimg.com/vi/QTUktzoauLk/mqdefault.jpg",
+   "published": "2026-12-25T00:00+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "VSEiwtGrq5Q",
+   "title": "Fire Trap Infiltrator is CRAZY After the Buffs?! SSF HC Acts 1-3 | PoE2 1.0.1",
+   "channel": "Goratha",
+   "url": "https://www.youtube.com/watch?v=VSEiwtGrq5Q",
+   "thumb": "https://i.ytimg.com/vi/VSEiwtGrq5Q/mqdefault.jpg",
+   "published": "2026-12-24T23:02+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Started a new Fire Trap Infiltrator in SSF Hardcore after the 1.0.1 buffs.",
+    "This video only covers acts 1 to 3, but it's looking super strong so far.",
+    "The biggest change is Concussive Trap."
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "hEcum-xxFIs",
    "title": "PoE 2 Build Guides be like... #poe2 #pathofexile2 #gaming",
@@ -622,22 +654,6 @@
    "short": false
   },
   {
-   "id": "LYMtFmIZDbA",
-   "title": "Ice Shot Deadeye 1.0 Update, New Endgame & Flame of Hope Setup - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=LYMtFmIZDbA",
-   "thumb": "https://i.ytimg.com/vi/LYMtFmIZDbA/mqdefault.jpg",
-   "published": "2026-12-18T23:37+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "League start guide for ice shot: outube.com/watch?v=OBQQ1RGUwNs"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "jQqzPKIVfio",
    "title": "Earthshatter TItan Destroying PoE2 | Full Build Guide",
    "channel": "Palsteron",
@@ -1010,25 +1026,6 @@
     "Updating the Disciple of Varashta Plant build for PoE2 1.0.",
     "The passive tree changed a lot this patch, most of the crit got removed off the tree and impale chance isn't on it anymore, so the build…",
     "Dreadfist makes crits impale with it, so the plants stack impales on their own."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "yiwegiykosI",
-   "title": "Goratha's PoE2 1.0 League Start Plans - Infiltrator Shadow Traps & Impale Combos",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=yiwegiykosI",
-   "thumb": "https://i.ytimg.com/vi/yiwegiykosI/mqdefault.jpg",
-   "published": "2026-12-11T00:30+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "This is my league start plan for the Shadow in PoE2 1.0.",
-    "My first character is going Infiltrator with Traps.",
-    "There's no passive tree out yet so this isn't a finished build."
    ],
    "level": "new",
    "short": false
