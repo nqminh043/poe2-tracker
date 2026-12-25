@@ -1,6 +1,43 @@
 {
- "updated": "2026-12-25T01:48+07:00",
+ "updated": "2026-12-25T08:23+07:00",
  "items": [
+  {
+   "id": "TcjWpstUqrg",
+   "title": "Whirling Blades Has Gone TOO FAR - PoE 2 Assassin Build",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=TcjWpstUqrg",
+   "thumb": "https://i.ytimg.com/vi/TcjWpstUqrg/mqdefault.jpg",
+   "published": "2026-12-25T03:29+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [
+    "I think my PoE 2 Whirling Blades Assassin build might be about to ruin Mark's Christmas.",
+    "In this final build guide update for Path of Exile 2, I show you how I've min-maxed Whirling Blades Assassin to fire hundreds of…",
+    "We get into the Explosive Transmutation remnant loop, lucky critical damage against pinned enemies, Runic Ward stacking, low-life tech…"
+   ],
+   "level": "adv",
+   "short": false
+  },
+  {
+   "id": "pcEoEPPPcyM",
+   "title": "🔴[LIVE] PoE 2 - NEW PATCH! Max Juice Whirling Blades",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=pcEoEPPPcyM",
+   "thumb": "https://i.ytimg.com/vi/pcEoEPPPcyM/mqdefault.jpg",
+   "published": "2026-12-25T03:24+07:00",
+   "tags": [
+    "farm",
+    "news"
+   ],
+   "points": [
+    "Today I will be playing Path of Exile 2 1.0 league start!",
+    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
+    "Poison Whirling Blades Assassin League Start Build"
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "QTUktzoauLk",
    "title": "The First Major Patch for Path of Exile 2 Launch - 1.0.1",
@@ -47,25 +84,6 @@
     "Why are there so many \"ultimate best\" league starter guides for builds nobody has even played yet?"
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "pcEoEPPPcyM",
-   "title": "🔴[LIVE] PoE 2 - NEW PATCH! Max Juice Whirling Blades",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=pcEoEPPPcyM",
-   "thumb": "https://i.ytimg.com/vi/pcEoEPPPcyM/mqdefault.jpg",
-   "published": "2026-12-24T16:45+07:00",
-   "tags": [
-    "farm",
-    "news"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "mid",
    "short": false
   },
   {
@@ -623,22 +641,6 @@
    "tags": [],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "AX3VzqWcnuU",
-   "title": "🔴[LIVE] PoE 2 - MAGEBLOOD - Poison Whilrling Blades Infiltrator DAY 5",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=AX3VzqWcnuU",
-   "thumb": "https://i.ytimg.com/vi/AX3VzqWcnuU/mqdefault.jpg",
-   "published": "2026-12-19T03:04+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "new",
    "short": false
   },
   {
