@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-25T17:40+07:00",
+ "updated": "2026-12-26T01:44+07:00",
  "items": [
+  {
+   "id": "sd48rZnyPLs",
+   "title": "These Skeletons hit HARD!! - Raging Reavers Summoner Build Guide [PoE2 1.0]",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=sd48rZnyPLs",
+   "thumb": "https://i.ytimg.com/vi/sd48rZnyPLs/mqdefault.jpg",
+   "published": "2026-12-25T23:57+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [
+    "Link to the build guide!:",
+    "Full video on leveling is COMING SOON - STAY TUNED!"
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "rwMVFg04Ezs",
    "title": "They Said Daggers Were Bad in PoE 2 #poe2 #pathofexile2 #gaming",
@@ -872,22 +890,6 @@
    "short": false
   },
   {
-   "id": "4CswK7P6aQs",
-   "title": "How to use the NEW Crafting Currency in PoE2 1.0",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=4CswK7P6aQs",
-   "thumb": "https://i.ytimg.com/vi/4CswK7P6aQs/mqdefault.jpg",
-   "published": "2026-12-15T03:00+07:00",
-   "tags": [
-    "farm",
-    "craft",
-    "news"
-   ],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "ty9_kHFuTXY",
    "title": "Can't Get Any Worse, Right? | Path of Exile 2",
    "channel": "Palsteron",
@@ -1010,23 +1012,6 @@
     "Quick Recap for CHONK Traps through Act 1."
    ],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "K-B39vilVuM",
-   "title": "PIVOTING TO CHAYULA MONK TRAPS | PoE2 1.0 League Start Guide",
-   "channel": "Ventrua",
-   "url": "https://www.youtube.com/watch?v=K-B39vilVuM",
-   "thumb": "https://i.ytimg.com/vi/K-B39vilVuM/mqdefault.jpg",
-   "published": "2026-12-11T23:38+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Quick guide for chayula monk (chonk) traps for for the 1.0 Launch of PoE2!"
-   ],
-   "level": "new",
    "short": false
   }
  ]
