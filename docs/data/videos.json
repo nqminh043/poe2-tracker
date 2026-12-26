@@ -1,6 +1,47 @@
 {
- "updated": "2026-12-27T00:42+07:00",
+ "updated": "2026-12-27T04:55+07:00",
  "items": [
+  {
+   "id": "WdrKlPrzh6E",
+   "title": "Your Typical Fracturing Orb | Path of Exile 2",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=WdrKlPrzh6E",
+   "thumb": "https://i.ytimg.com/vi/WdrKlPrzh6E/mqdefault.jpg",
+   "published": "2026-12-27T02:00+07:00",
+   "tags": [
+    "craft"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "YeWhDxU3HnU",
+   "title": "How to Farm Ritual in 1.0, mageblood/hh Fishing - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=YeWhDxU3HnU",
+   "thumb": "https://i.ytimg.com/vi/YeWhDxU3HnU/mqdefault.jpg",
+   "published": "2026-12-27T01:13+07:00",
+   "tags": [
+    "farm",
+    "news"
+   ],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "z79fHfiaFME",
+   "title": "Tutorials are ACTUALLY Good in POE2!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=z79fHfiaFME",
+   "thumb": "https://i.ytimg.com/vi/z79fHfiaFME/mqdefault.jpg",
+   "published": "2026-12-27T00:52+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "u29u5jS0Xf8",
    "title": "[LIVE] GIGA MINIONS PUMPING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
@@ -618,22 +659,6 @@
    "short": false
   },
   {
-   "id": "cyJKJ2S5c64",
-   "title": "Crafting gear, expedition farmer !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=cyJKJ2S5c64",
-   "thumb": "https://i.ytimg.com/vi/cyJKJ2S5c64/mqdefault.jpg",
-   "published": "2026-12-20T12:11+07:00",
-   "tags": [
-    "build",
-    "farm",
-    "craft"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "Qr6FVUrMmCA",
    "title": "Why I dont teach crafting this way in PoE2",
    "channel": "GhazzyTV",
@@ -940,20 +965,6 @@
     "Big changes since Day 1, I'm now running Vestige of Darkness to Blind, which works with the Stolen Sight Ascendancy node.",
     "Also picked up Releasing Toxin for the Cloud Vipers, and Living Lightning is now linked to Dart Traps (you need flat damage on a ring to…"
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "M9MY8FjJo_U",
-   "title": "One Support to Save the Build | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=M9MY8FjJo_U",
-   "thumb": "https://i.ytimg.com/vi/M9MY8FjJo_U/mqdefault.jpg",
-   "published": "2026-12-14T02:00+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
    "level": "mid",
    "short": false
   }
