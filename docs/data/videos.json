@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-26T17:07+07:00",
+ "updated": "2026-12-27T00:42+07:00",
  "items": [
+  {
+   "id": "u29u5jS0Xf8",
+   "title": "[LIVE] GIGA MINIONS PUMPING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=u29u5jS0Xf8",
+   "thumb": "https://i.ytimg.com/vi/u29u5jS0Xf8/mqdefault.jpg",
+   "published": "2026-12-26T19:07+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
+    "💗 BIG THANKS TO MY EDITOR!"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "1xgdg9fFtrY",
+   "title": "FREE PASSIVE POINT - PoE2 #poe2  #pathofexile2",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=1xgdg9fFtrY",
+   "thumb": "https://i.ytimg.com/vi/1xgdg9fFtrY/mqdefault.jpg",
+   "published": "2026-12-26T19:00+07:00",
+   "tags": [],
+   "points": [
+    "Another tip from my \"50 THINGS YOU DIDN'T KNOW ABOUT PATH OF EXILE 2\" video.",
+    "Have you collected your FREE passive point?"
+   ],
+   "level": "new",
+   "short": false
+  },
   {
    "id": "HuoOGR-g36s",
    "title": "finishing temple / North karui is coming - !build - poe2 1.0",
@@ -87,23 +119,6 @@
    "points": [
     "Taking my Infiltrator up against the Arbiter of Ash and Arbiter of Divinity in Path of Exile 2.",
     "The daggers might be better at bossing than I thought!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "jirp8AtMPAQ",
-   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=jirp8AtMPAQ",
-   "thumb": "https://i.ytimg.com/vi/jirp8AtMPAQ/mqdefault.jpg",
-   "published": "2026-12-25T16:01+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
-    "💗 BIG THANKS TO MY EDITOR!"
    ],
    "level": "mid",
    "short": false
@@ -633,22 +648,6 @@
    "short": false
   },
   {
-   "id": "z2AnBDPHNQQ",
-   "title": "🔴[LIVE] PoE 2 - Pushing Poison Whilrling Blades to the Limit",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=z2AnBDPHNQQ",
-   "thumb": "https://i.ytimg.com/vi/z2AnBDPHNQQ/mqdefault.jpg",
-   "published": "2026-12-20T05:22+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "jROFFM1aAGs",
    "title": "How to FARM the NEW Castles in PoE2",
    "channel": "GhazzyTV",
@@ -955,41 +954,6 @@
     "build"
    ],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "M9OUANIbCe4",
-   "title": "They Fixed the Remnant Snapshot - Poison Bow Chayula UPDATED | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=M9OUANIbCe4",
-   "thumb": "https://i.ytimg.com/vi/M9OUANIbCe4/mqdefault.jpg",
-   "published": "2026-12-12T22:00+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "The Remnant snapshot tech on Poison Bow Chayula got stealth nerfed in 1.0.",
-    "In this video I go over the solutions on the tree and some of the options, I will be updating this asap whenever I find what I think is…"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "zk3FPfCBkfs",
-   "title": "Goratha's Day 1 Infiltrator Trapper - This Trap Combo is CRAZY?! | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=zk3FPfCBkfs",
-   "thumb": "https://i.ytimg.com/vi/zk3FPfCBkfs/mqdefault.jpg",
-   "published": "2026-12-12T21:45+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Day 1 update on the Infiltrator Trap Shadow.",
-    "Shrapnel Trap ended up being the big winner so far, it's doing a lot more of the work than I expected going in.",
-    "For clear I'm using Dart Traps from the first Ascendancy node linked to Chain and Bursting Plague."
-   ],
    "level": "mid",
    "short": false
   }
