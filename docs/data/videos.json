@@ -1,13 +1,43 @@
 {
- "updated": "2026-12-26T08:14+07:00",
+ "updated": "2026-12-26T17:07+07:00",
  "items": [
+  {
+   "id": "HuoOGR-g36s",
+   "title": "finishing temple / North karui is coming - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=HuoOGR-g36s",
+   "thumb": "https://i.ytimg.com/vi/HuoOGR-g36s/mqdefault.jpg",
+   "published": "2026-12-26T14:31+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "DSMGWUiWbB4",
+   "title": "YouTube Chat and Twitch Chat Are NOT the Same #poe2 #gaming #pathofexile2",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=DSMGWUiWbB4",
+   "thumb": "https://i.ytimg.com/vi/DSMGWUiWbB4/mqdefault.jpg",
+   "published": "2026-12-26T13:54+07:00",
+   "tags": [],
+   "points": [
+    "One has mysterious usernames and emotes, the other has real names and smiley faces straight out of 2007.",
+    "I love you both, I promise!"
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "Rl38UnuR9hg",
    "title": "Finishing temple, christmas stream - !build - poe2 1.0",
    "channel": "Fubgun",
    "url": "https://www.youtube.com/watch?v=Rl38UnuR9hg",
    "thumb": "https://i.ytimg.com/vi/Rl38UnuR9hg/mqdefault.jpg",
-   "published": "2026-12-26T03:03+07:00",
+   "published": "2026-12-26T08:21+07:00",
    "tags": [
     "build",
     "news"
@@ -63,7 +93,7 @@
   },
   {
    "id": "jirp8AtMPAQ",
-   "title": "[LIVE] MERRY XMAS MINION STREAM - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Lil Sis Take Over (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=jirp8AtMPAQ",
    "thumb": "https://i.ytimg.com/vi/jirp8AtMPAQ/mqdefault.jpg",
@@ -619,37 +649,6 @@
    "short": false
   },
   {
-   "id": "IpKHGape1jQ",
-   "title": "Second Mageblood of the League! PoE2 1.0",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=IpKHGape1jQ",
-   "thumb": "https://i.ytimg.com/vi/IpKHGape1jQ/mqdefault.jpg",
-   "published": "2026-12-20T01:43+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "You know what's better than one Mageblood?"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "21Sd4V1YLns",
-   "title": "How to Craft a High-DPS Physical Bow for 1.0 on a Budget - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=21Sd4V1YLns",
-   "thumb": "https://i.ytimg.com/vi/21Sd4V1YLns/mqdefault.jpg",
-   "published": "2026-12-20T00:31+07:00",
-   "tags": [
-    "craft",
-    "news"
-   ],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
    "id": "jROFFM1aAGs",
    "title": "How to FARM the NEW Castles in PoE2",
    "channel": "GhazzyTV",
@@ -990,22 +989,6 @@
     "Day 1 update on the Infiltrator Trap Shadow.",
     "Shrapnel Trap ended up being the big winner so far, it's doing a lot more of the work than I expected going in.",
     "For clear I'm using Dart Traps from the first Ascendancy node linked to Chain and Bursting Plague."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "5vmRIh1ao8s",
-   "title": "CHONK WAS BAD, NOW GOOD AGAIN | Act 4 Recap | PoE2 1.0 Release",
-   "channel": "Ventrua",
-   "url": "https://www.youtube.com/watch?v=5vmRIh1ao8s",
-   "thumb": "https://i.ytimg.com/vi/5vmRIh1ao8s/mqdefault.jpg",
-   "published": "2026-12-12T17:00+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Quick Recap for CHONK Traps through Act 4."
    ],
    "level": "mid",
    "short": false
