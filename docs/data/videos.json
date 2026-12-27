@@ -1,13 +1,31 @@
 {
- "updated": "2026-12-27T20:26+07:00",
+ "updated": "2026-12-28T02:50+07:00",
  "items": [
   {
-   "id": "OgTDZSr84sU",
-   "title": "Use your RUNES In POE2!!",
+   "id": "64PzrjWURIQ",
+   "title": "Lundara Tornado Infernalist Manastacker is Destroying PoE2's Endgame | Full Build Guide",
+   "channel": "Palsteron",
+   "url": "https://www.youtube.com/watch?v=64PzrjWURIQ",
+   "thumb": "https://i.ytimg.com/vi/64PzrjWURIQ/mqdefault.jpg",
+   "published": "2026-12-28T01:23+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [
+    "Tornado, with the help of the new Lundara's Gale Lineage Gem is cleaning up PoE2's endgame.",
+    "Full Maxroll Guide: coming soon!",
+    "Caster Twink Leveling: coming soon!"
+   ],
+   "level": "adv",
+   "short": false
+  },
+  {
+   "id": "JWhSCGfRUlw",
+   "title": "How Weapons ACTUALLY WORK In POE2",
    "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=OgTDZSr84sU",
-   "thumb": "https://i.ytimg.com/vi/OgTDZSr84sU/mqdefault.jpg",
-   "published": "2026-12-27T19:00+07:00",
+   "url": "https://www.youtube.com/watch?v=JWhSCGfRUlw",
+   "thumb": "https://i.ytimg.com/vi/JWhSCGfRUlw/mqdefault.jpg",
+   "published": "2026-12-28T01:00+07:00",
    "tags": [],
    "points": [],
    "level": "mid",
@@ -19,10 +37,37 @@
    "channel": "Zizaran",
    "url": "https://www.youtube.com/watch?v=-v7nDMj-uP8",
    "thumb": "https://i.ytimg.com/vi/-v7nDMj-uP8/mqdefault.jpg",
-   "published": "2026-12-27T13:01+07:00",
+   "published": "2026-12-28T00:10+07:00",
    "tags": [
     "farm"
    ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "WTtKto6GAxA",
+   "title": "50% more loot zone testing - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=WTtKto6GAxA",
+   "thumb": "https://i.ytimg.com/vi/WTtKto6GAxA/mqdefault.jpg",
+   "published": "2026-12-27T22:42+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "OgTDZSr84sU",
+   "title": "Use your RUNES In POE2!!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=OgTDZSr84sU",
+   "thumb": "https://i.ytimg.com/vi/OgTDZSr84sU/mqdefault.jpg",
+   "published": "2026-12-27T19:00+07:00",
+   "tags": [],
    "points": [],
    "level": "mid",
    "short": false
@@ -45,12 +90,13 @@
   },
   {
    "id": "dmF0hKD88gY",
-   "title": "[LIVE] Lil Sis Takeover (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] New Build Today? - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=dmF0hKD88gY",
    "thumb": "https://i.ytimg.com/vi/dmF0hKD88gY/mqdefault.jpg",
    "published": "2026-12-27T12:30+07:00",
    "tags": [
+    "build",
     "news"
    ],
    "points": [
@@ -658,23 +704,6 @@
    "short": false
   },
   {
-   "id": "jt-5tFldjmo",
-   "title": "The Best Builds To Play in 1.0 - Week one Meta - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=jt-5tFldjmo",
-   "thumb": "https://i.ytimg.com/vi/jt-5tFldjmo/mqdefault.jpg",
-   "published": "2026-12-20T22:27+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Builds used in this Video:"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "siH_f5GUtkw",
    "title": "PoE2 is SO GOOD, but it needs harder endgame content",
    "channel": "Zizaran",
@@ -949,20 +978,6 @@
    "published": "2026-12-15T02:00+07:00",
    "tags": [],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "BILK93Lkwls",
-   "title": "Why I Am Rerolling Out of Traps | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=BILK93Lkwls",
-   "thumb": "https://i.ytimg.com/vi/BILK93Lkwls/mqdefault.jpg",
-   "published": "2026-12-14T20:06+07:00",
-   "tags": [],
-   "points": [
-    "Couldn't make PoE2 traps work to be satisfying enough."
-   ],
    "level": "mid",
    "short": false
   },
