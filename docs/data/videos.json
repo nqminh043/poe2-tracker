@@ -1,6 +1,111 @@
 {
- "updated": "2026-12-27T12:53+07:00",
+ "updated": "2026-12-27T20:26+07:00",
  "items": [
+  {
+   "id": "OgTDZSr84sU",
+   "title": "Use your RUNES In POE2!!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=OgTDZSr84sU",
+   "thumb": "https://i.ytimg.com/vi/OgTDZSr84sU/mqdefault.jpg",
+   "published": "2026-12-27T19:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "-v7nDMj-uP8",
+   "title": "🟪 Farming 🟪 POE 2 LAUNCH! 🟪",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=-v7nDMj-uP8",
+   "thumb": "https://i.ytimg.com/vi/-v7nDMj-uP8/mqdefault.jpg",
+   "published": "2026-12-27T13:01+07:00",
+   "tags": [
+    "farm"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "AD0MoE3HKpY",
+   "title": "THIS Is Why PoE2 Is the Best Game #poe2 #pathofexile2 #gaming",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=AD0MoE3HKpY",
+   "thumb": "https://i.ytimg.com/vi/AD0MoE3HKpY/mqdefault.jpg",
+   "published": "2026-12-27T13:00+07:00",
+   "tags": [],
+   "points": [
+    "Path of Exile 2 is like being handed 10,000 LEGO pieces and told to go build whatever you can imagine.",
+    "That's what makes experimenting with builds so much fun, and why PoE is endlessly replayable.",
+    "What's the weirdest build you've made?"
+   ],
+   "level": "mid",
+   "short": true
+  },
+  {
+   "id": "dmF0hKD88gY",
+   "title": "[LIVE] Lil Sis Takeover (Ghazzy Zzz) - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=dmF0hKD88gY",
+   "thumb": "https://i.ytimg.com/vi/dmF0hKD88gY/mqdefault.jpg",
+   "published": "2026-12-27T12:30+07:00",
+   "tags": [
+    "news"
+   ],
+   "points": [
+    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
+    "💗 BIG THANKS TO MY EDITOR!"
+   ],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "HuoOGR-g36s",
+   "title": "finishing temple / North karui is coming - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=HuoOGR-g36s",
+   "thumb": "https://i.ytimg.com/vi/HuoOGR-g36s/mqdefault.jpg",
+   "published": "2026-12-27T10:30+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "79RaMNdSyhI",
+   "title": "Upgrade Your Gear AS MUCH AS YOU CAN in POE2!",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=79RaMNdSyhI",
+   "thumb": "https://i.ytimg.com/vi/79RaMNdSyhI/mqdefault.jpg",
+   "published": "2026-12-27T06:45+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "Jjnbb7jh9x8",
+   "title": "Why Streamers Hide Their Profit Crafts in PoE 2",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=Jjnbb7jh9x8",
+   "thumb": "https://i.ytimg.com/vi/Jjnbb7jh9x8/mqdefault.jpg",
+   "published": "2026-12-27T05:00+07:00",
+   "tags": [
+    "farm",
+    "craft"
+   ],
+   "points": [
+    "Why don't streamers always show you their most profitable crafts?",
+    "In Path of Exile 2, a craft can be profitable because of a gap in the market.",
+    "Once everyone knows about it, the price of the materials goes up and the supply of finished items increases until the profit disappears."
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "WdrKlPrzh6E",
    "title": "Your Typical Fracturing Orb | Path of Exile 2",
@@ -43,23 +148,6 @@
    "short": false
   },
   {
-   "id": "u29u5jS0Xf8",
-   "title": "[LIVE] GIGA MINIONS PUMPING - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=u29u5jS0Xf8",
-   "thumb": "https://i.ytimg.com/vi/u29u5jS0Xf8/mqdefault.jpg",
-   "published": "2026-12-26T19:07+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
-    "💗 BIG THANKS TO MY EDITOR!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "1xgdg9fFtrY",
    "title": "FREE PASSIVE POINT - PoE2 #poe2  #pathofexile2",
    "channel": "Lolcohol",
@@ -72,21 +160,6 @@
     "Have you collected your FREE passive point?"
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "HuoOGR-g36s",
-   "title": "finishing temple / North karui is coming - !build - poe2 1.0",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=HuoOGR-g36s",
-   "thumb": "https://i.ytimg.com/vi/HuoOGR-g36s/mqdefault.jpg",
-   "published": "2026-12-26T14:31+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
@@ -179,18 +252,6 @@
     "Not a ton changed for this build tbh, but there is one setup worth swapping to.",
     "That's Multitrap with Skitterbots."
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "uAL4mwMNu7Q",
-   "title": "🟪 24/7 SUBATHON! 🟪 POE 2 LAUNCH! 🟪",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=uAL4mwMNu7Q",
-   "thumb": "https://i.ytimg.com/vi/uAL4mwMNu7Q/mqdefault.jpg",
-   "published": "2026-12-25T13:27+07:00",
-   "tags": [],
-   "points": [],
    "level": "mid",
    "short": false
   },
@@ -559,39 +620,6 @@
    "short": false
   },
   {
-   "id": "4-vMlwIxi1Y",
-   "title": "PoE 2 - How to Tell if an Item is an Upgrade",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=4-vMlwIxi1Y",
-   "thumb": "https://i.ytimg.com/vi/4-vMlwIxi1Y/mqdefault.jpg",
-   "published": "2026-12-21T13:04+07:00",
-   "tags": [],
-   "points": [
-    "This is my submission for the Path of Exile 2 Beginner Guide Competition.",
-    "Figuring out if an item you've found is an upgrade can be a bit trickier in PoE 2 than some other ARPGs.",
-    "Lolcohol's beginner guide to items and upgrades is here!"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "J4Xss-Rm048",
-   "title": "How Streamers Make OP Builds - PoE 2 1.0",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=J4Xss-Rm048",
-   "thumb": "https://i.ytimg.com/vi/J4Xss-Rm048/mqdefault.jpg",
-   "published": "2026-12-21T12:46+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "It's Chat's Fault."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "FNwMWK9-rWs",
    "title": "Testing new strats !build - poe2",
    "channel": "Fubgun",
@@ -714,18 +742,6 @@
    "tags": [],
    "points": [],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "kj18xCkJo9o",
-   "title": "I'm REALLY Enjoying Softcore for the first time in PoE2",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=kj18xCkJo9o",
-   "thumb": "https://i.ytimg.com/vi/kj18xCkJo9o/mqdefault.jpg",
-   "published": "2026-12-19T03:15+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
