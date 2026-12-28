@@ -1,6 +1,67 @@
 {
- "updated": "2026-12-28T02:50+07:00",
+ "updated": "2026-12-28T08:13+07:00",
  "items": [
+  {
+   "id": "WTtKto6GAxA",
+   "title": "50% more loot zone testing - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=WTtKto6GAxA",
+   "thumb": "https://i.ytimg.com/vi/WTtKto6GAxA/mqdefault.jpg",
+   "published": "2026-12-28T06:56+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "-5O9KpEZsmk",
+   "title": "The Missing Piece of Your Build is HIDDEN - PoE 2 #pathofexile2 #poe2",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=-5O9KpEZsmk",
+   "thumb": "https://i.ytimg.com/vi/-5O9KpEZsmk/mqdefault.jpg",
+   "published": "2026-12-28T05:00+07:00",
+   "tags": [
+    "build"
+   ],
+   "points": [
+    "More tips from my \"50 Things You Didn't Know About Path of Exile 2\" video.",
+    "How many of them did you know?"
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "zVXqJKOyaGQ",
+   "title": "How to level a Second Character FAST in PoE2! - Full Campaign Playthrough",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=zVXqJKOyaGQ",
+   "thumb": "https://i.ytimg.com/vi/zVXqJKOyaGQ/mqdefault.jpg",
+   "published": "2026-12-28T04:58+07:00",
+   "tags": [],
+   "points": [],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "GYRUmxtVm40",
+   "title": "Top 6 Endgame Builds in 1.0, Week 2 Meta Update - Path of Exile 2",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=GYRUmxtVm40",
+   "thumb": "https://i.ytimg.com/vi/GYRUmxtVm40/mqdefault.jpg",
+   "published": "2026-12-28T03:58+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [
+    "Build List ( make sure to check these people out )"
+   ],
+   "level": "adv",
+   "short": false
+  },
   {
    "id": "64PzrjWURIQ",
    "title": "Lundara Tornado Infernalist Manastacker is Destroying PoE2's Endgame | Full Build Guide",
@@ -13,7 +74,6 @@
    ],
    "points": [
     "Tornado, with the help of the new Lundara's Gale Lineage Gem is cleaning up PoE2's endgame.",
-    "Full Maxroll Guide: coming soon!",
     "Caster Twink Leveling: coming soon!"
    ],
    "level": "adv",
@@ -40,21 +100,6 @@
    "published": "2026-12-28T00:10+07:00",
    "tags": [
     "farm"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "WTtKto6GAxA",
-   "title": "50% more loot zone testing - !build - poe2 1.0",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=WTtKto6GAxA",
-   "thumb": "https://i.ytimg.com/vi/WTtKto6GAxA/mqdefault.jpg",
-   "published": "2026-12-27T22:42+07:00",
-   "tags": [
-    "build",
-    "news"
    ],
    "points": [],
    "level": "mid",
@@ -90,14 +135,13 @@
   },
   {
    "id": "dmF0hKD88gY",
-   "title": "[LIVE] New Build Today? - 24/7 SUBATHON - PoE 2, 1.0 LAUNCH |  !Merch !Demon",
+   "title": "[LIVE] Squire Minion OP? - PoE 2 SQUIRE BUILD AFTER |  !Merch !Demon",
    "channel": "GhazzyTV",
    "url": "https://www.youtube.com/watch?v=dmF0hKD88gY",
    "thumb": "https://i.ytimg.com/vi/dmF0hKD88gY/mqdefault.jpg",
    "published": "2026-12-27T12:30+07:00",
    "tags": [
-    "build",
-    "news"
+    "build"
    ],
    "points": [
     "Here you can find all my guide Hubs for Last Epoch, Path of Exile and Diablo 4.",
@@ -635,51 +679,6 @@
    "short": false
   },
   {
-   "id": "6QoaeNprIXw",
-   "title": "Crafting High end gear for my Gas Arrow Build - Path of Exile 2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=6QoaeNprIXw",
-   "thumb": "https://i.ytimg.com/vi/6QoaeNprIXw/mqdefault.jpg",
-   "published": "2026-12-22T01:06+07:00",
-   "tags": [
-    "build",
-    "craft"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "iR7vpfyOkiM",
-   "title": "Why You Keep Dying With 6000 ES - PoE 2 1.0 #pathofexile2 #poe2  #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=iR7vpfyOkiM",
-   "thumb": "https://i.ytimg.com/vi/iR7vpfyOkiM/mqdefault.jpg",
-   "published": "2026-12-21T19:00+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "PoE Defences are like Onions."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "FNwMWK9-rWs",
-   "title": "Testing new strats !build - poe2",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=FNwMWK9-rWs",
-   "thumb": "https://i.ytimg.com/vi/FNwMWK9-rWs/mqdefault.jpg",
-   "published": "2026-12-21T10:51+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "OhQrjq2TlPA",
    "title": "What's the funniest bug you've found in PoE2?",
    "channel": "Zizaran",
@@ -936,20 +935,6 @@
     "Easy Warrior Twink Leveling Guide for Path of exile 2."
    ],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "KUCjr02v9jI",
-   "title": "Why BREACH is OP for Minion Crafting in PoE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=KUCjr02v9jI",
-   "thumb": "https://i.ytimg.com/vi/KUCjr02v9jI/mqdefault.jpg",
-   "published": "2026-12-15T18:15+07:00",
-   "tags": [
-    "craft"
-   ],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
