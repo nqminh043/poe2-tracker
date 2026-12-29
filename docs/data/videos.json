@@ -1,71 +1,17 @@
 {
- "updated": "2026-12-29T05:32+07:00",
+ "updated": "2026-12-29T14:16+07:00",
  "items": [
   {
-   "id": "G-v9lYGq8kc",
-   "title": "Better than my Spectre Build?? - PoE2 Squire Summon Showcase",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=G-v9lYGq8kc",
-   "thumb": "https://i.ytimg.com/vi/G-v9lYGq8kc/mqdefault.jpg",
-   "published": "2026-12-29T04:58+07:00",
+   "id": "tvnq44c74bI",
+   "title": "NEW BUILD TODAY - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=tvnq44c74bI",
+   "thumb": "https://i.ytimg.com/vi/tvnq44c74bI/mqdefault.jpg",
+   "published": "2026-12-29T11:12+07:00",
    "tags": [
-    "build"
+    "build",
+    "news"
    ],
-   "points": [
-    "As mentioned in the video, there will be no full build guide from this - there should be plenty of very similar guides out there already!",
-    "I'm just sharing my own experience with the build and what I think of it overall on a higher budget variant"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "JwtSlwHiAFY",
-   "title": "I Can't Believe I Had to Make This Video... PoE 2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=JwtSlwHiAFY",
-   "thumb": "https://i.ytimg.com/vi/JwtSlwHiAFY/mqdefault.jpg",
-   "published": "2026-12-29T04:11+07:00",
-   "tags": [],
-   "points": [
-    "After being accused of stealing a build in Path of Exile 2, I've decided to address the allegations in a mature, professional and…",
-    "The PoE 2 build drama has raised some important questions about build guides, theorycrafting, originality and whether we're even allowed…",
-    "It's time to take responsibility for my actions."
-   ],
-   "level": "adv",
-   "short": false
-  },
-  {
-   "id": "RHd9P--e9FA",
-   "title": "The Return of Gamba Box | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=RHd9P--e9FA",
-   "thumb": "https://i.ytimg.com/vi/RHd9P--e9FA/mqdefault.jpg",
-   "published": "2026-12-29T02:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "5be-acHb6pI",
-   "title": "The MOST OVERLOOKED STAT in POE2 (for Beginners)",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=5be-acHb6pI",
-   "thumb": "https://i.ytimg.com/vi/5be-acHb6pI/mqdefault.jpg",
-   "published": "2026-12-29T01:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "7JJjYUhrdaA",
-   "title": "🟪 Short sick stream! 🟪 POE 2 LAUNCH! 🟪",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=7JJjYUhrdaA",
-   "thumb": "https://i.ytimg.com/vi/7JJjYUhrdaA/mqdefault.jpg",
-   "published": "2026-12-29T00:18+07:00",
-   "tags": [],
    "points": [],
    "level": "mid",
    "short": false
@@ -83,95 +29,6 @@
    "short": false
   },
   {
-   "id": "tvnq44c74bI",
-   "title": "NEW BUILD TODAY - !build - poe2 1.0",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=tvnq44c74bI",
-   "thumb": "https://i.ytimg.com/vi/tvnq44c74bI/mqdefault.jpg",
-   "published": "2026-12-28T22:41+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "1u37VLeLIn4",
-   "title": "The MOST IMPORTANT Tip for POE2 Beginners",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=1u37VLeLIn4",
-   "thumb": "https://i.ytimg.com/vi/1u37VLeLIn4/mqdefault.jpg",
-   "published": "2026-12-28T19:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "TH9_Yb7E9eM",
-   "title": "Which Stash Tab Should You Buy First? PoE 2 #poe2 #pathofexile2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=TH9_Yb7E9eM",
-   "thumb": "https://i.ytimg.com/vi/TH9_Yb7E9eM/mqdefault.jpg",
-   "published": "2026-12-28T19:00+07:00",
-   "tags": [],
-   "points": [
-    "Which Stash Tab Should You Buy First?",
-    "PoE 2 #poe2 #pathofexile2"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "9oM9hMJx-ZY",
-   "title": "The Easiest Spellcaster Campaign You'll Ever Have | PoE2 Sorceress/Witch Twink Leveling Guide",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=9oM9hMJx-ZY",
-   "thumb": "https://i.ytimg.com/vi/9oM9hMJx-ZY/mqdefault.jpg",
-   "published": "2026-12-28T17:50+07:00",
-   "tags": [],
-   "points": [
-    "Spellcaster Leveling has never been easier.",
-    "Use a Dusk Vigil Fire Spellcaster to completely demolish the PoE2 campaign."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "bp7Z9uFKoJ0",
-   "title": "🔴[LIVE] PoE 2 - WHIRLING BLADES MIN MAXED",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=bp7Z9uFKoJ0",
-   "thumb": "https://i.ytimg.com/vi/bp7Z9uFKoJ0/mqdefault.jpg",
-   "published": "2026-12-28T17:01+07:00",
-   "tags": [],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "CjibWYzZeK4",
-   "title": "Why I Refuse to Pick Up Simulacrum Splinters in PoE 2 #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=CjibWYzZeK4",
-   "thumb": "https://i.ytimg.com/vi/CjibWYzZeK4/mqdefault.jpg",
-   "published": "2026-12-28T15:00+07:00",
-   "tags": [],
-   "points": [
-    "Simulacrum Splinters in Path of Exile 2 remind me of something absolutely disgusting.",
-    "Once you see it, you can't unsee it.",
-    "Do you still pick them up?"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "WTtKto6GAxA",
    "title": "50% more loot zone testing - !build - poe2 1.0",
    "channel": "Fubgun",
@@ -184,35 +41,6 @@
    ],
    "points": [],
    "level": "mid",
-   "short": false
-  },
-  {
-   "id": "-5O9KpEZsmk",
-   "title": "The Missing Piece of Your Build is HIDDEN - PoE 2 #pathofexile2 #poe2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=-5O9KpEZsmk",
-   "thumb": "https://i.ytimg.com/vi/-5O9KpEZsmk/mqdefault.jpg",
-   "published": "2026-12-28T05:00+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "More tips from my \"50 Things You Didn't Know About Path of Exile 2\" video.",
-    "How many of them did you know?"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "zVXqJKOyaGQ",
-   "title": "How to level a Second Character FAST in PoE2! - Full Campaign Playthrough",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=zVXqJKOyaGQ",
-   "thumb": "https://i.ytimg.com/vi/zVXqJKOyaGQ/mqdefault.jpg",
-   "published": "2026-12-28T04:58+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
    "short": false
   },
   {
@@ -233,76 +61,6 @@
    "short": false
   },
   {
-   "id": "64PzrjWURIQ",
-   "title": "Lundara Tornado Infernalist Manastacker is Destroying PoE2's Endgame | Full Build Guide",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=64PzrjWURIQ",
-   "thumb": "https://i.ytimg.com/vi/64PzrjWURIQ/mqdefault.jpg",
-   "published": "2026-12-28T01:23+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Tornado, with the help of the new Lundara's Gale Lineage Gem is cleaning up PoE2's endgame."
-   ],
-   "level": "adv",
-   "short": false
-  },
-  {
-   "id": "JWhSCGfRUlw",
-   "title": "How Weapons ACTUALLY WORK In POE2",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=JWhSCGfRUlw",
-   "thumb": "https://i.ytimg.com/vi/JWhSCGfRUlw/mqdefault.jpg",
-   "published": "2026-12-28T01:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "-v7nDMj-uP8",
-   "title": "🟪 Farming 🟪 POE 2 LAUNCH! 🟪",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=-v7nDMj-uP8",
-   "thumb": "https://i.ytimg.com/vi/-v7nDMj-uP8/mqdefault.jpg",
-   "published": "2026-12-28T00:10+07:00",
-   "tags": [
-    "farm"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "OgTDZSr84sU",
-   "title": "Use your RUNES In POE2!!",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=OgTDZSr84sU",
-   "thumb": "https://i.ytimg.com/vi/OgTDZSr84sU/mqdefault.jpg",
-   "published": "2026-12-27T19:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "AD0MoE3HKpY",
-   "title": "THIS Is Why PoE2 Is the Best Game #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=AD0MoE3HKpY",
-   "thumb": "https://i.ytimg.com/vi/AD0MoE3HKpY/mqdefault.jpg",
-   "published": "2026-12-27T13:00+07:00",
-   "tags": [],
-   "points": [
-    "Path of Exile 2 is like being handed 10,000 LEGO pieces and told to go build whatever you can imagine.",
-    "That's what makes experimenting with builds so much fun, and why PoE is endlessly replayable.",
-    "What's the weirdest build you've made?"
-   ],
-   "level": "mid",
-   "short": true
-  },
-  {
    "id": "HuoOGR-g36s",
    "title": "finishing temple / North karui is coming - !build - poe2 1.0",
    "channel": "Fubgun",
@@ -312,51 +70,6 @@
    "tags": [
     "build",
     "news"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "79RaMNdSyhI",
-   "title": "Upgrade Your Gear AS MUCH AS YOU CAN in POE2!",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=79RaMNdSyhI",
-   "thumb": "https://i.ytimg.com/vi/79RaMNdSyhI/mqdefault.jpg",
-   "published": "2026-12-27T06:45+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "Jjnbb7jh9x8",
-   "title": "Why Streamers Hide Their Profit Crafts in PoE 2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=Jjnbb7jh9x8",
-   "thumb": "https://i.ytimg.com/vi/Jjnbb7jh9x8/mqdefault.jpg",
-   "published": "2026-12-27T05:00+07:00",
-   "tags": [
-    "farm",
-    "craft"
-   ],
-   "points": [
-    "Why don't streamers always show you their most profitable crafts?",
-    "In Path of Exile 2, a craft can be profitable because of a gap in the market.",
-    "Once everyone knows about it, the price of the materials goes up and the supply of finished items increases until the profit disappears."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "WdrKlPrzh6E",
-   "title": "Your Typical Fracturing Orb | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=WdrKlPrzh6E",
-   "thumb": "https://i.ytimg.com/vi/WdrKlPrzh6E/mqdefault.jpg",
-   "published": "2026-12-27T02:00+07:00",
-   "tags": [
-    "craft"
    ],
    "points": [],
    "level": "mid",
@@ -375,48 +88,6 @@
    ],
    "points": [],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "z79fHfiaFME",
-   "title": "Tutorials are ACTUALLY Good in POE2!",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=z79fHfiaFME",
-   "thumb": "https://i.ytimg.com/vi/z79fHfiaFME/mqdefault.jpg",
-   "published": "2026-12-27T00:52+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "1xgdg9fFtrY",
-   "title": "FREE PASSIVE POINT - PoE2 #poe2  #pathofexile2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=1xgdg9fFtrY",
-   "thumb": "https://i.ytimg.com/vi/1xgdg9fFtrY/mqdefault.jpg",
-   "published": "2026-12-26T19:00+07:00",
-   "tags": [],
-   "points": [
-    "Another tip from my \"50 THINGS YOU DIDN'T KNOW ABOUT PATH OF EXILE 2\" video.",
-    "Have you collected your FREE passive point?"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "DSMGWUiWbB4",
-   "title": "YouTube Chat and Twitch Chat Are NOT the Same #poe2 #gaming #pathofexile2",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=DSMGWUiWbB4",
-   "thumb": "https://i.ytimg.com/vi/DSMGWUiWbB4/mqdefault.jpg",
-   "published": "2026-12-26T13:54+07:00",
-   "tags": [],
-   "points": [
-    "One has mysterious usernames and emotes, the other has real names and smiley faces straight out of 2007.",
-    "I love you both, I promise!"
-   ],
-   "level": "mid",
    "short": false
   },
   {
@@ -447,57 +118,6 @@
    "short": false
   },
   {
-   "id": "sd48rZnyPLs",
-   "title": "These Skeletons hit HARD!! - Raging Reavers Summoner Build Guide [PoE2 1.0]",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=sd48rZnyPLs",
-   "thumb": "https://i.ytimg.com/vi/sd48rZnyPLs/mqdefault.jpg",
-   "published": "2026-12-25T23:57+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [
-    "Link to the build guide!:",
-    "Full video on leveling is COMING SOON - STAY TUNED!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "rwMVFg04Ezs",
-   "title": "They Said Daggers Were Bad in PoE 2 #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=rwMVFg04Ezs",
-   "thumb": "https://i.ytimg.com/vi/rwMVFg04Ezs/mqdefault.jpg",
-   "published": "2026-12-25T16:36+07:00",
-   "tags": [],
-   "points": [
-    "Taking my Infiltrator up against the Arbiter of Ash and Arbiter of Divinity in Path of Exile 2.",
-    "The daggers might be better at bossing than I thought!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "R7w_uLe-u7M",
-   "title": "Shrapnel Trap Infiltrator FINAL UPDATE - Skitterbots + Multitrap is CRAZY?! | PoE2 1.0.1",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=R7w_uLe-u7M",
-   "thumb": "https://i.ytimg.com/vi/R7w_uLe-u7M/mqdefault.jpg",
-   "published": "2026-12-25T15:54+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Final update on the Shrapnel Trap Infiltrator, now that the 1.0.1 trap changes are live and I've had time to test them.",
-    "Not a ton changed for this build tbh, but there is one setup worth swapping to.",
-    "That's Multitrap with Skitterbots."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "F2WnkH4MHoE",
    "title": "The snake temple is back - !build - poe2 1.0",
    "channel": "Fubgun",
@@ -509,43 +129,6 @@
     "news"
    ],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "TcjWpstUqrg",
-   "title": "Whirling Blades Has Gone TOO FAR - PoE 2 Assassin Build",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=TcjWpstUqrg",
-   "thumb": "https://i.ytimg.com/vi/TcjWpstUqrg/mqdefault.jpg",
-   "published": "2026-12-25T03:29+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "I think my PoE 2 Whirling Blades Assassin build might be about to ruin Mark's Christmas.",
-    "In this final build guide update for Path of Exile 2, I show you how I've min-maxed Whirling Blades Assassin to fire hundreds of…",
-    "We get into the Explosive Transmutation remnant loop, lucky critical damage against pinned enemies, Runic Ward stacking, low-life tech…"
-   ],
-   "level": "adv",
-   "short": false
-  },
-  {
-   "id": "pcEoEPPPcyM",
-   "title": "🔴[LIVE] PoE 2 - NEW PATCH! Max Juice Whirling Blades",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=pcEoEPPPcyM",
-   "thumb": "https://i.ytimg.com/vi/pcEoEPPPcyM/mqdefault.jpg",
-   "published": "2026-12-25T03:24+07:00",
-   "tags": [
-    "farm",
-    "news"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
    "level": "mid",
    "short": false
   },
@@ -564,56 +147,6 @@
    "short": false
   },
   {
-   "id": "VSEiwtGrq5Q",
-   "title": "Fire Trap Infiltrator is CRAZY After the Buffs?! SSF HC Acts 1-3 | PoE2 1.0.1",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=VSEiwtGrq5Q",
-   "thumb": "https://i.ytimg.com/vi/VSEiwtGrq5Q/mqdefault.jpg",
-   "published": "2026-12-24T23:02+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Started a new Fire Trap Infiltrator in SSF Hardcore after the 1.0.1 buffs.",
-    "This video only covers acts 1 to 3, but it's looking super strong so far.",
-    "The biggest change is Concussive Trap."
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "hEcum-xxFIs",
-   "title": "PoE 2 Build Guides be like... #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=hEcum-xxFIs",
-   "thumb": "https://i.ytimg.com/vi/hEcum-xxFIs/mqdefault.jpg",
-   "published": "2026-12-24T17:12+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Why are there so many \"ultimate best\" league starter guides for builds nobody has even played yet?"
-   ],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "PLhvKkE8xdM",
-   "title": "Check Your PoE 2 Hideouts AGAIN #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=PLhvKkE8xdM",
-   "thumb": "https://i.ytimg.com/vi/PLhvKkE8xdM/mqdefault.jpg",
-   "published": "2026-12-24T12:38+07:00",
-   "tags": [],
-   "points": [
-    "I thought I was losing my mind when the rewards from player hideouts on my Atlas started changing.",
-    "Here's why it might be worth checking the hideouts you've already discovered.",
-    "And yes, the plan to destroy the economy at the end is a joke!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "EZGhZGsMpxo",
    "title": "Big patch today, mirror bow is done !build - poe2 1.0",
    "channel": "Fubgun",
@@ -626,38 +159,6 @@
    ],
    "points": [],
    "level": "adv",
-   "short": false
-  },
-  {
-   "id": "b-DJQSnMKgk",
-   "title": "🔴[LIVE] PoE 2 - Whirling Blades - Max Juice Blasting",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=b-DJQSnMKgk",
-   "thumb": "https://i.ytimg.com/vi/b-DJQSnMKgk/mqdefault.jpg",
-   "published": "2026-12-24T09:56+07:00",
-   "tags": [
-    "farm"
-   ],
-   "points": [
-    "Today I will be playing Path of Exile 2 1.0 league start!",
-    "This is the full launch of PoE 2 and we have waited so long for it, but the time has finally come!",
-    "Poison Whirling Blades Assassin League Start Build"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "PfHZuJMHmX0",
-   "title": "A Build So Explosive That The Servers Were Blown Away | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=PfHZuJMHmX0",
-   "thumb": "https://i.ytimg.com/vi/PfHZuJMHmX0/mqdefault.jpg",
-   "published": "2026-12-24T02:00+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
@@ -701,258 +202,6 @@
    ],
    "points": [],
    "level": "adv",
-   "short": false
-  },
-  {
-   "id": "NTyg-84zDas",
-   "title": "I have never had this much fun in Path of Exile 2.",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=NTyg-84zDas",
-   "thumb": "https://i.ytimg.com/vi/NTyg-84zDas/mqdefault.jpg",
-   "published": "2026-12-22T22:43+07:00",
-   "tags": [],
-   "points": [
-    "Zizaran shares his experiences with Path of Exile 2 and its launch."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "4PB5FmrWi6g",
-   "title": "Explody Ballista Titan | The PoE2 Build That Never Was",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=4PB5FmrWi6g",
-   "thumb": "https://i.ytimg.com/vi/4PB5FmrWi6g/mqdefault.jpg",
-   "published": "2026-12-22T18:51+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "Ancestral Arbalest did not turn out like I thought it would.",
-    "A PoE2 build adventure."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "OhQrjq2TlPA",
-   "title": "What's the funniest bug you've found in PoE2?",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=OhQrjq2TlPA",
-   "thumb": "https://i.ytimg.com/vi/OhQrjq2TlPA/mqdefault.jpg",
-   "published": "2026-12-21T06:30+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "DF4vmony-Bw",
-   "title": "That's NOT \"Resurrect at Checkpoint\" | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=DF4vmony-Bw",
-   "thumb": "https://i.ytimg.com/vi/DF4vmony-Bw/mqdefault.jpg",
-   "published": "2026-12-21T02:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "Qr6FVUrMmCA",
-   "title": "Why I dont teach crafting this way in PoE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=Qr6FVUrMmCA",
-   "thumb": "https://i.ytimg.com/vi/Qr6FVUrMmCA/mqdefault.jpg",
-   "published": "2026-12-20T05:45+07:00",
-   "tags": [
-    "craft"
-   ],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "jROFFM1aAGs",
-   "title": "How to FARM the NEW Castles in PoE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=jROFFM1aAGs",
-   "thumb": "https://i.ytimg.com/vi/jROFFM1aAGs/mqdefault.jpg",
-   "published": "2026-12-19T22:44+07:00",
-   "tags": [
-    "farm"
-   ],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "LWTuJyAirXg",
-   "title": "Ultimate PoE2 Expedition Guide for Patch 1.0",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=LWTuJyAirXg",
-   "thumb": "https://i.ytimg.com/vi/LWTuJyAirXg/mqdefault.jpg",
-   "published": "2026-12-19T19:27+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Full Guide to Expedition for PoE2 Patch 1.0.",
-    "Expedition Tablet Regex",
-    "Magic: \"(xped)\" \"nca|ndo|^uniq|ant$\""
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "F5t722lnsGU",
-   "title": "Castle League Mechanic in Path of Exile 2 - FULLY EXPLAINED!",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=F5t722lnsGU",
-   "thumb": "https://i.ytimg.com/vi/F5t722lnsGU/mqdefault.jpg",
-   "published": "2026-12-19T05:04+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "U8PO-dth8Y0",
-   "title": "Prayge Decompose | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=U8PO-dth8Y0",
-   "thumb": "https://i.ytimg.com/vi/U8PO-dth8Y0/mqdefault.jpg",
-   "published": "2026-12-19T02:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "jQqzPKIVfio",
-   "title": "Earthshatter Titan Destroying PoE2 | Full Build Guide",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=jQqzPKIVfio",
-   "thumb": "https://i.ytimg.com/vi/jQqzPKIVfio/mqdefault.jpg",
-   "published": "2026-12-18T19:30+07:00",
-   "tags": [
-    "build"
-   ],
-   "points": [
-    "This PoE2 Warrior Titan Earthshatter build clears everything in the game on a reasonable budget.",
-    "Full Build Guide available including a written version."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "xyw_bUlKs2k",
-   "title": "I GOT A MAGEBLOOD for the first time in POE2",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=xyw_bUlKs2k",
-   "thumb": "https://i.ytimg.com/vi/xyw_bUlKs2k/mqdefault.jpg",
-   "published": "2026-12-18T00:25+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "-joY-vUvbwU",
-   "title": "This is Why Slams are so Good Right Now in Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=-joY-vUvbwU",
-   "thumb": "https://i.ytimg.com/vi/-joY-vUvbwU/mqdefault.jpg",
-   "published": "2026-12-17T23:35+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "rjPZVydtcK8",
-   "title": "TRAPS ARE GETTING HUGE BUFFS - What It Means for My Shrapnel Trapper | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=rjPZVydtcK8",
-   "thumb": "https://i.ytimg.com/vi/rjPZVydtcK8/mqdefault.jpg",
-   "published": "2026-12-17T06:44+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "GGG just posted what they're working on and traps are getting a lot of buffs.",
-    "Going over how this affects my Shrapnel Trapper, plus the other trap changes like Rearm, Detonate, and the new Scattered Fragments…",
-    "These changes aren't live yet, I'll do an updated video once they're in and I've had time to test them."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "iBhgnuU_Pb0",
-   "title": "Do you NEED to use tools to be most efficient in PoE2?",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=iBhgnuU_Pb0",
-   "thumb": "https://i.ytimg.com/vi/iBhgnuU_Pb0/mqdefault.jpg",
-   "published": "2026-12-17T05:15+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "ZxXDV5TBFvI",
-   "title": "Where's My Shield? | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=ZxXDV5TBFvI",
-   "thumb": "https://i.ytimg.com/vi/ZxXDV5TBFvI/mqdefault.jpg",
-   "published": "2026-12-17T03:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "RpJjQ0L1xds",
-   "title": "Decree of Acuity is BROKEN on Traps - Shrapnel Trapper Day 3 UPDATE | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=RpJjQ0L1xds",
-   "thumb": "https://i.ytimg.com/vi/RpJjQ0L1xds/mqdefault.jpg",
-   "published": "2026-12-16T10:10+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "Day 3 update on the Shrapnel Trapper, this one is mostly new tech.",
-    "Decree of Acuity reverses Blind on you, which combined with Stolen Sight is really strong, and I go over how Blind effect stacking works…",
-    "Also added Armour Explosion and Uruk's Smelting to Dart Trap, it helps a lot with clear."
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "fmJ-GkJsX6c",
-   "title": "Broken Promise (Whatever That Means) | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=fmJ-GkJsX6c",
-   "thumb": "https://i.ytimg.com/vi/fmJ-GkJsX6c/mqdefault.jpg",
-   "published": "2026-12-16T02:00+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "JGaysvDCncw",
-   "title": "The Easiest Campaign You'll Ever Have | PoE2 Warrior Twink Leveling Guide",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=JGaysvDCncw",
-   "thumb": "https://i.ytimg.com/vi/JGaysvDCncw/mqdefault.jpg",
-   "published": "2026-12-15T20:14+07:00",
-   "tags": [],
-   "points": [
-    "Easy Warrior Twink Leveling Guide for Path of Exile 2."
-   ],
-   "level": "new",
    "short": false
   }
  ]

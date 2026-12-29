@@ -262,5 +262,11 @@
   "league": "Standard",
   "ex": 23.7,
   "chaos": 12
+ },
+ {
+  "t": "2026-12-29T14:14+07:00",
+  "league": "Standard",
+  "ex": 28.05,
+  "chaos": 12
  }
 ]
