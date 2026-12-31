@@ -1,6 +1,6 @@
 {
  "v": 4,
- "updated": "2026-12-21",
+ "updated": "2026-12-31",
  "note": "Gợi ý gốc cho trang Tìm đồ trade (docs/trade.html). Người dùng sửa trên trang, bản sửa lưu trong trình duyệt. Thêm món mới ở đây với id mới thì trang tự thêm vào danh sách của người dùng.",
  "groups": {
   "setup": "Mua để setup farm",
@@ -293,6 +293,38 @@
      "id": "explicit.stat_2778285247",
      "t": "#% increased Quantity of Hiveblood found in Map",
      "min": 45
+    }
+   ]
+  },
+  {
+   "id": "breach-tablet-rare-9uses",
+   "g": "setup",
+   "n": "Breach Tablet nhiều Rare Monster (còn 9+ lượt)",
+   "type": "Breach Tablet",
+   "need": 1,
+   "note": "Từ link trade của bạn (31/12). Trong link, Hiveblood và Wombgift đang tắt nên không lọc. Muốn chấp nhận thêm chúng thì bấm Sửa, thêm mod và chọn Tuỳ chọn.",
+   "mods": [
+    {
+     "id": "explicit.stat_3762913035",
+     "t": "Unstable Breaches in Map spawn an additional Rare Monster when Stabilised"
+    },
+    {
+     "id": "explicit.stat_2065500219",
+     "t": "Monsters have #% increased Effectiveness"
+    },
+    {
+     "id": "explicit.stat_2306002879",
+     "t": "#% increased Rarity of Items found in Map"
+    },
+    {
+     "id": "pseudo.pseudo_number_of_uses_remaining",
+     "t": "# uses remaining (Tablets)",
+     "min": 9
+    },
+    {
+     "id": "explicit.stat_2895378479",
+     "t": "#% increased Effectiveness of Rare Breach Monsters in Map",
+     "opt": true
     }
    ]
   },
