@@ -1,6 +1,46 @@
 {
- "updated": "2026-12-31T13:33+07:00",
+ "updated": "2027-01-01T00:15+07:00",
  "items": [
+  {
+   "id": "DK4vC4fFa4c",
+   "title": "This Skill BREAKS PoE2 COMPLETELY.",
+   "channel": "GhazzyTV",
+   "url": "https://www.youtube.com/watch?v=DK4vC4fFa4c",
+   "thumb": "https://i.ytimg.com/vi/DK4vC4fFa4c/mqdefault.jpg",
+   "published": "2027-01-01T00:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "fjnnPS8xzu8",
+   "title": "The MOST IMPORTANT STEP to make your POE2 Characters",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=fjnnPS8xzu8",
+   "thumb": "https://i.ytimg.com/vi/fjnnPS8xzu8/mqdefault.jpg",
+   "published": "2026-12-31T19:00+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "d89UaoMYl8A",
+   "title": "🔴[LIVE] PoE 2 - 200% DELI & EFFECTIVENESS - Chayula Whirling Blades",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=d89UaoMYl8A",
+   "thumb": "https://i.ytimg.com/vi/d89UaoMYl8A/mqdefault.jpg",
+   "published": "2026-12-31T15:53+07:00",
+   "tags": [],
+   "points": [
+    "Today I will be playing Path of Exile 2 and power leveling an Acolyte of Chayula for Whirling Blades",
+    "🔴[LIVE] PoE 2 FULL LAUNCH!",
+    "League Start Day 1"
+   ],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "hxt9ypPPWIo",
    "title": "Temp autobomber - !build - poe2 1.0",
@@ -684,21 +724,6 @@
    "short": false
   },
   {
-   "id": "rwMVFg04Ezs",
-   "title": "They Said Daggers Were Bad in PoE 2 #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=rwMVFg04Ezs",
-   "thumb": "https://i.ytimg.com/vi/rwMVFg04Ezs/mqdefault.jpg",
-   "published": "2026-12-25T16:36+07:00",
-   "tags": [],
-   "points": [
-    "Taking my Infiltrator up against the Arbiter of Ash and Arbiter of Divinity in Path of Exile 2.",
-    "The daggers might be better at bossing than I thought!"
-   ],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "R7w_uLe-u7M",
    "title": "Shrapnel Trap Infiltrator FINAL UPDATE - Skitterbots + Multitrap is CRAZY?! | PoE2 1.0.1",
    "channel": "Goratha",
@@ -902,36 +927,6 @@
    "published": "2026-12-18T00:25+07:00",
    "tags": [],
    "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "-joY-vUvbwU",
-   "title": "This is Why Slams are so Good Right Now in Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=-joY-vUvbwU",
-   "thumb": "https://i.ytimg.com/vi/-joY-vUvbwU/mqdefault.jpg",
-   "published": "2026-12-17T23:35+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "rjPZVydtcK8",
-   "title": "TRAPS ARE GETTING HUGE BUFFS - What It Means for My Shrapnel Trapper | PoE2 1.0",
-   "channel": "Goratha",
-   "url": "https://www.youtube.com/watch?v=rjPZVydtcK8",
-   "thumb": "https://i.ytimg.com/vi/rjPZVydtcK8/mqdefault.jpg",
-   "published": "2026-12-17T06:44+07:00",
-   "tags": [
-    "news"
-   ],
-   "points": [
-    "GGG just posted what they're working on and traps are getting a lot of buffs.",
-    "Going over how this affects my Shrapnel Trapper, plus the other trap changes like Rearm, Detonate, and the new Scattered Fragments…",
-    "These changes aren't live yet, I'll do an updated video once they're in and I've had time to test them."
-   ],
    "level": "mid",
    "short": false
   }
