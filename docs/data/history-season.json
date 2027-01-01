@@ -340,5 +340,11 @@
   "league": "Conquerors of Wraeclast",
   "ex": 333.1,
   "chaos": 18.26
+ },
+ {
+  "t": "2027-01-01T14:00+07:00",
+  "league": "Conquerors of Wraeclast",
+  "ex": 333.0,
+  "chaos": 18.02
  }
 ]
