@@ -292,5 +292,11 @@
   "league": "Standard",
   "ex": 58.06,
   "chaos": 12.19
+ },
+ {
+  "t": "2027-01-02T06:44+07:00",
+  "league": "Standard",
+  "ex": 62.1,
+  "chaos": 13.22
  }
 ]

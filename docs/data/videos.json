@@ -1,6 +1,49 @@
 {
- "updated": "2027-01-02T00:29+07:00",
+ "updated": "2027-01-02T06:45+07:00",
  "items": [
+  {
+   "id": "Bf_vX3bBrD8",
+   "title": "200% rarity, giga tank build - !build - poe2 1.0",
+   "channel": "Fubgun",
+   "url": "https://www.youtube.com/watch?v=Bf_vX3bBrD8",
+   "thumb": "https://i.ytimg.com/vi/Bf_vX3bBrD8/mqdefault.jpg",
+   "published": "2027-01-02T05:29+07:00",
+   "tags": [
+    "build",
+    "news"
+   ],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
+  {
+   "id": "el4ChwGq52w",
+   "title": "Playing PoE 2 Slowly Is Actually an Advantage #poe2 #pathofexile2 #gaming",
+   "channel": "Lolcohol",
+   "url": "https://www.youtube.com/watch?v=el4ChwGq52w",
+   "thumb": "https://i.ytimg.com/vi/el4ChwGq52w/mqdefault.jpg",
+   "published": "2027-01-02T05:00+07:00",
+   "tags": [],
+   "points": [
+    "Worried that you're falling behind the economy in Path of Exile 2?",
+    "Slower players can often pick up good gear cheaply as faster players upgrade and sell their old items.",
+    "Don't feel pressured to keep pace with the people who race ahead at league start."
+   ],
+   "level": "new",
+   "short": false
+  },
+  {
+   "id": "WsSin6hgZms",
+   "title": "🟪 Haven't streamed all year! 🟪 POE 2 LAUNCH! 🟪",
+   "channel": "Zizaran",
+   "url": "https://www.youtube.com/watch?v=WsSin6hgZms",
+   "thumb": "https://i.ytimg.com/vi/WsSin6hgZms/mqdefault.jpg",
+   "published": "2027-01-02T02:08+07:00",
+   "tags": [],
+   "points": [],
+   "level": "mid",
+   "short": false
+  },
   {
    "id": "J6rymxr9bcs",
    "title": "The MOST Game-Breaking Bug in PoE 2 #poe2 #pathofexile2 #gaming",
@@ -41,18 +84,6 @@
    "short": false
   },
   {
-   "id": "WsSin6hgZms",
-   "title": "🟪 Haven't streamed all year! 🟪 POE 2 LAUNCH! 🟪",
-   "channel": "Zizaran",
-   "url": "https://www.youtube.com/watch?v=WsSin6hgZms",
-   "thumb": "https://i.ytimg.com/vi/WsSin6hgZms/mqdefault.jpg",
-   "published": "2027-01-01T19:24+07:00",
-   "tags": [],
-   "points": [],
-   "level": "mid",
-   "short": false
-  },
-  {
    "id": "6HFleaR66QM",
    "title": "How to lose 25 divines in 1 minute in PoE2",
    "channel": "Zizaran",
@@ -62,21 +93,6 @@
    "tags": [],
    "points": [],
    "level": "new",
-   "short": false
-  },
-  {
-   "id": "Bf_vX3bBrD8",
-   "title": "200% rarity, giga tank build - !build - poe2 1.0",
-   "channel": "Fubgun",
-   "url": "https://www.youtube.com/watch?v=Bf_vX3bBrD8",
-   "thumb": "https://i.ytimg.com/vi/Bf_vX3bBrD8/mqdefault.jpg",
-   "published": "2027-01-01T15:03+07:00",
-   "tags": [
-    "build",
-    "news"
-   ],
-   "points": [],
-   "level": "mid",
    "short": false
   },
   {
@@ -668,22 +684,6 @@
    "short": false
   },
   {
-   "id": "AD0MoE3HKpY",
-   "title": "THIS Is Why PoE2 Is the Best Game #poe2 #pathofexile2 #gaming",
-   "channel": "Lolcohol",
-   "url": "https://www.youtube.com/watch?v=AD0MoE3HKpY",
-   "thumb": "https://i.ytimg.com/vi/AD0MoE3HKpY/mqdefault.jpg",
-   "published": "2026-12-27T13:00+07:00",
-   "tags": [],
-   "points": [
-    "Path of Exile 2 is like being handed 10,000 LEGO pieces and told to go build whatever you can imagine.",
-    "That's what makes experimenting with builds so much fun, and why PoE is endlessly replayable.",
-    "What's the weirdest build you've made?"
-   ],
-   "level": "mid",
-   "short": true
-  },
-  {
    "id": "HuoOGR-g36s",
    "title": "finishing temple / North karui is coming - !build - poe2 1.0",
    "channel": "Fubgun",
@@ -882,30 +882,6 @@
     "Expedition Tablet Regex",
     "Magic: \"(xped)\" \"nca|ndo|^uniq|ant$\""
    ],
-   "level": "mid",
-   "short": false
-  },
-  {
-   "id": "F5t722lnsGU",
-   "title": "Castle League Mechanic in Path of Exile 2 - FULLY EXPLAINED!",
-   "channel": "GhazzyTV",
-   "url": "https://www.youtube.com/watch?v=F5t722lnsGU",
-   "thumb": "https://i.ytimg.com/vi/F5t722lnsGU/mqdefault.jpg",
-   "published": "2026-12-19T05:04+07:00",
-   "tags": [],
-   "points": [],
-   "level": "new",
-   "short": false
-  },
-  {
-   "id": "U8PO-dth8Y0",
-   "title": "Prayge Decompose | Path of Exile 2",
-   "channel": "Palsteron",
-   "url": "https://www.youtube.com/watch?v=U8PO-dth8Y0",
-   "thumb": "https://i.ytimg.com/vi/U8PO-dth8Y0/mqdefault.jpg",
-   "published": "2026-12-19T02:00+07:00",
-   "tags": [],
-   "points": [],
    "level": "mid",
    "short": false
   }
