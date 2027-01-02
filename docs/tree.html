@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Cây passive build — PoE 2 Tracker</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#14120f;--surface:#1d1a16;--surface2:#26221c;--text:#ece6dc;--muted:#a39a8d;--line:#332e26;--accent:#d9b46a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+#app{display:grid;grid-template-columns:1fr 340px;height:100%}
+#map{position:relative;overflow:hidden;touch-action:none;background:#0d0c0a}
+canvas{display:block;width:100%;height:100%;cursor:grab}
+#side{border-left:1px solid var(--line);overflow:auto;padding:12px 14px;background:var(--surface)}
+h1{font-size:17px;margin:0 0 2px}
+.meta{color:var(--muted);font-size:12px}
+select,input{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;margin:6px 0}
+.stage{margin:12px 0 4px;font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;user-select:none}
+.stage .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.stage.off{opacity:.4}
+.stage .cnt{margin-left:auto;color:var(--muted);font-weight:400;font-size:12px}
+ol{margin:0;padding-left:22px}
+ol li{cursor:pointer;padding:1px 0}
+ol li:hover{color:var(--accent)}
+ol li .pts{color:var(--muted);font-size:12px}
+#info{position:absolute;left:10px;bottom:10px;max-width:min(380px,calc(100% - 20px));background:#1d1a16ee;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:none}
+#info b{font-size:15px}
+#info ul{margin:4px 0 0;padding-left:18px}
+#info .tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;margin-left:6px;color:#111;font-weight:700}
+#zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#zoom button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:18px;cursor:pointer}
+#tot{font-size:13px;margin:6px 0}
+@media (max-width:760px){
+ #app{grid-template-columns:1fr;grid-template-rows:62vh auto}
+ #side{border-left:0;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="map"><canvas id="c"></canvas>
+  <div id="zoom"><button id="zi" title="Phóng to">+</button><button id="zo" title="Thu nhỏ">−</button><button id="zf" title="Về build">⤢</button></div>
+  <div id="info"></div>
+ </div>
+ <aside id="side">
+  <p class="meta"><a href="./">← PoE 2 Tracker</a> · <a href="builds.html">Hướng dẫn build</a></p>
+  <h1>Cây passive build</h1>
+  <select id="bsel"></select>
+  <p class="meta" id="bnote"></p>
+  <div id="tot"></div>
+  <button id="dl" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--accent);color:#111;font-weight:700;cursor:pointer">⬇ Tải file .build (Build Planner trong game)</button>
+  <p class="meta">Chép file vào <code>Documents/My Games/Path of Exile 2/BuildPlanner</code>, vào game mở Build Planner là thấy cây tô sẵn.</p>
+  <input id="q" type="search" placeholder="Tìm node (vd: Flask, Fire Penetration)…">
+  <p class="meta">Kéo để di chuyển, cuộn hoặc chụm 2 ngón để phóng to. Bấm node để xem chỉ số. Bấm tên giai đoạn để ẩn/hiện. Bấm tên notable bên dưới để nhảy tới.</p>
+  <div id="list"></div>
+  <p class="meta" id="src"></p>
+ </aside>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),info=document.getElementById('info');
+let T,B,sel={},order={},view={x:0,y:0,s:.05},dpr=1,hover=null,pick=null,q='',off=new Set(),visAsc=new Set();
+const KIND_R=[9,16,24,14,0,22,18,7];
+fetch('data/tree.json').then(r=>r.json()).then(d=>{T=d;init()});
+function init(){
+  const bs=document.getElementById('bsel');
+  T.builds.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.name;bs.appendChild(o)});
+  const want=new URLSearchParams(location.search).get('b');
+  if(want&&T.builds.some(b=>b.id==want))bs.value=want;
+  bs.onchange=()=>{history.replaceState(null,'','?b='+bs.value);load(bs.value)};
+  document.getElementById('src').innerHTML='Dữ liệu cây: <a href="https://github.com/grindinggear/poe2-skilltree-export" target="_blank" rel="noopener">file chính thức của GGG</a>. Build sửa trong config/tree-builds.json.';
+  document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+  resize();load(bs.value);
+}
+function load(id){
+  B=T.builds.find(b=>b.id==id);sel={};order={};off=new Set();visAsc=new Set();let i=0;
+  B.stages.forEach((s,si)=>s.nodes.forEach(n=>{sel[n]=si;const kk=T.nodes[n]&&T.nodes[n][2];if(kk!=5&&kk!=6)order[n]=++i;const a=T.nodes[n]&&T.nodes[n][5];if(a)visAsc.add(a)}));
+  document.getElementById('bnote').textContent=B.note||'';
+  renderList();fit();
+}
+function pts(si){return B.stages[si].nodes.filter(n=>{const k=T.nodes[n][2];return k!=5&&k!=6}).length}
+function renderList(){
+  const L=document.getElementById('list');L.innerHTML='';let tot=0,asc=0;
+  B.stages.forEach((s,si)=>{
+    const p=pts(si);if(s.nodes.some(n=>T.nodes[n][5]))asc+=p;else tot+=p;
+    const h=document.createElement('div');h.className='stage'+(off.has(si)?' off':'');
+    h.innerHTML=`<span class="dot" style="background:${s.color}"></span>${esc(s.name)}<span class="cnt">${p} điểm</span>`;
+    h.onclick=()=>{off.has(si)?off.delete(si):off.add(si);renderList();draw()};
+    L.appendChild(h);
+    const ol=document.createElement('ol');let run=0;
+    s.nodes.forEach(n=>{run++;const v=T.nodes[n];if(!v||!(v[2]==1||v[2]==2||v[2]==3))return;
+      const li=document.createElement('li');li.innerHTML=`${esc(v[3].replace('[Jewel] Socket','Jewel Socket'))} <span class="pts">#${order[n]}</span>`;
+      li.onclick=()=>{flyTo(n);show(n)};ol.appendChild(li)});
+    L.appendChild(ol);
+  });
+  document.getElementById('tot').innerHTML=`<b>${tot}</b> điểm cây chính · <b>${asc}</b> điểm ascendancy`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shown(n){const a=T.nodes[n][5];return !a||visAsc.has(a)}
+function resize(){const r=cv.parentElement.getBoundingClientRect();dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;draw()}
+addEventListener('resize',resize);
+function fit(){
+  const ns=Object.keys(sel).filter(n=>T.nodes[n]&&!T.nodes[n][5]);if(!ns.length)return;
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;ns.forEach(n=>{const[x,y]=T.nodes[n];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const W=cv.width/dpr,H=cv.height/dpr;view.s=Math.min(W/(x1-x0+2000),H/(y1-y0+2000));view.x=(x0+x1)/2;view.y=(y0+y1)/2;draw();
+}
+function flyTo(n){const[x,y]=T.nodes[n];view.x=x;view.y=y;view.s=Math.max(view.s,.12);draw()}
+function sx(x){return (x-view.x)*view.s+cv.width/dpr/2}
+function sy(y){return (y-view.y)*view.s+cv.height/dpr/2}
+function on(n){return n in sel&&!off.has(sel[n])}
+function draw(){
+  if(!T||!B)return;const W=cv.width/dpr,H=cv.height/dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0d0c0a';ctx.fillRect(0,0,W,H);
+  const s=view.s,m=60;
+  ctx.lineWidth=1;ctx.strokeStyle='#3a342b';ctx.beginPath();
+  for(const[a,b]of T.edges){if(!shown(a)||!shown(b))continue;const A=T.nodes[a],Bn=T.nodes[b];if(!!A[5]!=!!Bn[5])continue;
+    if(on(a)&&on(b))continue;const x1=sx(A[0]),y1=sy(A[1]),x2=sx(Bn[0]),y2=sy(Bn[1]);
+    if(Math.max(x1,x2)<-m||Math.min(x1,x2)>W+m||Math.max(y1,y2)<-m||Math.min(y1,y2)>H+m)continue;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2)}
+  ctx.stroke();
+  ctx.lineWidth=Math.max(2,Math.min(6,s*60));
+  for(const[a,b]of T.edges){if(!(on(a)&&on(b)))continue;const A=T.nodes[a],Bn=T.nodes[b];if(!!A[5]!=!!Bn[5])continue;
+    ctx.strokeStyle=B.stages[Math.max(sel[a],sel[b])].color;ctx.beginPath();ctx.moveTo(sx(A[0]),sy(A[1]));ctx.lineTo(sx(Bn[0]),sy(Bn[1]));ctx.stroke()}
+  const labels=[];
+  for(const n in T.nodes){if(!shown(n))continue;const v=T.nodes[n],x=sx(v[0]),y=sy(v[1]);if(x<-m||x>W+m||y<-m||y>H+m)continue;
+    let r=Math.max(KIND_R[v[2]]*s,v[2]==1||v[2]==2?2.2:1.2);const S=on(n),hit=q&&(v[3].toLowerCase().includes(q)||v[4].join(' ').toLowerCase().includes(q));
+    ctx.fillStyle=S?B.stages[sel[n]].color:(v[2]==2?'#8a7a5a':v[2]==1?'#6b6152':'#4a443a');
+    ctx.beginPath();if(v[2]==3){ctx.moveTo(x,y-r*1.3);ctx.lineTo(x+r*1.3,y);ctx.lineTo(x,y+r*1.3);ctx.lineTo(x-r*1.3,y);ctx.closePath()}else ctx.arc(x,y,S?r*1.25:r,0,7);ctx.fill();
+    if(hit){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke()}
+    if(n==pick){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}
+    if((S&&(v[2]==1||v[2]==2||v[2]==3||v[2]==5))||(hit&&s>.05)||(s>.22&&(v[2]==1||v[2]==2)))labels.push([x,y,r,v[3].replace('[Jewel] Socket','Jewel'),S]);
+  }
+  ctx.font='12px system-ui,sans-serif';ctx.textBaseline='middle';
+  for(const[x,y,r,t,S]of labels){const w=ctx.measureText(t).width;ctx.fillStyle=S?'#000c':'#0009';ctx.fillRect(x+r+3,y-8,w+8,16);ctx.fillStyle=S?'#fff':'#bbb';ctx.fillText(t,x+r+7,y)}
+}
+function nodeAt(px,py){if(!T)return null;let best=null,bd=1e9;for(const n in T.nodes){if(!shown(n))continue;const v=T.nodes[n],dx=sx(v[0])-px,dy=sy(v[1])-py,d=dx*dx+dy*dy,r=Math.max(KIND_R[v[2]]*view.s,6)+6;if(d<r*r&&d<bd){bd=d;best=n}}return best}
+function show(n){pick=n;if(!n){info.style.display='none';draw();return}
+  const v=T.nodes[n],S=n in sel;
+  const tag=S?`<span class="tag" style="background:${B.stages[sel[n]].color}">${order[n]?'#'+order[n]+' · ':''}${esc(B.stages[sel[n]].name.split(':')[0])}</span>`:'<span class="meta">(không lấy)</span>';
+  const asc=v[5]?`<div class="meta">Ascendancy: ${esc(T.ascendancies[v[5]]||v[5])}</div>`:'';
+  info.innerHTML=`<b>${esc(v[3])}</b> ${tag}${asc}<ul>${v[4].map(t=>`<li>${esc(t).replace(/\n/g,'<br>')}</li>`).join('')||'<li class="meta">Không có chỉ số</li>'}</ul><div class="meta">Mã node: ${n}</div>`;
+  info.style.display='block';draw()}
+// tương tác: kéo, cuộn, chụm
+const ptr=new Map();let moved=false,pinch=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved=false;if(ptr.size==2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:view.s}}});
+cv.addEventListener('pointermove',e=>{
+  if(!ptr.has(e.pointerId)){const n=nodeAt(e.offsetX,e.offsetY);cv.style.cursor=n?'pointer':'grab';return}
+  const p=ptr.get(e.pointerId),dx=e.offsetX-p[0],dy=e.offsetY-p[1];ptr.set(e.pointerId,[e.offsetX,e.offsetY]);
+  if(ptr.size==2&&pinch){const[a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,pinch.s*d/pinch.d/view.s);moved=true;return}
+  if(Math.abs(dx)+Math.abs(dy)>0){if(Math.abs(dx)+Math.abs(dy)>2)moved=true;view.x-=dx/view.s;view.y-=dy/view.s;draw()}});
+function up(e){const was=ptr.size;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(was==1&&!moved)show(nodeAt(e.offsetX,e.offsetY))}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pinch=null});
+function zoomAt(px,py,f){const W=cv.width/dpr,H=cv.height/dpr;const wx=view.x+(px-W/2)/view.s,wy=view.y+(py-H/2)/view.s;view.s=Math.min(1.2,Math.max(.012,view.s*f));view.x=wx-(px-W/2)/view.s;view.y=wy-(py-H/2)/view.s;draw()}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0015))},{passive:false});
+document.getElementById('zi').onclick=()=>zoomAt(cv.width/dpr/2,cv.height/dpr/2,1.4);
+document.getElementById('zo').onclick=()=>zoomAt(cv.width/dpr/2,cv.height/dpr/2,1/1.4);
+document.getElementById('zf').onclick=fit;
+document.getElementById('dl').onclick=()=>{
+  let asc='';const ps=[];
+  B.stages.forEach(s=>s.nodes.forEach(n=>{const v=T.nodes[n];if(!v||v[2]==5||v[2]==6||!v[6])return;if(v[5])asc=asc||v[5];ps.push(v[6])}));
+  const o={name:B.name,author:'PoE 2 Tracker',link:location.href,description:(B.note||'')+' Thứ tự lấy node xem tại '+location.href,ascendancy:asc||undefined,passives:ps};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+  a.download=B.name.replace(/[^\w\- ]+/g,'').trim().replace(/ +/g,'_')+'.build';document.body.appendChild(a);a.click();a.remove()};
+</script>
+</body>
+</html>
