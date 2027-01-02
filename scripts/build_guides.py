@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LOOKUP = ROOT / "docs" / "data" / "lookup.json"
 OUT = ROOT / "docs" / "builds.html"
 
-UPDATED = "10/12/2026"
+UPDATED = "11/12/2026"
 PATCH = "https://pathofexile2.com/community/post/683"
 PATCH_DB = "https://poe2db.tw/us/Version_1.0.0"
 
@@ -184,54 +184,70 @@ BUILDS = [
     },
     {
         "id": "poison",
-        "review": "Nova Gaming và CrimsonCasts (09/12) đều xếp poison bow Pathfinder hạng A (CrimsonCasts chọn Poisonburst Arrow). 1.0 bỏ các node % chance Poison khỏi cây passive: mây của Gas Arrow luôn gây Necrotic Poison nên ít bị ảnh hưởng. Giữ ★4.",
-        "name": "Gas Arrow Poison (Pathfinder / Deadeye)",
-        "cls": "Ranger → Pathfinder (hoặc Deadeye)",
-        "tag": "Bow · mây độc · sát thương theo thời gian",
+        "review": "11/12 (league mở): rà lại theo patch notes 1.0 và guide 1.0 đầu tiên. Sửa 3 lỗi của bản cũ: mây KHÔNG còn nổ khi chạm quái đang Ignite; ascendancy Contagious Contamination không còn; mây chỉ gây đúng 1 Necrotic Poison nên Escalating Poison vô dụng trên Gas Arrow. Lõi build giờ là Gas Arrow + Toxic Growth. Giữ ★4.",
+        "name": "Gas Arrow Poison (Pathfinder)",
+        "cls": "Ranger → Pathfinder",
+        "tag": "Bow · mây độc + bọc độc Toxic Growth · sát thương theo thời gian",
         "conf": 4,
-        "pitch": "Bắn mũi tên tạo mây độc rồi nổ. 1.0 tăng sát thương Gas Arrow lên khoảng gấp 2–3 lần và poison kéo dài gấp đôi. Infiltrator (class Shadow mới) có nhánh độc nhưng chưa đủ thông tin, nên chọn Pathfinder là chắc nhất.",
-        "pros": ["Gas Arrow tăng cực mạnh (nổ: 147–281% → 307–876%)", "Poison gốc 2s → 4s; mây độc gây Necrotic Poison không tính vào giới hạn số lớp độc", "Dùng chung cây passive với Concoction: có thể chuyển qua lại"],
-        "cons": ["Sát thương theo thời gian: dọn map đỡ \"nổ tung\" hơn build hit", "Gas Arrow tốn mana: cần Mana Flask tốt", "Infiltrator chưa rõ số, đừng chọn để mở league nếu muốn chắc"],
+        "pitch": "Bắn Gas Arrow tạo một đám mây độc dưới chân quái, rồi bắn Toxic Growth (một cơn mưa bọc độc) vào trong mây. Bọc độc bị nhiễm độc sẽ nổ gần như ngay lập tức và mạnh hơn, mỗi vụ nổ lại gây thêm lớp Poison. Pathfinder nhân đôi số lớp Poison trên một mục tiêu, nên boss bị độc chồng rất nhanh. Cách chơi: đặt mây, xả bọc, rồi né đòn.",
+        "how": [
+            "<b>Nguồn 1: mây của Gas Arrow.</b> Đứng trong mây, quái luôn bị đúng <b>1 Necrotic Poison</b> (lv20: 779% sát thương attack). Lớp độc này nằm ngoài giới hạn số lớp độc, nhưng nhiều đám mây chồng nhau vẫn chỉ tính 1, nên bắn 1–2 mây là đủ.",
+            "<b>Nguồn 2: Toxic Growth bắn vào mây.</b> Bọc độc bình thường 15 giây mới nổ; bị mây làm nhiễm độc thì nổ ngay và mạnh nhất. 1.0: tối đa <b>12 bọc</b> (trước 5), mana chỉ 16–64. Mỗi vụ nổ gây Poison thường: đây là phần chồng lớp độc chính.",
+            "<b>Pathfinder – Overwhelming Toxicity:</b> gấp đôi số lớp Poison một quái có thể chịu cùng lúc, đổi lại độc ngắn đi 50% (4s → 2s). Vì vậy cần bắn liên tục, không bắn một lần rồi đứng chờ.",
+            "<b>Vụ nổ lửa của mây</b> (307–876%) giờ chỉ xảy ra khi trúng skill Detonator (với Bow là Detonating Arrow). 1.0 bỏ cách nổ bằng quái đang Ignite, nên không cần Flame Wall như guide cũ. Vụ nổ là phần thưởng thêm, không bắt buộc.",
+            "<b>Sát thương độc tính từ sát thương hit</b>: lấy % sát thương vật lý và chaos trên Bow. Sát thương nguyên tố không tạo độc, trừ khi đeo Plaguefinger.",
+            "<b>Dọn map:</b> Poisonburst Arrow (nổ độc theo vùng) + Herald of Plague (quái chết lan hết độc sang quái bên cạnh). Gặp rare: 1 Gas Arrow + vài phát Toxic Growth.",
+            "<b>Đánh boss:</b> Vine Arrow (dây leo 12s) → Despair → 1 Gas Arrow dưới boss → xả Toxic Growth liên tục vào mây, vừa bắn vừa chạy né (Running Assault giảm phạt tốc chạy khi bắn).",
+        ],
+        "pros": ["Gas Arrow 1.0 mạnh gấp 2–3 lần (mây 115–218% → 273–779%)", "Toxic Growth tối đa 12 bọc (trước 5) và rẻ mana hơn: boss tan nhanh", "Đồ rẻ: Snakebite, Bow vật lý thường, hợp người mới và SSF", "Chạy nhanh và miễn Slow (Relentless Pursuit), hợp Ritual, Breach, Expedition"],
+        "cons": ["Rất tốn mana: Gas Arrow lv20 tốn 62 mana, cần Mana Flask tốt và hồi mana khi giết quái", "Độc chỉ 2 giây sau Overwhelming Toxicity: phải bắn liên tục", "1.0 bỏ node % gây độc trên cây passive và các gem Poison I–III: dựa vào skill chaos có sẵn độc", "Nhiều nút bấm khi đánh boss (Vine Arrow, Despair, Gas Arrow, Toxic Growth)"],
         "facts": [
-            "Gas Arrow: vụ nổ <b>307–876%</b> sát thương attack (trước 147–281%); mây độc <b>273–779%</b> (trước 115–218%).",
-            "Poison: thời gian gốc <b>4 giây</b> (trước 2). Thêm <b>Necrotic Poison</b>: mây độc luôn gây 1 lớp độc đặc biệt, không tính vào giới hạn số lớp độc, tồn tại khi quái còn đứng trong mây.",
-            "Vine Arrow: dây leo tồn tại 12 giây (trước 8). Gas Grenade: lv20 có 6 lượt cooldown (trước 3).",
-            "Icefang Orbit (Ring) bỏ % gây độc, thay bằng +25–35% Magnitude độc.",
+            "Gas Arrow: mây độc <b>273–779%</b> (trước 115–218%), vụ nổ <b>307–876%</b> (trước 147–281%). Mây luôn gây 1 <b>Necrotic Poison</b>, không tính vào giới hạn lớp độc; nhiều mây không chồng thêm.",
+            "Mây độc <b>không còn nổ khi chạm quái đang Ignite</b>: chỉ nổ khi trúng skill Detonator.",
+            "Toxic Growth: bắn 4 bọc (trước 5) nhưng tối đa <b>12 bọc</b> (trước 5); mana <b>16–64</b> (trước 24–98).",
+            "Poison: thời gian gốc <b>4 giây</b> (trước 2). Bỏ các nguồn gây độc trên cây passive và gem Poison I–III.",
+            "Pathfinder: Running Assault giảm phạt tốc chạy khi dùng skill <b>40%</b> (trước 30%); Sustainable Practices <b>60%</b> Evasion thành giảm sát thương nguyên tố (trước 50%).",
+            "Vine Arrow: dây leo tồn tại <b>12 giây</b> (trước 8). Icefang Orbit (Ring): <b>+25–35% Magnitude</b> độc. Detonating Arrow: mana gốc giảm 20%.",
         ],
         "level": [
-            ["Act 1 (lv 1–12)", "Lightning Arrow + Lightning Rod để dọn quái (giống Concoction).", ["Lightning Arrow", "Lightning Rod"]],
-            ["Act 2–3", "Khi có gem cấp 7 (khoảng lv 22), chuyển sang Gas Arrow. Thêm Toxic Growth để dọn map và Despair cho boss. Spirit đầu tiên dùng cho Plague Bearer.", ["Gas Arrow", "Toxic Growth", "Despair", "Plague Bearer"]],
-            ["Act 3 → hết campaign", "Ascend 1: Contagious Contamination; ascend 2: Overwhelming Toxicity (gấp đôi sát thương độc). Thêm Vine Arrow cho boss.", ["Vine Arrow", "Wind Dancer"]],
-            ["Endgame", "Bow nhiều sát thương vật lý + Toxic Quiver. Chọn Deadeye nếu muốn bắn nhanh/nhiều tên hơn, Pathfinder nếu muốn độc mạnh và an toàn hơn.", []],
+            ["Act 1 (lv 1–12)", "Lightning Rod + Lightning Arrow để dọn quái, đây là cách lên level dễ nhất cho Ranger. Lấy Toxic Growth khi có gem cấp 5 để làm quen.", ["Lightning Arrow", "Lightning Rod", "Toxic Growth"]],
+            ["Act 2 (khoảng lv 22)", "Có Uncut Skill Gem cấp 7 thì cắt ra Gas Arrow. Từ đây đánh boss bằng Gas Arrow + Toxic Growth. Spirit đầu tiên cho Wind Dancer hoặc Herald of Plague.", ["Gas Arrow", "Despair", "Wind Dancer"]],
+            ["Ascend lần 1", "Xong Trial of the Sekhemas thì lấy Overwhelming Toxicity, reset passive sang cây độc và bỏ hẳn Lightning. Thêm Poisonburst Arrow để dọn map.", ["Poisonburst Arrow", "Herald of Plague"]],
+            ["Act 3 → hết campaign", "Ascend 2: Relentless Pursuit + Running Assault. Thêm Vine Arrow cho boss. Ưu tiên kháng, máu, và Bow nhiều sát thương vật lý.", ["Vine Arrow"]],
+            ["Endgame", "Bow vật lý cao (Dualstring Bow bắn thêm 1 tên, Tribal Bow cho quái chịu thêm 1 lớp độc). Snakebite (+1 lớp độc), Magnitude độc trên jewel/Ring. Thủ bằng Evasion + Energy Shield với Ghost Dance. Muốn tối ưu hơn thì thử Detonating Arrow để kích nổ mây.", ["Snakebite", "Ghost Dance"]],
         ],
         "gems": [
-            ["Skill chính", "Gas Arrow", ["Deadly Poison", "Bursting Plague", "Magnified Area", "Chaos Mastery", "Efficiency"], "Deadly Poison tăng độc; Bursting Plague cho quái nổ khi chết (dọn map); Efficiency giảm mana."],
-            ["Dọn map", "Toxic Growth", ["Magnified Area"], "1.0: tối đa 12 bọc độc (trước 5), mana rẻ hơn."],
-            ["Boss", "Vine Arrow", ["Deadly Poison"], "Dây leo 12 giây, cộng thêm lớp độc."],
-            ["Curse", "Despair", [], "Giảm kháng chaos của quái."],
-            ["Buff (Spirit)", "Plague Bearer", [], "Tích độc rồi xả vùng độc."],
-            ["Thủ", "Wind Dancer", [], "Giảm sát thương nhận khi né."],
+            ["Đặt mây (boss/rare)", "Gas Arrow", ["Deadly Poison", "Persistent Ground", "Magnified Area", "Efficiency"], "Mây chỉ gây 1 lớp độc nên tăng độ mạnh (Deadly Poison), thời gian và độ rộng mây, giảm mana. Không dùng Escalating Poison ở đây."],
+            ["Sát thương chính", "Toxic Growth", ["Concentrated Area", "Deadly Poison", "Escalating Poison", "Swift Affliction"], "Bắn vào trong mây. Escalating Poison thêm lớp độc mỗi hit; Swift Affliction cho độc gây sát thương nhanh hơn."],
+            ["Dọn map", "Poisonburst Arrow", ["Fork", "Bursting Plague", "Escalating Poison"], "Bursting Plague: quái nhiễm độc nổ khi chết, kéo theo cả đàn."],
+            ["Boss", "Vine Arrow", ["Deadly Poison"], "Dây leo 12 giây, thêm sát thương và hồi máu/mana khi đứng gần."],
+            ["Curse", "Despair", [], "Giảm kháng chaos của boss. 1.0: vùng rộng hơn 20%."],
+            ["Spirit", "Herald of Plague", [], "Quái nhiễm độc chết thì lan toàn bộ độc sang quái xung quanh."],
+            ["Thủ (Spirit)", "Wind Dancer", [], "Giảm sát thương nhận khi chưa bị đánh trúng một lúc."],
+            ["Thủ (Spirit)", "Ghost Dance", [], "Hồi Energy Shield khi né được đòn."],
         ],
         "asc": [
-            ["Contagious Contamination", "Độc lan sang quái khác (ascend 1).", False],
-            ["Overwhelming Toxicity", "Gần như gấp đôi sát thương độc (ascend 2).", False],
-            ["Traveller's Wisdom", "Điểm passive thêm.", True],
-            ["Sustainable Practices", "1.0: giảm sát thương nguyên tố từ 60% Evasion.", False],
+            ["Overwhelming Toxicity", "Lần 1 (Trial of the Sekhemas): gấp đôi số lớp Poison trên mục tiêu, độc ngắn đi 50%. Node quan trọng nhất của build.", False],
+            ["Relentless Pursuit", "Lần 2: tốc chạy không bị Slow ảnh hưởng.", False],
+            ["Running Assault", "Lần 2–3: 1.0 giảm 40% phạt tốc chạy khi vừa chạy vừa bắn, không bị Heavy Stun khi Sprint.", False],
+            ["Path Seeker (Path of the Sorceress)", "Lần 4: thêm 4 điểm passive và mở lối vào vùng Sorceress (mana, Energy Shield). Có thể thay bằng Sustainable Practices nếu thiếu thủ.", True],
         ],
         "items": [
-            ["Dualstring Bow", "Bow · Base", "Bắn thêm 1 mũi tên. Ưu tiên % sát thương vật lý, +level skill projectile, tốc đánh.", False],
+            ["Dualstring Bow", "Bow · Base", "Bắn thêm 1 mũi tên. Ưu tiên % và flat sát thương vật lý, +level skill projectile, tốc đánh.", False],
+            ["Tribal Bow", "Bow · Base", "Quái chịu thêm 1 lớp độc của bạn cùng lúc.", False],
+            ["Snakebite", "Gloves", "Unique rẻ: +1 lớp độc trên mục tiêu, 20–30% gây độc, kháng chaos, hồi máu.", False],
+            ["Plaguefinger", "Gloves", "Mọi sát thương hit (cả nguyên tố) đều tính vào độc. Dùng khi Bow có nhiều sát thương nguyên tố.", False],
+            ["Icefang Orbit", "Ring", "1.0: +25–35% Magnitude độc, cộng sát thương vật lý.", False],
             ["Toxic Quiver", "Quiver · Base", "Quiver có sẵn % gây độc.", True],
-            ["Icefang Orbit", "Ring", "1.0: +25–35% Magnitude độc.", False],
-            ["Snakebite", "Gloves", "Evasion, kháng chaos, hồi máu.", False],
-            ["Ghostwrithe", "Body Armour", "Đổi 35% máu sang Energy Shield, kháng chaos: hợp nhánh CI.", True],
         ],
-        "stats": "Sát thương vật lý Bow, +level skill projectile, tốc đánh, Magnitude độc, kháng 75%, máu, Evasion.",
+        "stats": "Bow: sát thương vật lý (flat và %), +level skill projectile, tốc đánh. Đồ khác: Magnitude độc, mana regen/mana khi giết quái, kháng 75%, kháng chaos, máu, Evasion + Energy Shield.",
         "refs": [
             ["Patch notes 1.0 (bản đọc được trên poe2db)", PATCH_DB],
-            ["Maxroll: Poison Gas Arrow Pathfinder (bản 0.5)", "https://maxroll.gg/poe2/build-guides/poison-gas-arrow-pathfinder-build-guide"],
-            ["Maxroll: Gas Arrow Pathfinder leveling (bản 0.5)", "https://maxroll.gg/poe2/build-guides/gas-arrow-pathfinder-leveling-guide"],
-            ["Tóm tắt node Infiltrator đã công bố (timesaver.gg)", "https://timesaver.gg/blog/poe2-infiltrator-ascendancy-explained-1-0"],
-            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 gas arrow poison")],
+            ["ConquestCapped: Gas Arrow Pathfinder 1.0 (cập nhật 11/12/2026)", "https://conquestcapped.com/guides/path-of-exile-2/gas-arrow-pathfinder-build/"],
+            ["Guides Factory: Poison Pathfinder 1.0 (từ build của DeathKing)", "https://guides-factory.com/guides/poe2-pathfinder-poison-build"],
+            ["Maxroll: Poison Gas Arrow Pathfinder (bản cũ, phần nổ bằng Ignite đã lỗi thời)", "https://maxroll.gg/poe2/build-guides/poison-gas-arrow-pathfinder-build-guide"],
+            ["Maxroll: Gas Arrow Pathfinder leveling (bản cũ)", "https://maxroll.gg/poe2/build-guides/gas-arrow-pathfinder-leveling-guide"],
+            ["Tìm video mới nhất trên YouTube", yt("poe2 1.0 gas arrow toxic growth pathfinder")],
         ],
     },
     {
@@ -364,6 +380,12 @@ def chart_html(b) -> str:
             f'<figcaption class="meta">{e(cap)} Chạm vào ảnh để xem to.</figcaption></figure>')
 
 
+def how_html(b) -> str:
+    if not b.get("how"):
+        return ""
+    return '  <h3>Cơ chế &amp; cách chơi</h3>\n  <ul class="facts">' + "".join(f"<li>{x}</li>" for x in b["how"]) + "</ul>"
+
+
 def render(idx) -> str:
     toc = "".join(f'<a href="#{b["id"]}">{e(b["name"].split(" (")[0])}</a>' for b in BUILDS)
     parts = []
@@ -391,6 +413,7 @@ def render(idx) -> str:
   <p class="cls">{e(b['cls'])} · <span class="meta">{e(b['tag'])}</span> · <span class="stars" title="Độ chắc chắn của dự đoán">{stars}</span></p>
   {f'<p class="review">🔄 {e(b["review"])}</p>' if b.get("review") else ""}
   <p>{e(b['pitch'])}</p>
+{how_html(b)}
   <div class="two"><div class="card"><h4>👍 Điểm mạnh</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['pros'])}</ul></div>
   <div class="card"><h4>👎 Điểm yếu</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in b['cons'])}</ul></div></div>
   <h3>Vì sao mạnh ở 1.0 <span class="tg f">Patch 1.0</span></h3>
